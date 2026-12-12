@@ -13,8 +13,14 @@ var paso := ""   ## etapa actual (depuracion y pruebas)
 var _criatura_ruido: Node
 var _criatura_tutorial: Node
 
+func audio_escena() -> Dictionary:
+	return {"musica": "sendero", "ambiente": ["bosque", "viento"]}
+
 func secuencia() -> void:
 	if jugador == null:
+		return
+	if completa():
+		_modo_libre()
 		return
 	jugador.accion_ejecutada.connect(func(a: String): _acciones.append(a))
 	%Salida.monitoring = false
@@ -81,6 +87,13 @@ func secuencia() -> void:
 	paso = "salida"
 	%BloqueoSalida.queue_free()
 	%Salida.monitoring = true
+	completar()
+
+## Sala ya completada: salida abierta, sin guion.
+func _modo_libre() -> void:
+	%BloqueoSalida.queue_free()
+	%Salida.monitoring = true
+	paso = "libre"
 
 func _on_evento(id: String) -> void:
 	if id == "e2_salta_criatura":

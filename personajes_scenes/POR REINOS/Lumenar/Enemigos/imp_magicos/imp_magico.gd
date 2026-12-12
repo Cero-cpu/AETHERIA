@@ -209,12 +209,12 @@ func _iniciar_ataque() -> void:
 	if not tree:
 		return
 
-	tree.create_timer(tiempo_anticipacion).timeout.connect(func():
+	tree.create_timer(tiempo_anticipacion, false).timeout.connect(func():
 		if estado_actual == Estado.ATAQUE and not esta_stunned():
 			_disparar_proyectil()
 
 			# Tiempo de recuperación tras disparar
-			var timer_recup = get_tree().create_timer(tiempo_recuperacion)
+			var timer_recup = get_tree().create_timer(tiempo_recuperacion, false)
 			timer_recup.timeout.connect(func():
 				esta_atacando = false
 				if estado_actual == Estado.ATAQUE:
@@ -267,6 +267,8 @@ func recibir_dano(cantidad: float, origen_impacto: Vector2 = Vector2.ZERO) -> vo
 
 	# 2. Shader de Hit Flash (Blanqueado de impacto)
 	_activar_efecto_blanqueado_hit()
+	if vida_actual > 0.0:
+		Juice.golpe_dado(self)
 
 	# 3. Squash & Stretch de impacto
 	_animar_deformacion_golpe()
@@ -280,7 +282,7 @@ func recibir_dano(cantidad: float, origen_impacto: Vector2 = Vector2.ZERO) -> vo
 
 		var tree = get_tree()
 		if tree:
-			tree.create_timer(duracion_hitstun).timeout.connect(func():
+			tree.create_timer(duracion_hitstun, false).timeout.connect(func():
 				if estado_actual == Estado.HERIDO:
 					estado_actual = Estado.PERSECUCION if objetivo_jugador else Estado.IDLE
 			)
@@ -329,7 +331,7 @@ func aplicar_stun(duracion: float) -> void:
 
 	var tree = get_tree()
 	if tree:
-		tree.create_timer(duracion).timeout.connect(_liberar_stun)
+		tree.create_timer(duracion, false).timeout.connect(_liberar_stun)
 
 func _liberar_stun() -> void:
 	if estado_actual != Estado.STUNNED:
@@ -346,6 +348,7 @@ func esta_stunned() -> bool:
 
 func _morir() -> void:
 	estado_actual = Estado.MUERTO
+	Juice.muerte_enemigo(self)
 	enemigo_muerto.emit()
 	velocity = Vector2.ZERO
 
@@ -374,7 +377,7 @@ func _morir() -> void:
 
 		var tree = get_tree()
 		if tree:
-			tree.create_timer(duracion_muerte).timeout.connect(func():
+			tree.create_timer(duracion_muerte, false).timeout.connect(func():
 				if is_instance_valid(animated_sprite):
 					var tween = create_tween().set_parallel(true)
 					tween.tween_property(animated_sprite, "modulate:a", 0.0, 0.35)

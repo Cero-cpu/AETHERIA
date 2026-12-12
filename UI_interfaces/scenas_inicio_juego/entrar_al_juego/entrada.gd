@@ -6,7 +6,7 @@ signal secuencia_terminada
 
 @export_category("Configuración de Transición")
 ## Escena a la que transicionará al terminar (ej. la primera capa del mundo).
-@export_file("*.tscn") var ruta_siguiente_escena: String = "res://capitulos/cap1/escenas/c1_e1_cabana.tscn"
+@export_file("*.tscn") var ruta_siguiente_escena: String = "res://UI_interfaces/scenas_inicio_juego/menu_principal/menu_principal.tscn"
 
 @export_category("Tiempos de Animación")
 @export var tiempo_aparicion: float = 2.0
@@ -24,6 +24,7 @@ signal secuencia_terminada
 func _ready() -> void:
 	# Pantalla completa negra para que no haya flash blanco ni ningún artefacto visual
 	RenderingServer.set_default_clear_color(Color.BLACK)
+	Audio.musica("menu", 1.5)
 	_validar_nodos()
 	_preparar_estado_inicial()
 	iniciar_secuencia()

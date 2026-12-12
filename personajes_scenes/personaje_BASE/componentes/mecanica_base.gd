@@ -31,6 +31,11 @@ func puede_ejecutar() -> bool:
 		return false
 	return true
 
+## Avisa (sonidos, tutoriales) de que la mecánica se activó DE VERDAD. Llamar justo tras pasar las comprobaciones.
+func _notificar() -> void:
+	if personaje:
+		personaje.accion_ejecutada.emit(action_name)
+
 ## Método que se invoca cuando la mecánica se activa
 func ejecutar_mecanica() -> void:
 	pass

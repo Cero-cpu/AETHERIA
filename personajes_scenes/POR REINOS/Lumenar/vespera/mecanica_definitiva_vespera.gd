@@ -107,7 +107,7 @@ func ejecutar_mecanica() -> void:
 			tween.tween_method(func(val: float): material_definitiva.set_shader_parameter("destellos_fuerza", val), 1.0, destellos_maximos, duracion_definitiva_total * 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 			# Programar la ráfaga de ataque dual por shader en ambos brazos (~frame 11 @ 8fps = 1.375s)
-			tree.create_timer(duracion_elevacion).timeout.connect(_desplegar_ataque_dual_shader)
+			tree.create_timer(duracion_elevacion, false).timeout.connect(_desplegar_ataque_dual_shader)
 
 func procesar_mecanica(delta: float) -> void:
 	if not is_using_skill or not personaje:

@@ -106,6 +106,7 @@ func iniciar() -> void:
 	_suelo_y = _buscar_suelo()
 	_vida_total = vida_por_punto * OFFSETS_PUNTOS.size()
 	Hud.mostrar_jefe(nombre_jefe, _vida_total, _vida_total)
+	Audio.musica("jefe", 1.0)
 	_entrar_fase(1)
 	await _fase_1()
 
@@ -311,7 +312,7 @@ func _valido(g: int) -> bool:
 	return is_inside_tree() and g == _gen and activo and not _desintegrando
 
 func _esp(s: float, g: int) -> bool:
-	await get_tree().create_timer(s).timeout
+	await get_tree().create_timer(s, false).timeout
 	return _valido(g)
 
 func _fase_1() -> void:
@@ -356,6 +357,7 @@ func _actualizar_barra() -> void:
 	Hud.actualizar_jefe(suma, _vida_total)
 
 func _on_punto_destruido(_p: PuntoVulnerable) -> void:
+	Audio.sfx("hechizo_impacto")
 	_actualizar_barra()
 	_flash(0.6)
 	_sacudir(5.0, 0.3)
@@ -424,7 +426,7 @@ func _convergencia_completa() -> void:
 		return
 	Hud.ocultar_indicacion()
 	Hud.ocultar_carga_convergencia()
-	await get_tree().create_timer(0.9).timeout
+	await get_tree().create_timer(0.9, false).timeout
 	convergencia_lista.emit()
 	if esperar_dialogo_final and not _continuar_pedido:
 		await _continuar_final_sig
@@ -451,7 +453,7 @@ func _secuencia_final() -> void:
 	_sacudir(4.0, 1.2)
 	var tw := create_tween()
 	tw.tween_property(self, "_barrera", 1.0, 0.8)
-	await get_tree().create_timer(1.3).timeout
+	await get_tree().create_timer(1.3, false).timeout
 	if not is_inside_tree():
 		return
 	Hud.destello(Color("#E8EEFF"), 0.9)
@@ -468,10 +470,11 @@ func _secuencia_final() -> void:
 		dis.tween_property(n, "modulate:a", 0.0, 1.2)
 		s["v"] *= 4.0
 		s["rx"] *= 1.8
-	await get_tree().create_timer(2.2).timeout
+	await get_tree().create_timer(2.2, false).timeout
 	if not is_inside_tree():
 		return
 	_cuerpo.visible = false
+	Audio.sfx("jefe_derrotado")
 	derrotado.emit()
 
 # ------------------------------------------------------------ ataques -----
@@ -506,6 +509,7 @@ func _atk_onda(cantidad: int, _factor: float, g: int) -> bool:
 		_ataques.add_child(onda)
 		onda.global_position = Vector2(global_position.x + dir * 60.0, _suelo_y)
 		onda.configurar(dir, 0.7, 175.0, dano_onda, arena_izq, arena_der)
+		Audio.sfx("jefe_onda")
 		_alzar(-22.0, 0.65)
 		if not await _esp(0.7, g): return false
 		_golpear_suelo()
@@ -573,6 +577,7 @@ func _bajar() -> void:
 	_tw_cuerpo.tween_property(_cuerpo, "position:y", 0.0, 0.3)
 
 func _golpear_suelo() -> void:
+	Audio.sfx("jefe_impacto", -4.0)
 	if _tw_cuerpo and _tw_cuerpo.is_valid():
 		_tw_cuerpo.kill()
 	_tw_cuerpo = create_tween()
@@ -588,13 +593,14 @@ func _energia_pulso(k: float) -> void:
 	tw.tween_property(self, "_energia", base, 0.5)
 
 func _rugido(dur: float) -> void:
+	Audio.sfx("jefe_rugido")
 	_alzar(-26.0, dur * 0.5)
 	_sacudir(6.0, dur)
 	_flash(0.8)
 	var tw := create_tween()
 	tw.tween_property(self, "_energia", _energia + 0.9, dur * 0.5)
 	tw.tween_property(self, "_energia", _energia + (0.0 if fase < 3 else 0.5), dur * 0.5)
-	await get_tree().create_timer(dur).timeout
+	await get_tree().create_timer(dur, false).timeout
 	if is_inside_tree():
 		_bajar()
 
@@ -640,7 +646,7 @@ func _chispas_inmune(pos: Vector2) -> void:
 	c.z_index = 6
 	add_child(c)
 	c.global_position = pos
-	get_tree().create_timer(0.8).timeout.connect(c.queue_free)
+	get_tree().create_timer(0.8, false).timeout.connect(c.queue_free)
 
 func _on_jugador_murio() -> void:
 	activo = false

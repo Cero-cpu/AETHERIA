@@ -11,6 +11,10 @@ extends MecanicaBase
 var is_dashing: bool = false
 var dash_timer: float = 0.0
 var speed_scale_original: float = 1.0
+@export var cooldown: float = 0.45
+@export var dashes_aereos: int = 1
+var _cd: float = 0.0
+var _aereos: int = 0
 
 func _ready() -> void:
 	super._ready()
@@ -18,7 +22,9 @@ func _ready() -> void:
 		action_name = "dash"
 
 func puede_ejecutar() -> bool:
-	if is_dashing:
+	if is_dashing or _cd > 0.0:
+		return false
+	if personaje and not personaje.is_on_floor() and _aereos >= dashes_aereos:
 		return false
 	return super.puede_ejecutar()
 
@@ -26,6 +32,10 @@ func ejecutar_mecanica() -> void:
 	if not puede_ejecutar():
 		return
 	is_dashing = true
+	_cd = cooldown
+	if personaje and not personaje.is_on_floor():
+		_aereos += 1
+	_notificar()
 	if personaje:
 		personaje.is_dashing = true
 		var anim_dur = personaje.play_action_anim(anim_name)
@@ -40,6 +50,9 @@ func ejecutar_mecanica() -> void:
 		dash_timer = dash_duration
 
 func procesar_mecanica(delta: float) -> void:
+	_cd = maxf(_cd - delta, 0.0)
+	if personaje and personaje.is_on_floor() and not is_dashing:
+		_aereos = 0
 	if not is_dashing or not personaje:
 		return
 		

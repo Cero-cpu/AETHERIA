@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="AETHERIA"
+config/quit_on_go_back=false
 run/main_scene="uid://dff2aj6xmx1ip"
 config/features=PackedStringArray("4.7", "Mobile")
 boot_splash/bg_color=Color(0, 0, 0, 1)
@@ -23,17 +24,24 @@ DialogueManager="*res://sistemas/dialogue_system/scripts/dialogue_manager.gd"
 SceneManager="*res://sistemas/scene_transition/scene_manager.tscn"
 EstadoJuego="*res://sistemas/estado_juego/estado_juego.gd"
 Hud="*res://sistemas/hud/hud.tscn"
+Audio="*res://sistemas/audio/audio.gd"
+Mundo="*res://sistemas/mundo/mundo.gd"
+Partida="*res://sistemas/partida/partida.gd"
+Juice="*res://sistemas/juice/juice.gd"
+Pausa="*res://sistemas/pausa/pausa.gd"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/handheld/orientation=4
 
 [physics]
 
 3d/physics_engine="Jolt Physics"
 
 [rendering]
+environment/defaults/default_clear_color=Color(0.04, 0.025, 0.09, 1)
 
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"

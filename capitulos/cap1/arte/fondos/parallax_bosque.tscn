@@ -35,6 +35,7 @@ shader_parameter/oscurecer = 0.05
 texture_filter = 1
 scroll_scale = Vector2(0.02, 0.01)
 repeat_size = Vector2(504, 0)
+repeat_times = 12
 
 [node name="Copia-2" type="Sprite2D" parent="Cielo" unique_id=1396665054]
 position = Vector2(-1260, 184.37)
@@ -70,6 +71,7 @@ centered = false
 texture_filter = 1
 scroll_scale = Vector2(0.08, 0.04)
 repeat_size = Vector2(504, 0)
+repeat_times = 12
 
 [node name="Copia-2" type="Sprite2D" parent="Colinas" unique_id=1098541241]
 position = Vector2(-1260, 112.48001)
@@ -106,6 +108,7 @@ modulate = Color(1, 1, 1, 0.9)
 texture_filter = 1
 scroll_scale = Vector2(0.2, 0.1)
 repeat_size = Vector2(288, 0)
+repeat_times = 12
 
 [node name="Copia-2" type="Sprite2D" parent="ArbolesLejanos" unique_id=264476097]
 material = SubResource("ShaderMaterial_lejos")
@@ -146,6 +149,7 @@ centered = false
 texture_filter = 1
 scroll_scale = Vector2(0.4, 0.2)
 repeat_size = Vector2(576, 0)
+repeat_times = 12
 
 [node name="Copia-2" type="Sprite2D" parent="ArbolesGrandes" unique_id=52732544]
 material = SubResource("ShaderMaterial_medio")
@@ -187,6 +191,7 @@ modulate = Color(1, 1, 1, 0.5)
 texture_filter = 1
 scroll_scale = Vector2(0.65, 0.3)
 repeat_size = Vector2(336, 0)
+repeat_times = 12
 
 [node name="Copia-2" type="Sprite2D" parent="Siluetas" unique_id=1998441841]
 material = SubResource("ShaderMaterial_cerca")

@@ -38,10 +38,11 @@ func ejecutar_mecanica() -> void:
 		_crear_fantasma()
 
 func procesar_mecanica(delta: float) -> void:
-	if not is_dashing or not personaje:
-		return
-		
+	# El padre baja el cooldown y reinicia los dashes aéreos aunque no haya dash en curso
+	var estaba_dashing := is_dashing
 	super.procesar_mecanica(delta)
+	if not estaba_dashing or not personaje:
+		return
 	
 	# Spawn periódico de fantasmas/afterimages durante el dash
 	timer_fantasma -= delta

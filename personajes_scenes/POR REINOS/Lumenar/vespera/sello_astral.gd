@@ -46,6 +46,7 @@ static func proyectar_al_suelo(mundo: World2D, desde: Vector2) -> Vector2:
 	return hit.position if not hit.is_empty() else desde
 
 func _ready() -> void:
+	Audio.sfx("sello_astral")
 	var tw := create_tween()
 	tw.tween_property(self, "_escala_apar", 1.0, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_aplicar_stun()

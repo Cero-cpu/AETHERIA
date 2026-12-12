@@ -24,6 +24,7 @@ func ejecutar_mecanica() -> void:
 		return
 		
 	is_using_skill = true
+	_notificar()
 	if personaje:
 		personaje.is_using_skill = true
 		if action_name == "habilidad_definitiva" or anim_name in ["definitiva", "ult", "habilidad_definitiva"] or name == "MecanicaDefinitiva":

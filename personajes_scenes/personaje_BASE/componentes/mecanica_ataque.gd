@@ -34,6 +34,7 @@ func ejecutar_mecanica() -> void:
 
 	is_attacking = true
 	combo_buffered = false
+	_notificar()
 
 	if personaje:
 		personaje.is_attacking = true
@@ -76,4 +77,4 @@ func esta_activa() -> bool:
 	return is_attacking
 
 func bloquea_movimiento() -> bool:
-	return is_attacking and bloquear_movimiento
+	return is_attacking and bloquear_movimiento and personaje != null and personaje.is_on_floor()

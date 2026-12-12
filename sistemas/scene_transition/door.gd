@@ -30,6 +30,7 @@ func _on_body_entered(body: Node) -> void:
 		print("Error: Door '", name, "' no tiene ruta de escena asignada en el Inspector.")
 		return
 	
+	Audio.sfx("puerta_abrir")
 	var scene_manager = get_node_or_null("/root/SceneManager")
 	if scene_manager:
 		scene_manager.change_scene(next_scene_path, destination_door_id)

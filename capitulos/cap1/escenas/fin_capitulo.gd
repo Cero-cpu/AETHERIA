@@ -11,7 +11,13 @@ const DORADO := Color(0.96, 0.8, 0.38)
 func _ready() -> void:
 	EstadoJuego.flags["cap1_completado"] = true
 	_guardar_progreso()
+	Partida.al_completar_capitulo(1)
 	Hud.desactivar()
+	Audio.musica("victoria", 0.5)
+	Audio.ambiente("")
+	get_tree().create_timer(12.0).timeout.connect(func():
+		if Audio.musica_actual() == "victoria":
+			Audio.musica("menu", 2.0))
 	for r in _rotulos:
 		r.modulate.a = 0.0
 	_boton.modulate.a = 0.0

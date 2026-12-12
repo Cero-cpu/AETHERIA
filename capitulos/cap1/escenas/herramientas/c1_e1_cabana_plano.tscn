@@ -190,7 +190,7 @@ flip_h = true
 
 [node name="RaizTecho1" type="Sprite2D" parent="sprites/Troncos" unique_id=294058808]
 texture_filter = 1
-position = Vector2(70, -128)
+position = Vector2(69.00001, -129)
 scale = Vector2(0.33333334, 0.33333334)
 texture = ExtResource("6_7ywrb")
 centered = false
@@ -386,7 +386,7 @@ z_index = 2
 
 [node name="Colgante1" type="Sprite2D" parent="sprites/PlantasColgantes" unique_id=774666759]
 texture_filter = 1
-position = Vector2(8, -150)
+position = Vector2(-1.9999981, -178)
 scale = Vector2(0.33333334, 0.33333334)
 texture = ExtResource("25_j67mt")
 centered = false
@@ -402,8 +402,9 @@ offset = Vector2(-54, 0)
 flip_h = true
 
 [node name="Colgante3" type="Sprite2D" parent="sprites/PlantasColgantes" unique_id=1032952698]
+z_index = -7
 texture_filter = 1
-position = Vector2(175, -150)
+position = Vector2(176, -180.00002)
 scale = Vector2(0.33333334, 0.33333334)
 texture = ExtResource("25_j67mt")
 centered = false
@@ -419,7 +420,7 @@ offset = Vector2(-54, 0)
 
 [node name="Colgante5" type="Sprite2D" parent="sprites/PlantasColgantes" unique_id=206813170]
 texture_filter = 1
-position = Vector2(330, -150)
+position = Vector2(369.00003, -178.00002)
 scale = Vector2(0.33333334, 0.33333334)
 texture = ExtResource("25_j67mt")
 centered = false

@@ -1,0 +1,194 @@
+{
+	"version": 1,
+	"salas": {
+		"c1_e1_cabana": {
+			"rect": [
+				-48,
+				-192,
+				528,
+				304
+			],
+			"offset": [
+				0,
+				0
+			],
+			"nombre": "Cabaña de Vespera"
+		},
+		"c1_e2_sendero": {
+			"rect": [
+				0,
+				-256,
+				2560,
+				400
+			],
+			"offset": [
+				512,
+				28
+			],
+			"nombre": "Sendero de Umbravia"
+		},
+		"c1_e3_bosque_marchito": {
+			"rect": [
+				0,
+				-256,
+				2560,
+				400
+			],
+			"offset": [
+				3104,
+				58
+			],
+			"nombre": "Bosque marchito"
+		},
+		"c1_e4_lumenar": {
+			"rect": [
+				-640,
+				-224,
+				2416,
+				256
+			],
+			"offset": [
+				6336,
+				88
+			],
+			"nombre": "Lumenar"
+		},
+		"c1_e5_plaza": {
+			"rect": [
+				-80,
+				-80,
+				2016,
+				256
+			],
+			"offset": [
+				8224,
+				88
+			],
+			"nombre": "Plaza de Lumenar"
+		}
+	},
+	"puertas": [
+		{
+			"sala": "c1_e1_cabana",
+			"id": "der",
+			"pos": [
+				452,
+				-32
+			],
+			"hacia": "c1_e2_sendero"
+		},
+		{
+			"sala": "c1_e2_sendero",
+			"id": "izq",
+			"pos": [
+				14,
+				-60
+			],
+			"hacia": "c1_e1_cabana"
+		},
+		{
+			"sala": "c1_e2_sendero",
+			"id": "der",
+			"pos": [
+				2500,
+				-30
+			],
+			"hacia": "c1_e3_bosque_marchito"
+		},
+		{
+			"sala": "c1_e3_bosque_marchito",
+			"id": "izq",
+			"pos": [
+				14,
+				-60
+			],
+			"hacia": "c1_e2_sendero"
+		},
+		{
+			"sala": "c1_e3_bosque_marchito",
+			"id": "der",
+			"pos": [
+				2500,
+				-30
+			],
+			"hacia": "c1_e4_lumenar"
+		},
+		{
+			"sala": "c1_e4_lumenar",
+			"id": "izq",
+			"pos": [
+				-620,
+				-60
+			],
+			"hacia": "c1_e3_bosque_marchito"
+		},
+		{
+			"sala": "c1_e4_lumenar",
+			"id": "der",
+			"pos": [
+				1745,
+				-60
+			],
+			"hacia": "c1_e5_plaza"
+		},
+		{
+			"sala": "c1_e5_plaza",
+			"id": "izq",
+			"pos": [
+				-60,
+				-60
+			],
+			"hacia": "c1_e4_lumenar"
+		}
+	],
+	"checkpoints": [
+		{
+			"sala": "c1_e1_cabana",
+			"id": "cp_cabana",
+			"pos": [
+				200,
+				-2
+			]
+		},
+		{
+			"sala": "c1_e2_sendero",
+			"id": "cp_e2_entrada",
+			"pos": [
+				110,
+				-2
+			]
+		},
+		{
+			"sala": "c1_e3_bosque_marchito",
+			"id": "cp_e3_entrada",
+			"pos": [
+				110,
+				-2
+			]
+		},
+		{
+			"sala": "c1_e4_lumenar",
+			"id": "cp_e4_colina",
+			"pos": [
+				-380,
+				-50
+			]
+		},
+		{
+			"sala": "c1_e5_plaza",
+			"id": "cp_e5_entrada",
+			"pos": [
+				380,
+				-2
+			]
+		},
+		{
+			"sala": "c1_e5_plaza",
+			"id": "cp_e5_fuente",
+			"pos": [
+				900,
+				-2
+			]
+		}
+	]
+}

@@ -2,6 +2,7 @@ extends CanvasLayer
 ## Autoload Hud. Interfaz construida por código (estilo fantasía oscura índigo/violeta/teal/dorado,
 ## a juego con la caja de diálogo). API pública estable: no cambiar firmas.
 
+const ZonaSegura := preload("res://sistemas/ui_tema/zona_segura.gd")
 const TEMA := "res://sistemas/ui_tema/tema_aetheria.tres"
 const UI := "res://assets_externos/ui/"
 ## Los paneles del pack son opacos: alfa que tenía el HUD anterior (se aplica con self_modulate).
@@ -50,6 +51,9 @@ var _tween_indicacion: Tween
 var _tween_objetivo: Tween
 var _boton_pulsado: Control = null
 var _objetivo_completo := false
+var _minimapa: Minimapa
+var _btn_mapa: Button
+var _pantalla_mapa: PantallaMapa
 
 func _ready() -> void:
 	visible = false
@@ -160,12 +164,16 @@ func mostrar_jefe(nombre: String, vida: float, vida_max: float) -> void:
 	_b_jefe["eco"].value = vida
 	_set_barra(_b_jefe, vida, vida_max)
 	_panel_jefe.visible = true
+	if _minimapa:
+		_minimapa.por_jefe = true
 
 func actualizar_jefe(v: float, m: float) -> void:
 	_set_barra(_b_jefe, v, m)
 
 func ocultar_jefe() -> void:
 	_panel_jefe.visible = false
+	if _minimapa:
+		_minimapa.por_jefe = false
 
 func ocultar_carga_convergencia() -> void:
 	_panel_conv.visible = false
@@ -228,6 +236,21 @@ func modo_cine(activo: bool) -> void:
 	var alto := 90.0 if activo else 0.0
 	t.tween_property(_franja_sup, "custom_minimum_size:y", alto, 0.4)
 	t.tween_property(_franja_inf, "custom_minimum_size:y", alto, 0.4)
+
+## Oculta/muestra los botones tactiles (p. ej. durante un dialogo). Devuelve true si los oculto ahora
+## (para que quien llama sepa si debe restaurarlos); no toca nada si ya estaban ocultos (modo cine).
+func pausar_botones_tactiles(pausar: bool) -> bool:
+	var botones := _nodo_botones_moviles()
+	if botones == null:
+		return false
+	if pausar:
+		if not botones.visible:
+			return false
+		_liberar_acciones_tactiles(botones)
+		botones.visible = false
+		return true
+	botones.visible = true
+	return false
 
 func destello(color: Color, dur: float) -> void:
 	_destello.color = Color(color.r, color.g, color.b, 1.0)
@@ -460,11 +483,13 @@ func _construir() -> void:
 	_contenido.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_contenido.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_raiz.add_child(_contenido)
+	ZonaSegura.vincular(_contenido)   # notch / esquinas redondeadas
 
 	_tex_rombo_dorado = _tex("decoracion/x2/rombo_dorado.png")
 	_tex_rombo_teal = _tex("decoracion/x2/rombo_teal.png")
 	_construir_jugador()
 	_construir_zona_superior()
+	_construir_mapa()
 	_construir_indicacion()
 	_construir_interactuar()
 
@@ -622,6 +647,35 @@ func _construir_zona_superior() -> void:
 	_fila_orbes.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hc.add_child(_fila_orbes)
 
+## Minimapa arriba a la derecha + botón «Mapa» debajo (dentro de _contenido: zona segura y modo cine) y pantalla de mapa aparte.
+func _construir_mapa() -> void:
+	var dx := 14.0 + (80.0 if _es_movil() else 0.0)   # en móvil, a la izquierda del botón de pausa
+	_minimapa = Minimapa.new()
+	_minimapa.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_minimapa.offset_left = -(dx + Minimapa.TAM.x)
+	_minimapa.offset_right = -dx
+	_minimapa.offset_top = 14
+	_minimapa.offset_bottom = 14 + Minimapa.TAM.y
+	_contenido.add_child(_minimapa)
+	_btn_mapa = Button.new()
+	_btn_mapa.text = "Mapa"
+	_btn_mapa.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_btn_mapa.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_btn_mapa.clip_text = true
+	_btn_mapa.offset_left = -(dx + 56.0)
+	_btn_mapa.offset_right = -dx
+	_btn_mapa.offset_top = 14 + Minimapa.TAM.y + 8
+	_btn_mapa.offset_bottom = 14 + Minimapa.TAM.y + 8 + 56
+	_btn_mapa.custom_minimum_size = Vector2(56, 56)
+	_btn_mapa.focus_mode = Control.FOCUS_NONE
+	_btn_mapa.add_theme_font_size_override("font_size", 15)
+	_contenido.add_child(_btn_mapa)
+	_minimapa.boton = _btn_mapa
+	_pantalla_mapa = PantallaMapa.new()
+	_raiz.add_child(_pantalla_mapa)
+	_btn_mapa.pressed.connect(_pantalla_mapa.abrir)
+	_minimapa.pulsado.connect(_pantalla_mapa.abrir)
+
 func _construir_indicacion() -> void:
 	# Fila de ancho completo anclada abajo; el panel se centra dentro.
 	var fila := HBoxContainer.new()
@@ -660,8 +714,8 @@ func _construir_interactuar() -> void:
 	_btn_interactuar.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	_btn_interactuar.offset_left = -(lado + 34)
 	_btn_interactuar.offset_right = -34
-	_btn_interactuar.offset_top = -(lado + 264)
-	_btn_interactuar.offset_bottom = -264
+	_btn_interactuar.offset_top = -(lado + 330)   # por encima de la columna de botones de accion (techo en -315)
+	_btn_interactuar.offset_bottom = -330
 	_btn_interactuar.focus_mode = Control.FOCUS_NONE
 	_btn_interactuar.add_theme_font_size_override("font_size", 20)
 	_btn_interactuar.pressed.connect(_on_interactuar_pulsado)

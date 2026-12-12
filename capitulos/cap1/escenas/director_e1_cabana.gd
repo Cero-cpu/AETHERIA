@@ -24,11 +24,8 @@ var _tween_silla: Tween
 @onready var _retroceso: Marker2D = _escena.get_node("Salida/RetrocesoPuerta")
 
 func _ready() -> void:
-	if EstadoJuego.reintentando:
-		EstadoJuego.reintentando = false
-	else:
-		EstadoJuego.reiniciar()
-	_negro.color.a = 1.0
+	# El reinicio de progreso vive ahora en Partida.nueva_partida() (el menú), no al entrar aquí.
+	_negro.color.a = 0.0 if completa() else 1.0
 	for it in _interactuables.get_children():
 		if it.has_signal("interactuado"):
 			it.interactuado.connect(_on_interactuado)
@@ -41,7 +38,13 @@ func _exit_tree() -> void:
 	if DialogueManager.dialogue_finished.is_connected(_on_dialogo_terminado):
 		DialogueManager.dialogue_finished.disconnect(_on_dialogo_terminado)
 
+func audio_escena() -> Dictionary:
+	return {"musica": "cabana", "ambiente": ["fuego", "caldero", "grillos"], "superficie": "madera"}
+
 func secuencia() -> void:
+	if completa():
+		_modo_libre()
+		return
 	cine(true)
 	await esperar(0.8)
 	if not is_inside_tree(): return
@@ -64,6 +67,13 @@ func secuencia() -> void:
 	if not is_inside_tree(): return
 	objetivo("Sal hacia Lumenar")
 	_habilitar_puerta()
+	completar()
+	Mundo.habilitar_punto("cp_cabana", true)
+
+## Sala ya completada: sin intro ni objetivo; la puerta abierta y el punto de descanso activo.
+func _modo_libre() -> void:
+	_habilitar_puerta()
+	Mundo.habilitar_punto("cp_cabana", true)
 
 func _todo_visto() -> bool:
 	for id in NECESARIOS:
@@ -113,6 +123,7 @@ func _on_puerta(body: Node2D) -> void:
 	if _saliendo or not _listo or not body.is_in_group("player"):
 		return
 	_saliendo = true
+	Audio.sfx("puerta_abrir")
 	if ResourceLoader.exists(SIGUIENTE):
 		ir_a(SIGUIENTE)
 	else:

@@ -49,6 +49,7 @@ func interactuar() -> void:
 		return
 	if one_shot and _already_triggered:
 		return
+	Audio.sfx("interactuar", -3.0)
 	if not dialogue_path.is_empty():
 		trigger_dialogue()
 	else:

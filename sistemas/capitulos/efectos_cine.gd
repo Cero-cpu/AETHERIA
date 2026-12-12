@@ -6,6 +6,10 @@ extends RefCounted
 static func sacudir(cam: Camera2D, intensidad: float, dur: float) -> void:
 	if cam == null or not cam.is_inside_tree():
 		return
+	# Cámara del jugador (CamaraBase): usa el modelo de trauma, sin pelear por `offset`.
+	if cam.has_method("sacudir_px"):
+		cam.call("sacudir_px", intensidad, dur)
+		return
 	var base := cam.offset
 	var tw := cam.create_tween()
 	var pasos := maxi(int(dur / 0.04), 1)

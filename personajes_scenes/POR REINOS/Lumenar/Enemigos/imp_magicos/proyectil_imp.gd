@@ -14,6 +14,7 @@ extends Area2D
 
 var direccion: Vector2 = Vector2.RIGHT
 var _ya_impacto: bool = false
+var _vida: float = 0.0
 
 @onready var sprite_orbe: CanvasItem = $SpriteOrbe
 @onready var particulas: CPUParticles2D = get_node_or_null("Particulas")
@@ -30,15 +31,12 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	area_entered.connect(_on_area_entered)
 
-	# Temporizador de autodestrucción por tiempo de vida
-	var timer = get_tree().create_timer(tiempo_vida_maximo)
-	timer.timeout.connect(func():
-		if not _ya_impacto:
-			_destruir()
-	)
-
 func _physics_process(delta: float) -> void:
 	position += direccion * velocidad * delta
+	# Tiempo de vida por acumulador (sin SceneTreeTimer por proyectil)
+	_vida += delta
+	if _vida >= tiempo_vida_maximo and not _ya_impacto:
+		_destruir()
 
 func _on_body_entered(body: Node2D) -> void:
 	if _ya_impacto:

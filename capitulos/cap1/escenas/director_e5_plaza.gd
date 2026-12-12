@@ -38,26 +38,56 @@ func _ready() -> void:
 		_casa[c] = c.global_position.x
 	await super._ready()
 
+func audio_escena() -> Dictionary:
+	return {"musica": "plaza", "ambiente": ["viento"]}
+
 func secuencia() -> void:
+	if hecho("epilogo"):   # capítulo ya terminado: plaza en calma al instante
+		_estado_libre()
+		return
 	await esperar(0.8)
 	if not is_inside_tree():
 		return
-	if not EstadoJuego.flags.get("e5_despojados_hechos", false):
+	if hecho("jefe"):   # p. ej. app cerrada durante el epílogo
+		_estado_tras_jefe()
+		await _epilogo()
+		return
+	if not (hecho("despojados") or EstadoJuego.flags.get("e5_despojados_hechos", false)):
 		await _fase_despojados()
 		if not is_inside_tree():
 			return
+		marcar("despojados")
 		EstadoJuego.flags["e5_despojados_hechos"] = true
 		EstadoJuego.guardar_instantanea()
+		Partida.autoguardar("e5_despojados")
 	else:
 		# Reintento tras morir en el jefe: sin barrera ni civiles, directo a la intro del jefe.
-		barrera.visible = false
-		for c in _casa:
-			c.visible = false
-			c.global_position.x = _destino_huida(c)
+		_estado_tras_jefe(false)
 	await _pelea_jefe()
 	if not is_inside_tree():
 		return
+	marcar("jefe")
+	EstadoJuego.flags["c1_jefe_derrotado"] = true
+	EstadoJuego.guardar_instantanea()
+	Partida.autoguardar("e5_jefe")
 	await _epilogo()
+
+## Plaza tras el jefe: barrera oculta, civiles huidos y (opcional) energía apagada.
+func _estado_tras_jefe(energia_apagada := true) -> void:
+	barrera.visible = false
+	for c in _casa:
+		c.visible = false
+		c.global_position.x = _destino_huida(c)
+	if energia_apagada:
+		_apagar_energia(true)
+
+## Capítulo ya terminado: plaza en calma, sin jefe ni Kaelen.
+func _estado_libre() -> void:
+	barrera.visible = false
+	grieta.visible = false
+	for c in _casa:
+		c.visible = true
+	Mundo.habilitar_punto("cp_e5_fuente", true)
 
 # ----------------------------------------------------------------------------
 # Escena 5: barrera y Despojados
@@ -158,6 +188,10 @@ func _pelea_jefe() -> void:
 	if not is_inside_tree():
 		return
 	_activar_arena(false)
+	Audio.musica("victoria", 0.4)
+	get_tree().create_timer(12.0).timeout.connect(func():
+		if Audio.musica_actual() == "victoria":
+			Audio.musica("plaza", 3.0))
 	Hud.ocultar_jefe()
 	grieta.visible = false
 	# la lluvia de runas ya cayó: liberar el nodo del jefe tras unos segundos
@@ -169,6 +203,7 @@ func _pelea_jefe() -> void:
 				jefe_ref.queue_free())
 
 func _emerge_guardian() -> void:
+	Audio.sfx("jefe_rugido")
 	_apagar_energia(true)
 	EfectosCine.sacudir(_camara(), 4.0, 1.5)
 	create_tween().tween_property(grieta, "scale", Vector2(1.6, 1.6), 1.2)
@@ -260,6 +295,8 @@ func _epilogo() -> void:
 		await _primer_plano_puno()
 	await _fundido(1.0, 1.2)
 	if is_inside_tree():
+		marcar("epilogo")
+		completar()
 		SceneManager.change_scene(SIGUIENTE, "")   # c1_fin no tiene SpawnPoint
 
 func _primer_plano_puno() -> void:

@@ -1,11 +1,28 @@
 extends CanvasLayer
 
+## Tras colocar al jugador, antes del fade-in.
+signal escena_lista(ruta: String, spawn_id: String)
+
 var current_spawn_door_id: String = ""
+## true desde el fade-out hasta colocar al jugador.
+var cambiando := false
+## El cambio en curso (lo usa Partida si la app se pausa a mitad).
+var destino := {"ruta": "", "spawn": ""}
 
 # FadeRect es un nodo hijo definido en scene_manager.tscn — sin código generador
 @onready var fade_rect: ColorRect = $FadeRect
 
+## Funde la pantalla a `alfa` (1 = negro). Se puede esperar con await.
+func fundido(alfa: float, dur := 0.4) -> void:
+	var t := create_tween()
+	t.tween_property(fade_rect, "color:a", alfa, dur)
+	await t.finished
+
 func change_scene(scene_path: String, destination_door_id: String) -> void:
+	if cambiando:
+		return
+	cambiando = true
+	destino = {"ruta": scene_path, "spawn": destination_door_id}
 	current_spawn_door_id = destination_door_id
 	
 	# 1. Fade Out (La pantalla se funde a negro)
@@ -17,6 +34,10 @@ func change_scene(scene_path: String, destination_door_id: String) -> void:
 	var error = get_tree().change_scene_to_file(scene_path)
 	if error != OK:
 		print("Error al cambiar a la escena: ", scene_path)
+		cambiando = false
+		destino = {"ruta": "", "spawn": ""}
+		var t_err := create_tween()
+		t_err.tween_property(fade_rect, "color:a", 0.0, 0.5)
 		return 
 	
 	# Esperar a que la escena se cargue por completo (2 frames por seguridad)
@@ -26,6 +47,9 @@ func change_scene(scene_path: String, destination_door_id: String) -> void:
 	# 3. Buscar al jugador y colocarlo en el Spawn Point correcto
 	#    (await necesario porque internamente espera un frame para snapear la cámara)
 	await _position_player_at_spawn()
+	cambiando = false
+	destino = {"ruta": "", "spawn": ""}
+	escena_lista.emit(scene_path, current_spawn_door_id)
 	
 	# 4. Fade In (La pantalla vuelve a la normalidad)
 	var tween_in = create_tween()
@@ -62,5 +86,9 @@ func _position_player_at_spawn() -> void: # implicitly async due to awaits insid
 				camera.position_smoothing_enabled = true
 		else:
 			print("Advertencia: No se encontró un jugador en el grupo 'player'.")
+	elif current_spawn_door_id != "inicio":
+		push_warning("SceneManager: no hay Spawn Point '%s'; se usa 'inicio'" % current_spawn_door_id)
+		current_spawn_door_id = "inicio"
+		await _position_player_at_spawn()
 	else:
 		print("Advertencia: No se encontró un Spawn Point con ID: ", current_spawn_door_id)

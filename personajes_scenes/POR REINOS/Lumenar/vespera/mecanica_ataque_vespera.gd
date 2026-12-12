@@ -36,6 +36,7 @@ func ejecutar_mecanica() -> void:
 
 	is_attacking = true
 	combo_buffered = false
+	_notificar()
 
 	# Seleccionar animación y delay según el paso de combo actual
 	var anim_actual := "ataquebasico1" if paso_combo == 1 else "ataquebasico2"
@@ -58,7 +59,7 @@ func ejecutar_mecanica() -> void:
 
 		var tree = personaje.get_tree()
 		if tree:
-			tree.create_timer(delay_actual).timeout.connect(
+			tree.create_timer(delay_actual, false).timeout.connect(
 				func(): _instanciar_proyectil()
 			)
 
@@ -86,7 +87,9 @@ func finalizar_ataque() -> void:
 		timer_reset = tiempo_reset_combo
 
 func _instanciar_proyectil() -> void:
-	if not personaje or not escena_proyectil:
+	if not is_instance_valid(personaje) or personaje.is_dead or personaje.is_hit:
+		return
+	if not escena_proyectil:
 		return
 
 	var proyectil = escena_proyectil.instantiate() as Area2D

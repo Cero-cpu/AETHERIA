@@ -21,14 +21,22 @@ const ALTURA_MAX := 36.0
 @export var textura: Texture2D
 @export var radio_iman := 60.0
 @export var velocidad_iman := 260.0
+## Apoya el ingrediente sobre el suelo que tenga debajo (hasta 48 uds). false = flota en el aire a propósito.
+@export var apoyar_en_suelo := true
 
 @onready var _sprite: Sprite2D = $Sprite2D
 var _t := 0.0
 var _base_y := 0.0
 var _jugador: Node2D
 var _recogido := false
+var _clave := ""   # hecho persistente (solo si está colocado en una sala)
 
 func _ready() -> void:
+	if owner != null and Mundo.existe(Mundo.id_de_escena(owner)):
+		_clave = "pickup/" + str(owner.get_path_to(self))
+		if EstadoJuego.hecho(Mundo.id_de_escena(owner), _clave):
+			queue_free()
+			return
 	if textura == null and TEXTURAS.has(id):
 		textura = load(TEXTURAS[id])
 	_sprite.texture = textura
@@ -36,13 +44,26 @@ func _ready() -> void:
 	if textura:
 		var s := ALTURA_MAX / float(maxi(textura.get_height(), 1))
 		_sprite.scale = Vector2(s, s)
+	if apoyar_en_suelo:
+		_apoyar.call_deferred()
 	_base_y = _sprite.position.y
 	_t = randf() * TAU
 	body_entered.connect(_on_body_entered)
 
+func _apoyar() -> void:
+	if not is_inside_tree():
+		return
+	await get_tree().physics_frame
+	var q := PhysicsRayQueryParameters2D.create(global_position + Vector2(0, -20), global_position + Vector2(0, 48), 1)
+	var r := get_world_2d().direct_space_state.intersect_ray(q)
+	if r:
+		var mitad := ALTURA_MAX * 0.5
+		global_position.y = r.position.y - mitad + 2.0
+		_base_y = _sprite.position.y
+
 func _physics_process(delta: float) -> void:
 	_t += delta * 3.0
-	_sprite.position.y = _base_y + sin(_t) * 4.0
+	_sprite.position.y = _base_y + sin(_t) * (2.0 if apoyar_en_suelo else 4.0)
 	if _recogido:
 		return
 	if _jugador == null or not is_instance_valid(_jugador):
@@ -55,7 +76,11 @@ func _on_body_entered(body: Node) -> void:
 		return
 	_recogido = true
 	EstadoJuego.agregar_ingrediente(id, cantidad)
+	if _clave != "" and owner != null:
+		EstadoJuego.marcar_hecho(Mundo.id_de_escena(owner), _clave)
 	_texto_flotante("+%d %s" % [cantidad, NOMBRES.get(id, id.capitalize())])
+	Audio.sfx("recoger_ingrediente")
+	Juice.vibrar(15)
 	queue_free()
 
 func _texto_flotante(txt: String) -> void:

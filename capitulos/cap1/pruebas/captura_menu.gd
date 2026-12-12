@@ -1,0 +1,59 @@
+extends Node
+## Captura del menú (modo "menu", "menu_partida") o de un punto de guardado ("punto") con ventana.
+## godot --path . res://capitulos/cap1/pruebas/captura_menu.tscn --resolution 1600x720 -- modo salida.png
+## Guarda en user://pruebas (nunca la partida real).
+
+var _ejecutor := false
+
+func _ready() -> void:
+	if _ejecutor:
+		_correr()
+		return
+	var e := Node.new()
+	e.set_script(get_script())
+	e.set("_ejecutor", true)
+	get_tree().root.add_child.call_deferred(e)
+
+func _correr() -> void:
+	var args := OS.get_cmdline_user_args()
+	var modo: String = args[0] if args.size() > 0 else "menu"
+	var salida: String = args[1] if args.size() > 1 else "user://capturas/menu.png"
+	get_window().content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+	Partida.ruta_guardado = "user://pruebas/partida.json"
+	DirAccess.make_dir_recursive_absolute("user://pruebas")
+	for ext in ["", ".bak"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(Partida.ruta_guardado + ext))
+	if modo == "menu_partida" or modo == "punto":
+		Partida.activa = true
+		Partida.tiempo_jugado = 1834.0
+		Partida.posicion = {"sala": "c1_e3_bosque_marchito", "spawn": "inicio"}
+		Partida.checkpoint = Partida.posicion.duplicate()
+		Partida.guardar("captura")
+		Partida.activa = false
+	if modo == "punto":
+		Partida.activa = true
+		EstadoJuego.marcar_hecho("c1_e2_sendero", "completa")
+		SceneManager.change_scene("res://capitulos/cap1/escenas/c1_e2_sendero.tscn", "inicio")
+		await SceneManager.escena_lista
+		await get_tree().create_timer(1.2).timeout
+		var cp := Mundo.punto("cp_e2_entrada")
+		var j := get_tree().get_first_node_in_group("player") as Node2D
+		j.global_position = cp.global_position + Vector2(-70, 0)
+		await get_tree().create_timer(0.3).timeout
+		j.global_position = cp.global_position
+		await get_tree().create_timer(0.5).timeout
+		# cp_e2_entrada ya está activo (spawn en x=110): se captura el activo y se mueve al jugador cerca
+	else:
+		var menu = load("res://UI_interfaces/scenas_inicio_juego/menu_principal/menu_principal.tscn").instantiate()
+		get_tree().root.add_child(menu)
+		await get_tree().create_timer(1.0).timeout
+		if modo == "confirmar":
+			menu._on_nueva()
+			await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.6).timeout
+	var img := get_viewport().get_texture().get_image()
+	img.save_png(salida)
+	print("captura guardada: ", salida, " ", img.get_size())
+	for ext in ["", ".bak"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(Partida.ruta_guardado + ext))
+	get_tree().quit()

@@ -40,6 +40,7 @@ func ejecutar_mecanica() -> void:
 	_cooldown_hasta_ms = Time.get_ticks_msec() + int(cooldown_habilidad * 1000.0)
 		
 	is_using_skill = true
+	_notificar()
 	if personaje:
 		personaje.is_using_skill = true
 		if personaje.has_method("reproducir_sonido_habilidad"):
@@ -60,10 +61,10 @@ func ejecutar_mecanica() -> void:
 		# Programar la activación del efecto visual del chasquido justo al final de la animación
 		var tree = personaje.get_tree()
 		if tree:
-			tree.create_timer(delay_efecto).timeout.connect(_activar_chasquido_temporal)
+			tree.create_timer(delay_efecto, false).timeout.connect(_activar_chasquido_temporal)
 
 func _activar_chasquido_temporal() -> void:
-	if not is_instance_valid(personaje):
+	if not is_instance_valid(personaje) or personaje.is_dead or personaje.is_hit:
 		return
 		
 	_crear_overlay_pantalla()
@@ -152,7 +153,7 @@ func _congelar_proyectiles_en_rango() -> void:
 
 	# Programar descongelamiento
 	if _proyectiles_congelados.size() > 0:
-		var timer_desc = tree.create_timer(duracion_stun)
+		var timer_desc = tree.create_timer(duracion_stun, false)
 		timer_desc.timeout.connect(_descongelar_todos_proyectiles)
 
 func _congelar_proyectil(proyectil: Node) -> void:

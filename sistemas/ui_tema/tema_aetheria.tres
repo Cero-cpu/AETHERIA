@@ -1,46 +1,136 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://c7g4jgjoj0a7t"]
 
-[ext_resource type="FontFile" path="res://assets_externos/fuentes/PixelifySans.ttf" id="fuente"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/paneles/x2/panel_dialogo.png" id="paneles_x2_panel_dialogo"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/paneles/x2/panel_dorado.png" id="paneles_x2_panel_dorado"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/paneles/x2/panel_hundido.png" id="paneles_x2_panel_hundido"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/paneles/x2/panel_interior.png" id="paneles_x2_panel_interior"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/paneles/x2/panel_tooltip.png" id="paneles_x2_panel_tooltip"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/paneles/x2/panel_lista.png" id="paneles_x2_panel_lista"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/paneles/x2/cinta_titulo.png" id="paneles_x2_cinta_titulo"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/botones/x2/boton_normal.png" id="botones_x2_boton_normal"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/botones/x2/boton_hover.png" id="botones_x2_boton_hover"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/botones/x2/boton_confirmar.png" id="botones_x2_boton_confirmar"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/botones/x2/boton_peligro.png" id="botones_x2_boton_peligro"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/botones/x2/boton_deshabilitado.png" id="botones_x2_boton_deshabilitado"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/botones/x2/boton_pulsado.png" id="botones_x2_boton_pulsado"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/botones/x3/boton_redondo_normal.png" id="botones_x3_boton_redondo_normal"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/botones/x3/boton_redondo_hover.png" id="botones_x3_boton_redondo_hover"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/botones/x3/boton_redondo_pulsado.png" id="botones_x3_boton_redondo_pulsado"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/botones/x3/boton_redondo_deshabilitado.png" id="botones_x3_boton_redondo_deshabilitado"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/barras/x2/barra_marco.png" id="barras_x2_barra_marco"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/barras/x2/barra_relleno_oro.png" id="barras_x2_barra_relleno_oro"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/barras/x2/slider_pista.png" id="barras_x2_slider_pista"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/barras/x2/slider_tirador.png" id="barras_x2_slider_tirador"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/barras/x2/toggle_apagado.png" id="barras_x2_toggle_apagado"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/barras/x2/toggle_encendido.png" id="barras_x2_toggle_encendido"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/iconos/x2/casilla_vacia.png" id="iconos_x2_casilla_vacia"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/iconos/x2/casilla_marcada.png" id="iconos_x2_casilla_marcada"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/iconos/x2/radio_vacio.png" id="iconos_x2_radio_vacio"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/iconos/x2/radio_marcado.png" id="iconos_x2_radio_marcado"]
+[ext_resource type="Texture2D" uid="uid://cx00bgl6egjuw" path="res://assets_externos/ui/barras/x2/barra_marco.png" id="barras_x2_barra_marco"]
+[ext_resource type="Texture2D" uid="uid://babstgyhko8mk" path="res://assets_externos/ui/barras/x2/barra_relleno_oro.png" id="barras_x2_barra_relleno_oro"]
+[ext_resource type="Texture2D" uid="uid://bsu1vlwc7v3wu" path="res://assets_externos/ui/barras/x2/slider_pista.png" id="barras_x2_slider_pista"]
+[ext_resource type="Texture2D" uid="uid://bodh6ybhnv2a8" path="res://assets_externos/ui/barras/x2/slider_tirador.png" id="barras_x2_slider_tirador"]
+[ext_resource type="Texture2D" uid="uid://b4347n2tgi78f" path="res://assets_externos/ui/barras/x2/toggle_apagado.png" id="barras_x2_toggle_apagado"]
+[ext_resource type="Texture2D" uid="uid://ctyhfoplx3arw" path="res://assets_externos/ui/barras/x2/toggle_encendido.png" id="barras_x2_toggle_encendido"]
+[ext_resource type="Texture2D" uid="uid://caqqdck7k0p1u" path="res://assets_externos/ui/botones/x2/boton_confirmar.png" id="botones_x2_boton_confirmar"]
+[ext_resource type="Texture2D" uid="uid://c3wbrwh7p7qng" path="res://assets_externos/ui/botones/x2/boton_deshabilitado.png" id="botones_x2_boton_deshabilitado"]
+[ext_resource type="Texture2D" uid="uid://cpqf24kprvw66" path="res://assets_externos/ui/botones/x2/boton_hover.png" id="botones_x2_boton_hover"]
+[ext_resource type="Texture2D" uid="uid://7sjpbby0fhuh" path="res://assets_externos/ui/botones/x2/boton_normal.png" id="botones_x2_boton_normal"]
+[ext_resource type="Texture2D" uid="uid://drr8jvsfbdjy6" path="res://assets_externos/ui/botones/x2/boton_peligro.png" id="botones_x2_boton_peligro"]
+[ext_resource type="Texture2D" uid="uid://bl1vocpitd1c0" path="res://assets_externos/ui/botones/x2/boton_pulsado.png" id="botones_x2_boton_pulsado"]
+[ext_resource type="Texture2D" uid="uid://celn5fv0qmxtg" path="res://assets_externos/ui/botones/x3/boton_redondo_deshabilitado.png" id="botones_x3_boton_redondo_deshabilitado"]
+[ext_resource type="Texture2D" uid="uid://btssx5era1few" path="res://assets_externos/ui/botones/x3/boton_redondo_hover.png" id="botones_x3_boton_redondo_hover"]
+[ext_resource type="Texture2D" uid="uid://dv3ebhabipypl" path="res://assets_externos/ui/botones/x3/boton_redondo_normal.png" id="botones_x3_boton_redondo_normal"]
+[ext_resource type="Texture2D" uid="uid://br7b42k6g6tb4" path="res://assets_externos/ui/botones/x3/boton_redondo_pulsado.png" id="botones_x3_boton_redondo_pulsado"]
+[ext_resource type="FontFile" uid="uid://cid0gwl61hvea" path="res://assets_externos/fuentes/PixelifySans.ttf" id="fuente"]
+[ext_resource type="Texture2D" uid="uid://5iyoq3hrak8d" path="res://assets_externos/ui/iconos/x2/casilla_marcada.png" id="iconos_x2_casilla_marcada"]
+[ext_resource type="Texture2D" uid="uid://crc0lsjab0da1" path="res://assets_externos/ui/iconos/x2/casilla_vacia.png" id="iconos_x2_casilla_vacia"]
+[ext_resource type="Texture2D" uid="uid://baj4idif3rmqc" path="res://assets_externos/ui/iconos/x2/radio_marcado.png" id="iconos_x2_radio_marcado"]
+[ext_resource type="Texture2D" uid="uid://kce5gdtd3set" path="res://assets_externos/ui/iconos/x2/radio_vacio.png" id="iconos_x2_radio_vacio"]
+[ext_resource type="Texture2D" uid="uid://dxp0jy8itaqia" path="res://assets_externos/ui/paneles/x2/cinta_titulo.png" id="paneles_x2_cinta_titulo"]
+[ext_resource type="Texture2D" uid="uid://7u68thw8ve45" path="res://assets_externos/ui/paneles/x2/panel_dialogo.png" id="paneles_x2_panel_dialogo"]
+[ext_resource type="Texture2D" uid="uid://b4kota7mhmu5y" path="res://assets_externos/ui/paneles/x2/panel_dorado.png" id="paneles_x2_panel_dorado"]
+[ext_resource type="Texture2D" uid="uid://ea6rvpji7acs" path="res://assets_externos/ui/paneles/x2/panel_hundido.png" id="paneles_x2_panel_hundido"]
+[ext_resource type="Texture2D" uid="uid://bafujppjp222t" path="res://assets_externos/ui/paneles/x2/panel_interior.png" id="paneles_x2_panel_interior"]
+[ext_resource type="Texture2D" uid="uid://dr1fna6453pgc" path="res://assets_externos/ui/paneles/x2/panel_lista.png" id="paneles_x2_panel_lista"]
+[ext_resource type="Texture2D" uid="uid://cyeoyrjx7kw8" path="res://assets_externos/ui/paneles/x2/panel_tooltip.png" id="paneles_x2_panel_tooltip"]
 
-[sub_resource type="StyleBoxEmpty" id="vacio"]
-
-[sub_resource type="StyleBoxTexture" id="p_dialogo"]
+[sub_resource type="StyleBoxTexture" id="b_desh"]
 content_margin_left = 20.0
-content_margin_top = 16.0
+content_margin_top = 12.0
 content_margin_right = 20.0
-content_margin_bottom = 20.0
-texture = ExtResource("paneles_x2_panel_dialogo")
+content_margin_bottom = 18.0
+texture = ExtResource("botones_x2_boton_deshabilitado")
 texture_margin_left = 12.0
 texture_margin_top = 12.0
 texture_margin_right = 12.0
 texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="b_hover"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 18.0
+texture = ExtResource("botones_x2_boton_hover")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="b_conf"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 18.0
+texture = ExtResource("botones_x2_boton_confirmar")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="b_pulsado"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
+texture = ExtResource("botones_x2_boton_pulsado")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="b_peli"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 18.0
+texture = ExtResource("botones_x2_boton_peligro")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="r_desh"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("botones_x3_boton_redondo_deshabilitado")
+
+[sub_resource type="StyleBoxTexture" id="r_hover"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("botones_x3_boton_redondo_hover")
+
+[sub_resource type="StyleBoxTexture" id="r_normal"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("botones_x3_boton_redondo_normal")
+
+[sub_resource type="StyleBoxTexture" id="r_pulsado"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("botones_x3_boton_redondo_pulsado")
+
+[sub_resource type="StyleBoxTexture" id="b_normal"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 18.0
+texture = ExtResource("botones_x2_boton_normal")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="cinta"]
+content_margin_left = 72.0
+content_margin_top = 4.0
+content_margin_right = 72.0
+content_margin_bottom = 4.0
+texture = ExtResource("paneles_x2_cinta_titulo")
+texture_margin_left = 64.0
+texture_margin_right = 64.0
 
 [sub_resource type="StyleBoxTexture" id="p_dorado"]
 content_margin_left = 20.0
@@ -75,17 +165,6 @@ texture_margin_top = 6.0
 texture_margin_right = 6.0
 texture_margin_bottom = 6.0
 
-[sub_resource type="StyleBoxTexture" id="p_tooltip"]
-content_margin_left = 14.0
-content_margin_top = 10.0
-content_margin_right = 14.0
-content_margin_bottom = 10.0
-texture = ExtResource("paneles_x2_panel_tooltip")
-texture_margin_left = 8.0
-texture_margin_top = 8.0
-texture_margin_right = 8.0
-texture_margin_bottom = 8.0
-
 [sub_resource type="StyleBoxTexture" id="p_lista"]
 content_margin_left = 14.0
 content_margin_top = 10.0
@@ -97,126 +176,38 @@ texture_margin_top = 8.0
 texture_margin_right = 8.0
 texture_margin_bottom = 8.0
 
-[sub_resource type="StyleBoxTexture" id="cinta"]
-content_margin_left = 72.0
-content_margin_top = 4.0
-content_margin_right = 72.0
-content_margin_bottom = 4.0
-texture = ExtResource("paneles_x2_cinta_titulo")
-texture_margin_left = 64.0
-texture_margin_top = 0.0
-texture_margin_right = 64.0
-texture_margin_bottom = 0.0
+[sub_resource type="StyleBoxTexture" id="p_tooltip"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+texture = ExtResource("paneles_x2_panel_tooltip")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
 
-[sub_resource type="StyleBoxTexture" id="b_normal"]
-content_margin_left = 20.0
-content_margin_top = 12.0
-content_margin_right = 20.0
-content_margin_bottom = 18.0
-texture = ExtResource("botones_x2_boton_normal")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 16.0
+[sub_resource type="StyleBoxEmpty" id="vacio"]
 
-[sub_resource type="StyleBoxTexture" id="b_hover"]
-content_margin_left = 20.0
-content_margin_top = 12.0
-content_margin_right = 20.0
-content_margin_bottom = 18.0
-texture = ExtResource("botones_x2_boton_hover")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 16.0
-
-[sub_resource type="StyleBoxTexture" id="b_conf"]
-content_margin_left = 20.0
-content_margin_top = 12.0
-content_margin_right = 20.0
-content_margin_bottom = 18.0
-texture = ExtResource("botones_x2_boton_confirmar")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 16.0
-
-[sub_resource type="StyleBoxTexture" id="b_peli"]
-content_margin_left = 20.0
-content_margin_top = 12.0
-content_margin_right = 20.0
-content_margin_bottom = 18.0
-texture = ExtResource("botones_x2_boton_peligro")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 16.0
-
-[sub_resource type="StyleBoxTexture" id="b_desh"]
-content_margin_left = 20.0
-content_margin_top = 12.0
-content_margin_right = 20.0
-content_margin_bottom = 18.0
-texture = ExtResource("botones_x2_boton_deshabilitado")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 16.0
-
-[sub_resource type="StyleBoxTexture" id="b_pulsado"]
-content_margin_left = 20.0
-content_margin_top = 14.0
-content_margin_right = 20.0
-content_margin_bottom = 16.0
-texture = ExtResource("botones_x2_boton_pulsado")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 12.0
-
-[sub_resource type="StyleBoxTexture" id="r_normal"]
+[sub_resource type="StyleBoxTexture" id="slider_bg"]
 content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
-texture = ExtResource("botones_x3_boton_redondo_normal")
-texture_margin_left = 0.0
-texture_margin_top = 0.0
-texture_margin_right = 0.0
-texture_margin_bottom = 0.0
+texture = ExtResource("barras_x2_slider_pista")
+texture_margin_left = 32.0
+texture_margin_right = 32.0
 
-[sub_resource type="StyleBoxTexture" id="r_hover"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-texture = ExtResource("botones_x3_boton_redondo_hover")
-texture_margin_left = 0.0
-texture_margin_top = 0.0
-texture_margin_right = 0.0
-texture_margin_bottom = 0.0
-
-[sub_resource type="StyleBoxTexture" id="r_pulsado"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-texture = ExtResource("botones_x3_boton_redondo_pulsado")
-texture_margin_left = 0.0
-texture_margin_top = 0.0
-texture_margin_right = 0.0
-texture_margin_bottom = 0.0
-
-[sub_resource type="StyleBoxTexture" id="r_desh"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-texture = ExtResource("botones_x3_boton_redondo_deshabilitado")
-texture_margin_left = 0.0
-texture_margin_top = 0.0
-texture_margin_right = 0.0
-texture_margin_bottom = 0.0
+[sub_resource type="StyleBoxTexture" id="p_dialogo"]
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+texture = ExtResource("paneles_x2_panel_dialogo")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 16.0
 
 [sub_resource type="StyleBoxTexture" id="barra_bg"]
 content_margin_left = 4.0
@@ -240,144 +231,133 @@ texture_margin_top = 4.0
 texture_margin_right = 8.0
 texture_margin_bottom = 4.0
 
-[sub_resource type="StyleBoxTexture" id="slider_bg"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-texture = ExtResource("barras_x2_slider_pista")
-texture_margin_left = 32.0
-texture_margin_top = 0.0
-texture_margin_right = 32.0
-texture_margin_bottom = 0.0
-
 [resource]
 default_font = ExtResource("fuente")
 default_font_size = 20
-Label/colors/font_color = Color(0.95, 0.93, 1, 1)
-Label/font_sizes/font_size = 20
-RichTextLabel/colors/default_color = Color(0.95, 0.93, 1, 1)
-RichTextLabel/font_sizes/normal_font_size = 22
-RichTextLabel/font_sizes/bold_font_size = 22
-RichTextLabel/font_sizes/italics_font_size = 22
-Panel/styles/panel = SubResource("p_dialogo")
-PanelContainer/styles/panel = SubResource("p_dialogo")
-PanelDorado/styles/panel = SubResource("p_dorado")
-CajaDorado/styles/panel = SubResource("p_dorado")
-PanelHundido/styles/panel = SubResource("p_hundido")
-CajaHundido/styles/panel = SubResource("p_hundido")
-PanelInterior/styles/panel = SubResource("p_interior")
-CajaInterior/styles/panel = SubResource("p_interior")
-PanelTooltip/styles/panel = SubResource("p_tooltip")
-CajaTooltip/styles/panel = SubResource("p_tooltip")
-PanelLista/styles/panel = SubResource("p_lista")
-CajaLista/styles/panel = SubResource("p_lista")
-PanelCinta/styles/panel = SubResource("cinta")
-CajaCinta/styles/panel = SubResource("cinta")
-PanelDorado/base_type = "Panel"
-CajaDorado/base_type = "PanelContainer"
-PanelHundido/base_type = "Panel"
-CajaHundido/base_type = "PanelContainer"
-PanelInterior/base_type = "Panel"
-CajaInterior/base_type = "PanelContainer"
-PanelTooltip/base_type = "Panel"
-CajaTooltip/base_type = "PanelContainer"
-PanelLista/base_type = "Panel"
-CajaLista/base_type = "PanelContainer"
-PanelCinta/base_type = "Panel"
-CajaCinta/base_type = "PanelContainer"
-Button/styles/normal = SubResource("b_normal")
-Button/styles/hover = SubResource("b_hover")
-Button/styles/pressed = SubResource("b_pulsado")
-Button/styles/disabled = SubResource("b_desh")
-Button/styles/focus = SubResource("b_hover")
-Button/colors/font_color = Color(0.95, 0.93, 1, 1)
-Button/colors/font_hover_color = Color(1, 0.92, 0.6, 1)
-Button/colors/font_pressed_color = Color(1, 1, 1, 1)
-Button/colors/font_focus_color = Color(1, 0.92, 0.6, 1)
-Button/colors/font_disabled_color = Color(0.5, 0.46, 0.62, 1)
-Button/colors/icon_normal_color = Color(1, 1, 1, 1)
-Button/font_sizes/font_size = 20
-BotonConfirmar/styles/normal = SubResource("b_conf")
-BotonConfirmar/styles/hover = SubResource("b_hover")
-BotonConfirmar/styles/pressed = SubResource("b_pulsado")
-BotonConfirmar/styles/disabled = SubResource("b_desh")
-BotonConfirmar/styles/focus = SubResource("b_hover")
+BotonConfirmar/base_type = &"Button"
 BotonConfirmar/colors/font_color = Color(0.95, 0.93, 1, 1)
+BotonConfirmar/colors/font_disabled_color = Color(0.5, 0.46, 0.62, 1)
+BotonConfirmar/colors/font_focus_color = Color(1, 0.92, 0.6, 1)
 BotonConfirmar/colors/font_hover_color = Color(1, 0.92, 0.6, 1)
 BotonConfirmar/colors/font_pressed_color = Color(1, 1, 1, 1)
-BotonConfirmar/colors/font_focus_color = Color(1, 0.92, 0.6, 1)
-BotonConfirmar/colors/font_disabled_color = Color(0.5, 0.46, 0.62, 1)
 BotonConfirmar/colors/icon_normal_color = Color(1, 1, 1, 1)
 BotonConfirmar/font_sizes/font_size = 20
-BotonPeligro/styles/normal = SubResource("b_peli")
-BotonPeligro/styles/hover = SubResource("b_hover")
-BotonPeligro/styles/pressed = SubResource("b_pulsado")
-BotonPeligro/styles/disabled = SubResource("b_desh")
-BotonPeligro/styles/focus = SubResource("b_hover")
+BotonConfirmar/styles/disabled = SubResource("b_desh")
+BotonConfirmar/styles/focus = SubResource("b_hover")
+BotonConfirmar/styles/hover = SubResource("b_hover")
+BotonConfirmar/styles/normal = SubResource("b_conf")
+BotonConfirmar/styles/pressed = SubResource("b_pulsado")
+BotonPeligro/base_type = &"Button"
 BotonPeligro/colors/font_color = Color(1, 0.85, 0.9, 1)
+BotonPeligro/colors/font_disabled_color = Color(0.5, 0.46, 0.62, 1)
+BotonPeligro/colors/font_focus_color = Color(1, 0.92, 0.6, 1)
 BotonPeligro/colors/font_hover_color = Color(1, 0.92, 0.6, 1)
 BotonPeligro/colors/font_pressed_color = Color(1, 1, 1, 1)
-BotonPeligro/colors/font_focus_color = Color(1, 0.92, 0.6, 1)
-BotonPeligro/colors/font_disabled_color = Color(0.5, 0.46, 0.62, 1)
 BotonPeligro/colors/icon_normal_color = Color(1, 1, 1, 1)
 BotonPeligro/font_sizes/font_size = 20
-BotonRedondo/styles/normal = SubResource("r_normal")
-BotonRedondo/styles/hover = SubResource("r_hover")
-BotonRedondo/styles/pressed = SubResource("r_pulsado")
-BotonRedondo/styles/disabled = SubResource("r_desh")
-BotonRedondo/styles/focus = SubResource("r_hover")
+BotonPeligro/styles/disabled = SubResource("b_desh")
+BotonPeligro/styles/focus = SubResource("b_hover")
+BotonPeligro/styles/hover = SubResource("b_hover")
+BotonPeligro/styles/normal = SubResource("b_peli")
+BotonPeligro/styles/pressed = SubResource("b_pulsado")
+BotonRedondo/base_type = &"Button"
 BotonRedondo/colors/font_color = Color(0.96, 0.8, 0.38, 1)
+BotonRedondo/colors/font_disabled_color = Color(0.5, 0.46, 0.62, 1)
+BotonRedondo/colors/font_focus_color = Color(1, 0.92, 0.6, 1)
 BotonRedondo/colors/font_hover_color = Color(1, 0.92, 0.6, 1)
 BotonRedondo/colors/font_pressed_color = Color(1, 1, 1, 1)
-BotonRedondo/colors/font_focus_color = Color(1, 0.92, 0.6, 1)
-BotonRedondo/colors/font_disabled_color = Color(0.5, 0.46, 0.62, 1)
 BotonRedondo/colors/icon_normal_color = Color(1, 1, 1, 1)
 BotonRedondo/font_sizes/font_size = 20
-BotonConfirmar/base_type = "Button"
-BotonPeligro/base_type = "Button"
-BotonRedondo/base_type = "Button"
-CheckBox/styles/normal = SubResource("vacio")
-CheckBox/styles/pressed = SubResource("vacio")
-CheckBox/styles/hover = SubResource("vacio")
-CheckBox/styles/hover_pressed = SubResource("vacio")
-CheckBox/styles/focus = SubResource("vacio")
-CheckBox/styles/disabled = SubResource("vacio")
+BotonRedondo/styles/disabled = SubResource("r_desh")
+BotonRedondo/styles/focus = SubResource("r_hover")
+BotonRedondo/styles/hover = SubResource("r_hover")
+BotonRedondo/styles/normal = SubResource("r_normal")
+BotonRedondo/styles/pressed = SubResource("r_pulsado")
+Button/colors/font_color = Color(0.95, 0.93, 1, 1)
+Button/colors/font_disabled_color = Color(0.5, 0.46, 0.62, 1)
+Button/colors/font_focus_color = Color(1, 0.92, 0.6, 1)
+Button/colors/font_hover_color = Color(1, 0.92, 0.6, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_normal_color = Color(1, 1, 1, 1)
+Button/font_sizes/font_size = 20
+Button/styles/disabled = SubResource("b_desh")
+Button/styles/focus = SubResource("b_hover")
+Button/styles/hover = SubResource("b_hover")
+Button/styles/normal = SubResource("b_normal")
+Button/styles/pressed = SubResource("b_pulsado")
+CajaCinta/base_type = &"PanelContainer"
+CajaCinta/styles/panel = SubResource("cinta")
+CajaDorado/base_type = &"PanelContainer"
+CajaDorado/styles/panel = SubResource("p_dorado")
+CajaHundido/base_type = &"PanelContainer"
+CajaHundido/styles/panel = SubResource("p_hundido")
+CajaInterior/base_type = &"PanelContainer"
+CajaInterior/styles/panel = SubResource("p_interior")
+CajaLista/base_type = &"PanelContainer"
+CajaLista/styles/panel = SubResource("p_lista")
+CajaTooltip/base_type = &"PanelContainer"
+CajaTooltip/styles/panel = SubResource("p_tooltip")
 CheckBox/colors/font_color = Color(0.95, 0.93, 1, 1)
-CheckBox/colors/font_hover_color = Color(1, 0.92, 0.6, 1)
-CheckBox/colors/font_pressed_color = Color(0.95, 0.93, 1, 1)
-CheckBox/colors/font_hover_pressed_color = Color(1, 0.92, 0.6, 1)
 CheckBox/colors/font_focus_color = Color(0.95, 0.93, 1, 1)
-CheckBox/font_sizes/font_size = 20
+CheckBox/colors/font_hover_color = Color(1, 0.92, 0.6, 1)
+CheckBox/colors/font_hover_pressed_color = Color(1, 0.92, 0.6, 1)
+CheckBox/colors/font_pressed_color = Color(0.95, 0.93, 1, 1)
 CheckBox/constants/h_separation = 12
-CheckButton/styles/normal = SubResource("vacio")
-CheckButton/styles/pressed = SubResource("vacio")
-CheckButton/styles/hover = SubResource("vacio")
-CheckButton/styles/hover_pressed = SubResource("vacio")
-CheckButton/styles/focus = SubResource("vacio")
-CheckButton/styles/disabled = SubResource("vacio")
-CheckButton/colors/font_color = Color(0.95, 0.93, 1, 1)
-CheckButton/colors/font_hover_color = Color(1, 0.92, 0.6, 1)
-CheckButton/colors/font_pressed_color = Color(0.95, 0.93, 1, 1)
-CheckButton/colors/font_hover_pressed_color = Color(1, 0.92, 0.6, 1)
-CheckButton/colors/font_focus_color = Color(0.95, 0.93, 1, 1)
-CheckButton/font_sizes/font_size = 20
-CheckButton/constants/h_separation = 12
+CheckBox/font_sizes/font_size = 20
 CheckBox/icons/checked = ExtResource("iconos_x2_casilla_marcada")
-CheckBox/icons/unchecked = ExtResource("iconos_x2_casilla_vacia")
 CheckBox/icons/radio_checked = ExtResource("iconos_x2_radio_marcado")
 CheckBox/icons/radio_unchecked = ExtResource("iconos_x2_radio_vacio")
+CheckBox/icons/unchecked = ExtResource("iconos_x2_casilla_vacia")
+CheckBox/styles/disabled = SubResource("vacio")
+CheckBox/styles/focus = SubResource("vacio")
+CheckBox/styles/hover = SubResource("vacio")
+CheckBox/styles/hover_pressed = SubResource("vacio")
+CheckBox/styles/normal = SubResource("vacio")
+CheckBox/styles/pressed = SubResource("vacio")
+CheckButton/colors/font_color = Color(0.95, 0.93, 1, 1)
+CheckButton/colors/font_focus_color = Color(0.95, 0.93, 1, 1)
+CheckButton/colors/font_hover_color = Color(1, 0.92, 0.6, 1)
+CheckButton/colors/font_hover_pressed_color = Color(1, 0.92, 0.6, 1)
+CheckButton/colors/font_pressed_color = Color(0.95, 0.93, 1, 1)
+CheckButton/constants/h_separation = 12
+CheckButton/font_sizes/font_size = 20
 CheckButton/icons/checked = ExtResource("barras_x2_toggle_encendido")
 CheckButton/icons/checked_disabled = ExtResource("barras_x2_toggle_encendido")
 CheckButton/icons/unchecked = ExtResource("barras_x2_toggle_apagado")
 CheckButton/icons/unchecked_disabled = ExtResource("barras_x2_toggle_apagado")
-HSlider/styles/slider = SubResource("slider_bg")
+CheckButton/styles/disabled = SubResource("vacio")
+CheckButton/styles/focus = SubResource("vacio")
+CheckButton/styles/hover = SubResource("vacio")
+CheckButton/styles/hover_pressed = SubResource("vacio")
+CheckButton/styles/normal = SubResource("vacio")
+CheckButton/styles/pressed = SubResource("vacio")
+HSlider/icons/grabber = ExtResource("barras_x2_slider_tirador")
+HSlider/icons/grabber_disabled = ExtResource("barras_x2_slider_tirador")
+HSlider/icons/grabber_highlight = ExtResource("barras_x2_slider_tirador")
 HSlider/styles/grabber_area = SubResource("vacio")
 HSlider/styles/grabber_area_highlight = SubResource("vacio")
-HSlider/icons/grabber = ExtResource("barras_x2_slider_tirador")
-HSlider/icons/grabber_highlight = ExtResource("barras_x2_slider_tirador")
-HSlider/icons/grabber_disabled = ExtResource("barras_x2_slider_tirador")
-ProgressBar/styles/background = SubResource("barra_bg")
-ProgressBar/styles/fill = SubResource("barra_fill")
+HSlider/styles/slider = SubResource("slider_bg")
+Label/colors/font_color = Color(0.95, 0.93, 1, 1)
+Label/font_sizes/font_size = 20
+Panel/styles/panel = SubResource("p_dialogo")
+PanelCinta/base_type = &"Panel"
+PanelCinta/styles/panel = SubResource("cinta")
+PanelContainer/styles/panel = SubResource("p_dialogo")
+PanelDorado/base_type = &"Panel"
+PanelDorado/styles/panel = SubResource("p_dorado")
+PanelHundido/base_type = &"Panel"
+PanelHundido/styles/panel = SubResource("p_hundido")
+PanelInterior/base_type = &"Panel"
+PanelInterior/styles/panel = SubResource("p_interior")
+PanelLista/base_type = &"Panel"
+PanelLista/styles/panel = SubResource("p_lista")
+PanelTooltip/base_type = &"Panel"
+PanelTooltip/styles/panel = SubResource("p_tooltip")
 ProgressBar/colors/font_color = Color(0.95, 0.93, 1, 1)
 ProgressBar/font_sizes/font_size = 16
+ProgressBar/styles/background = SubResource("barra_bg")
+ProgressBar/styles/fill = SubResource("barra_fill")
+RichTextLabel/colors/default_color = Color(0.95, 0.93, 1, 1)
+RichTextLabel/font_sizes/bold_font_size = 22
+RichTextLabel/font_sizes/italics_font_size = 22
+RichTextLabel/font_sizes/normal_font_size = 22

@@ -9,10 +9,16 @@ var _cam_jugador: Camera2D
 var _tienda: Interactuable
 var _luces_falladas := false
 
+func audio_escena() -> Dictionary:
+	return {"musica": "lumenar", "ambiente": ["viento"]}
+
 func secuencia() -> void:
 	_cam_paneo = get_node_or_null("../CamaraPaneo") as Camera2D
 	_tienda = get_node_or_null("../Tienda/Interactuable") as Interactuable
 	if jugador == null:
+		return
+	if completa():
+		_modo_libre()
 		return
 	_cam_jugador = jugador.find_child("Camera2D", true, false) as Camera2D
 	# La cámara del jugador calcula sus límites un frame después de _ready.
@@ -27,7 +33,27 @@ func secuencia() -> void:
 			await DialogueManager.dialogue_finished
 	await esperar(0.6)
 	if is_inside_tree():
+		completar()
 		ir_a(escena_siguiente)
+
+## Sala ya completada: sin paneo ni tienda. Lumenar apagada salvo que el jefe ya esté derrotado.
+func _modo_libre() -> void:
+	if _tienda:
+		_tienda.habilitado = false
+	if EstadoJuego.flags.get("c1_jefe_derrotado", false):
+		return
+	for l in get_tree().get_nodes_in_group("luces_ciudad"):
+		if l is CanvasItem:
+			l.modulate.a = 0.04
+	for r in get_tree().get_nodes_in_group("runas"):
+		if r is CanvasItem:
+			r.visible = false
+	for c in get_tree().get_nodes_in_group("corrientes"):
+		if c.has_method("apagar"):
+			c.apagar(0.01)
+	for a in get_tree().get_nodes_in_group("automatas"):
+		if a.has_method("detener"):
+			a.detener()
 
 func _paneo_colina() -> void:
 	cine(true)

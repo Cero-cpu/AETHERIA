@@ -125,6 +125,7 @@ blend_mode = 1
 texture_filter = 1
 scroll_scale = Vector2(0.02, 0.01)
 repeat_size = Vector2(576, 0)
+repeat_times = 12
 
 [node name="Copia-2" type="Sprite2D" parent="Cielo" unique_id=623735620]
 position = Vector2(-1440, 129.37)
@@ -161,6 +162,7 @@ modulate = Color(1, 1, 1, 0.7)
 texture_filter = 1
 scroll_scale = Vector2(0.06, 0.02)
 repeat_size = Vector2(230.4, 0)
+repeat_times = 12
 autoscroll = Vector2(-3, 0)
 
 [node name="Copia-2" type="Sprite2D" parent="Nubes" unique_id=1503245913]
@@ -197,6 +199,7 @@ centered = false
 texture_filter = 1
 scroll_scale = Vector2(0.15, 0.08)
 repeat_size = Vector2(576, 0)
+repeat_times = 12
 
 [node name="Copia-2" type="Sprite2D" parent="SkylineLejano" unique_id=2114150909]
 position = Vector2(-1440, 153.95999)
@@ -601,6 +604,7 @@ script = ExtResource("5_fkck0")
 texture_filter = 1
 scroll_scale = Vector2(0.3, 0.15)
 repeat_size = Vector2(384, 0)
+repeat_times = 12
 
 [node name="Copia-2" type="Sprite2D" parent="CiudadLejana" unique_id=1640734596]
 position = Vector2(-960, 148.54999)

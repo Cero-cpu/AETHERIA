@@ -188,6 +188,8 @@ func recibir_dano(cantidad: float, origen_impacto: Vector2 = Vector2.ZERO) -> vo
 
 	# ---- 2. EFECTO SHADER: BLANQUEADO DE BORDES Y CUERPO ----
 	_activar_efecto_blanqueado_hit()
+	if vida_actual > 0.0:
+		Juice.golpe_dado(self)
 
 	# ---- 3. DEFORMACIÓN DE IMPACTO (SQUASH & STRETCH) ----
 	_animar_deformacion_golpe()
@@ -198,7 +200,7 @@ func recibir_dano(cantidad: float, origen_impacto: Vector2 = Vector2.ZERO) -> vo
 		estado_actual = Estado.HERIDO
 		var tree = get_tree()
 		if tree:
-			tree.create_timer(duracion_hitstun).timeout.connect(func():
+			tree.create_timer(duracion_hitstun, false).timeout.connect(func():
 				if estado_actual == Estado.HERIDO:
 					estado_actual = Estado.PERSECUCION if objetivo_jugador else Estado.PATRULLA
 			)
@@ -252,7 +254,7 @@ func aplicar_stun(duracion: float) -> void:
 	# Programar la liberación del stun
 	var tree = get_tree()
 	if tree:
-		tree.create_timer(duracion).timeout.connect(_liberar_stun)
+		tree.create_timer(duracion, false).timeout.connect(_liberar_stun)
 
 func _liberar_stun() -> void:
 	if estado_actual != Estado.STUNNED:
@@ -273,6 +275,7 @@ func _liberar_stun() -> void:
 
 func _morir() -> void:
 	estado_actual = Estado.MUERTO
+	Juice.muerte_enemigo(self)
 	enemigo_muerto.emit()
 	velocity = Vector2.ZERO
 

@@ -1,5 +1,6 @@
 extends CanvasLayer
 
+const ZonaSegura := preload("res://sistemas/ui_tema/zona_segura.gd")
 signal ataque_basico_pressed
 signal dash_pressed
 signal habilidad_1_pressed
@@ -17,6 +18,7 @@ signal salto_pressed
 func _ready() -> void:
 	# Mantener la UI de controles táctiles por encima del gameplay
 	layer = 10
+	ZonaSegura.vincular($Control)
 	
 	if boton_ataque:
 		boton_ataque.button_down.connect(_on_ataque_pressed)

@@ -8,19 +8,66 @@ var jugador: PersonajeBase
 ## Margen (px de mundo) bajo el suelo (y=0) hasta donde puede ver la camara; 0 = sin ajuste.
 @export var limite_inferior_camara := 80.0
 @export var zoom_camara := 2.0
+## Puertas de vuelta bloqueadas mientras la sala no esté completa (primera pasada lineal).
+@export var bloquear_atras_hasta_completar := true
+var sala_id := ""
+## true mientras corre el guion de primera vez.
+var en_secuencia := false
+
+## Perezoso: vale antes de super._ready().
+func get_sala_id() -> String:
+	if sala_id == "":
+		sala_id = Mundo.id_de_escena(get_parent())
+	return sala_id
+
+func hecho(clave: String) -> bool:
+	return EstadoJuego.hecho(get_sala_id(), clave)
+
+func marcar(clave: String) -> void:
+	EstadoJuego.marcar_hecho(get_sala_id(), clave)
+
+func completa() -> bool:
+	return hecho("completa")
+
+func completar() -> void:
+	marcar("completa")
+	bloquear_conexiones(false)
+	Partida.autoguardar("sala_completa")
+
+func bloquear_conexiones(si: bool) -> void:
+	for p in Mundo.puertas():
+		p.habilitada = not si
+
+func es_libre() -> bool:
+	return completa() and not en_secuencia and jugador != null and not jugador.entrada_bloqueada and not DialogueManager.is_active
+
+func _habilidades_efectivas() -> Array[String]:
+	if habilidades_iniciales.has("__ninguna") or habilidades_iniciales.is_empty():
+		return habilidades_iniciales.duplicate()      # restricción de sala / [] = todas
+	var r: Array[String] = habilidades_iniciales.duplicate()
+	for h in EstadoJuego.habilidades_desbloqueadas:
+		if not r.has(h):
+			r.append(h)
+	return r
 
 func _ready() -> void:
 	jugador = get_tree().get_first_node_in_group("player") as PersonajeBase
+	Mundo.preparar_sala(get_parent(), self)
 	DialogueManager.event_triggered.connect(_on_evento)
 	if jugador:
 		jugador.personaje_murio.connect(_on_muerte)
 		_aplicar_zoom()
 		_ajustar_limite_camara()
 		Hud.activar(jugador)
-	EstadoJuego.set_habilidades(habilidades_iniciales)
+	EstadoJuego.desbloquear_habilidades(habilidades_iniciales)
+	EstadoJuego.set_habilidades(_habilidades_efectivas())
 	EstadoJuego.guardar_instantanea()
 	EstadoJuego.reintentando = false
+	_aplicar_audio()
+	bloquear_conexiones(bloquear_atras_hasta_completar and not completa())
+	en_secuencia = not completa()
 	await secuencia()
+	en_secuencia = false
 
 func _exit_tree() -> void:
 	if DialogueManager.event_triggered.is_connected(_on_evento):
@@ -52,6 +99,19 @@ func _aplicar_zoom() -> void:
 		if "target_zoom" in cam:
 			cam.set("target_zoom", Vector2(zoom_camara, zoom_camara))
 		cam.zoom = Vector2(zoom_camara, zoom_camara)
+
+## Virtual: audio de la escena. Claves: musica (String), ambiente (String o Array), superficie ("hierba"/"madera").
+func audio_escena() -> Dictionary:
+	return {}
+
+func _aplicar_audio() -> void:
+	var a := audio_escena()
+	if a.is_empty():
+		return
+	Audio.superficie = a.get("superficie", "hierba")
+	if a.has("musica"):
+		Audio.musica(a["musica"], 1.5)
+	Audio.ambiente(a.get("ambiente", ""))
 
 ## Virtual: guion de la escena.
 func secuencia() -> void:
@@ -108,4 +168,4 @@ func ir_a(ruta: String) -> void:
 func _on_muerte() -> void:
 	await esperar(1.5)
 	if is_inside_tree():
-		EstadoJuego.reintentar_escena()
+		Partida.reaparecer(self)

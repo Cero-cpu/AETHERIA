@@ -49,10 +49,13 @@ var _current_pitch_base: float = 1.0
 var _voice_char_interval: int = 1
 var _chars_since_last_sound: int = 0
 var _parsed_text: String = ""
+var _fit: Array[float] = [1.0, 1.0, 1.0, 1.0]   # escala de ajuste por slot (alto maximo)
+var _botones_ocultos_por_dialogo := false
 
 # ══════════════════════════════════════════════════════════════════
 #  CONSTANTES
 # ══════════════════════════════════════════════════════════════════
+const ZonaSegura := preload("res://sistemas/ui_tema/zona_segura.gd")
 const SLOT_COUNT    := 4
 const TYPING_SPEED  := 0.035   # segundos por carácter
 const DIM_COLOR     := Color(0.45, 0.45, 0.55, 1.0)
@@ -66,6 +69,8 @@ const BOB_PX        := 3.0
 const TXT_LEFT_PORTRAIT := 190.0
 const TXT_LEFT_NO_PORT  := 34.0
 const PORTRAIT_INNER    := 132.0   # hueco interior del marco (148 - 2*8)
+const SLOT_ALTO_MAX     := 0.45    # los personajes de fondo no ocupan mas de este % del alto
+const SLOT_SOLAPE_CAJA  := 36.0    # px que el personaje se mete tras la caja de dialogo
 
 # ══════════════════════════════════════════════════════════════════
 #  ESTADO DEL TYPEWRITER
@@ -85,6 +90,9 @@ func _ready() -> void:
 		slot.visible = false
 	_continue_ind.visible = false
 	_aplicar_layout(true)
+	ZonaSegura.vincular(_scene)
+	_scene.resized.connect(_ajustar_slots)
+	visibility_changed.connect(_on_visibilidad)
 
 func _collect_slot_refs() -> void:
 	## Recoge los 4 slots de fondo y sus sprites del árbol de escena.
@@ -111,7 +119,7 @@ func setup_characters(scene_chars: Array, chars_data: Dictionary) -> void:
 	for i in range(SLOT_COUNT):
 		_slot_nodes[i].visible = false
 		_sprite_nodes[i].modulate = BRIGHT_COLOR
-		_sprite_nodes[i].scale    = Vector2.ONE
+		_sprite_nodes[i].scale    = Vector2.ONE * _fit[i]
 
 	# Encender los usados
 	for sc in scene_chars:
@@ -135,6 +143,7 @@ func update_character_sprite(slot: int, frames: SpriteFrames, expression: String
 			sp.play("idle")
 		elif frames.get_animation_names().size() > 0:
 			sp.play(frames.get_animation_names()[0])
+	_ajustar_slot(idx)
 
 ## Actualiza el retrato en el cuadro izquierdo de la barra inferior.
 ## Llamar después de update_character_sprite() para reflejar al hablante actual.
@@ -175,6 +184,45 @@ func _aplicar_layout(con_retrato: bool) -> void:
 	_dlg_text.offset_left = izq
 	_name_box.offset_left = izq
 	_name_box.size.x = maxf(_name_box.size.x, 120.0)
+
+## Alto del primer frame del sprite del slot (0 si no hay).
+func _alto_sprite(sp: AnimatedSprite2D) -> float:
+	if sp.sprite_frames == null or not sp.sprite_frames.has_animation(sp.animation):
+		return 0.0
+	if sp.sprite_frames.get_frame_count(sp.animation) == 0:
+		return 0.0
+	var tex := sp.sprite_frames.get_frame_texture(sp.animation, 0)
+	return float(tex.get_height()) if tex else 0.0
+
+## Reduce el personaje de fondo para que no pase del SLOT_ALTO_MAX del alto, centrado en su slot
+## y con los pies apoyados justo tras la caja de dialogo (todo relativo al tamano actual: re-ancla en cualquier aspecto).
+func _ajustar_slot(i: int) -> void:
+	var sp := _sprite_nodes[i]
+	var alto := _alto_sprite(sp)
+	if alto <= 0.0:
+		return
+	var max_h := _scene.size.y * SLOT_ALTO_MAX
+	_fit[i] = minf(1.0, max_h / alto)
+	var slot := _slot_nodes[i]
+	var caja_top: float = _scene.size.y + $DialogueScene/DialogueBox.offset_top   # borde superior de la caja
+	var pies: float = caja_top + SLOT_SOLAPE_CAJA - slot.position.y
+	sp.position = Vector2(slot.size.x * 0.5, pies - alto * _fit[i] * 0.5)
+	sp.scale = Vector2.ONE * _fit[i] * (SCALE_SPEAKER.x if sp.modulate == BRIGHT_COLOR else SCALE_SILENT.x)
+
+func _ajustar_slots() -> void:
+	for i in range(SLOT_COUNT):
+		_ajustar_slot(i)
+
+## Mientras hay dialogo se ocultan los controles tactiles (no tapan la caja ni roban toques).
+func _on_visibilidad() -> void:
+	var hud := get_node_or_null("/root/Hud")
+	if hud == null or not hud.has_method("pausar_botones_tactiles"):
+		return
+	if visible:
+		_botones_ocultos_por_dialogo = hud.call("pausar_botones_tactiles", true)
+	elif _botones_ocultos_por_dialogo:
+		_botones_ocultos_por_dialogo = false
+		hud.call("pausar_botones_tactiles", false)
 
 ## Muestra los datos de una línea: nombre, color, retrato, texto y resaltado.
 func show_line(line_data: Dictionary) -> void:
@@ -289,10 +337,10 @@ func _update_speaker_highlight(speaker_slot: int) -> void:
 		var tween := create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
 		if i == speaker_slot - 1:
 			tween.tween_property(sp, "modulate", BRIGHT_COLOR, 0.18)
-			tween.parallel().tween_property(sp, "scale", SCALE_SPEAKER, 0.18)
+			tween.parallel().tween_property(sp, "scale", SCALE_SPEAKER * _fit[i], 0.18)
 		else:
 			tween.tween_property(sp, "modulate", DIM_COLOR, 0.18)
-			tween.parallel().tween_property(sp, "scale", SCALE_SILENT, 0.18)
+			tween.parallel().tween_property(sp, "scale", SCALE_SILENT * _fit[i], 0.18)
 
 # ══════════════════════════════════════════════════════════════════
 #  INPUT — avanzar con ui_accept, bloquea propagación al juego

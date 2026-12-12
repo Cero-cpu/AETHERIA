@@ -18,8 +18,14 @@ func _process(_d: float) -> void:
 	%ParallaxMarchito.modulate.a = clampf(inverse_lerp(400.0, 1700.0, x), 0.0, 1.0)
 	%TintePaisaje.color = Color.WHITE.lerp(COLOR_GRIS, clampf(inverse_lerp(300.0, 2100.0, x), 0.0, 1.0))
 
+func audio_escena() -> Dictionary:
+	return {"musica": "bosque_marchito", "ambiente": ["viento"]}
+
 func secuencia() -> void:
 	if jugador == null:
+		return
+	if completa():
+		_modo_libre()
 		return
 	jugador.accion_ejecutada.connect(func(a: String): _acciones.append(a))
 	%Salida.monitoring = false
@@ -77,6 +83,16 @@ func secuencia() -> void:
 	%BloqueoSalida.queue_free()
 	%Salida.monitoring = true
 	objetivo("Continúa hacia Lumenar")
+	completar()
+
+## Sala ya completada: sin árbol ni raíz interactivos, salida abierta, sin enemigos.
+func _modo_libre() -> void:
+	%BloqueoArbol.queue_free()
+	%InteractuarArbol.habilitado = false
+	%InteractuarRaiz.habilitado = false
+	%BloqueoSalida.queue_free()
+	%Salida.monitoring = true
+	paso = "libre"
 
 func _on_evento(id: String) -> void:
 	if id == "e3_rugido":

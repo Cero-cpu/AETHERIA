@@ -27,6 +27,7 @@ func ejecutar_mecanica() -> void:
 		return
 		
 	cooldown_timer = cadencia_disparo
+	_notificar()
 	if personaje:
 		personaje.play_action_anim(anim_disparo)
 		# Si hay una escena de proyectil configurada, se instancia

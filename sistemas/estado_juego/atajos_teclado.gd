@@ -8,11 +8,12 @@ static func registrar() -> void:
 	_asegurar("ui_left", [_tecla(KEY_A)])
 	_asegurar("ui_right", [_tecla(KEY_D)])
 	_asegurar("salto", [_tecla(KEY_SPACE), _tecla(KEY_W)])
-	_asegurar("ataque_basico", [_tecla(KEY_J), _raton(MOUSE_BUTTON_LEFT)])
+	_asegurar("ataque_basico", [_tecla(KEY_J)])
 	_asegurar("dash", [_tecla(KEY_K), _tecla(KEY_SHIFT)])
 	_asegurar("habilidad_1", [_tecla(KEY_L)])
 	_asegurar("habilidad_definitiva", [_tecla(KEY_I)])
 	_asegurar("interactuar", [_tecla(KEY_E)])
+	_asegurar("mapa", [_tecla(KEY_M), _tecla(KEY_TAB)])
 
 static func _asegurar(accion: String, eventos: Array) -> void:
 	if not InputMap.has_action(accion):

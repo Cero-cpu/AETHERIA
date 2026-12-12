@@ -15,12 +15,22 @@ extends CharacterBody2D
 @export var jump_time_to_peak: float = 0.30
 @export var jump_time_to_descent: float = 0.24
 @export var max_fall_speed: float = 900.0
+## Cerca del ápice del salto (|vel.y| < umbral) la gravedad se multiplica por apex_gravity_multiplier (breve "flotación").
+@export var apex_umbral: float = 90.0
+@export_range(0.2, 1.0, 0.05) var apex_gravity_multiplier: float = 0.6
 
 @export_category("Mecánicas Avanzadas (Game Feel)")
 @export var max_jumps: int = 2
 @export var coyote_time: float = 0.12
 @export var jump_buffer_time: float = 0.12
 @export var variable_jump_multiplier: float = 0.5
+## Ventana (s) en que una pulsación de ataque/dash/habilidad se recuerda si el personaje está ocupado.
+@export var accion_buffer_time: float = 0.2
+
+@export_category("Retroceso al recibir daño")
+@export var knockback_fuerza: float = 170.0
+@export var knockback_vertical: float = 120.0
+@export var knockback_duracion: float = 0.14
 
 @export_category("Habilidades y Dash Base")
 @export var dash_speed: float = 550.0
@@ -62,6 +72,9 @@ var fall_gravity: float
 
 var coyote_timer: float = 0.0
 var jump_buffer_timer: float = 0.0
+var _salto_cortable := false
+var _buffer_acciones: Dictionary = {}
+var _knockback_t := 0.0
 var jumps_left: int = 0
 var facing_direction: float = 1.0
 
@@ -101,6 +114,13 @@ var invulnerable := false
 var acciones_permitidas: Array[String] = []
 @export var tiempo_invulnerable_tras_golpe := 0.7
 var _tween_parpadeo: Tween = null
+## Invulnerabilidad propia del parpadeo post-golpe (no pisa `invulnerable` de los directores).
+var _invuln_golpe := false
+var _hit_timer := 0.0
+var _frame_bloqueo := -100
+var _clic_ataque := false
+## Si Vespera cae por debajo de esta Y global, muere (caída al vacío).
+@export var limite_caida_y := 600.0
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -119,6 +139,7 @@ func _ready() -> void:
 	
 	_inicializar_sistema_sonidos()
 	_inicializar_componentes_mecanicas()
+	Audio.registrar_personaje(self)
 
 ## Registra nodos componentes existentes o crea los componentes base por defecto si no hay ninguno
 func _inicializar_componentes_mecanicas() -> void:
@@ -196,9 +217,18 @@ func calculate_physics_parameters() -> void:
 	fall_gravity = (2.0 * jump_height) / (jump_time_to_descent * jump_time_to_descent)
 
 func is_action_just_pressed_safe(action: String) -> bool:
+	if Engine.get_physics_frames() - _frame_bloqueo <= 2:
+		return false
 	if action.is_empty() or not InputMap.has_action(action):
 		return false
 	return Input.is_action_just_pressed(action)
+
+## Clic izquierdo REAL de ratón que la UI no consumió = ataque básico.
+## El toque emulado como clic (DEVICE_ID_EMULATION) se ignora: los botones táctiles ya gestionan sus acciones.
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT \
+			and event.device != InputEvent.DEVICE_ID_EMULATION:
+		_clic_ataque = true
 
 func is_action_just_released_safe(action: String) -> bool:
 	if action.is_empty() or not InputMap.has_action(action):
@@ -224,8 +254,24 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
-	var dialogue_mgr = get_node_or_null("/root/DialogueManager")
-	if (dialogue_mgr and dialogue_mgr.get("is_active") == true) or entrada_bloqueada:
+	if global_position.y > limite_caida_y:
+		vida_actual = 0.0
+		vida_cambiada.emit(0.0, vida_maxima)
+		morir()
+		return
+
+	if is_hit:
+		_hit_timer -= delta
+		if _hit_timer <= 0.0:
+			is_hit = false
+
+	if DialogueManager.is_active or entrada_bloqueada:
+		_frame_bloqueo = Engine.get_physics_frames()
+		jump_buffer_timer = 0.0
+		_buffer_acciones.clear()
+		_knockback_t = 0.0
+		_clic_ataque = false
+		_cancelar_mecanicas()
 		if is_taunting:
 			cancelar_taunt()
 		if not is_on_floor():
@@ -238,7 +284,12 @@ func _physics_process(delta: float) -> void:
 			facing_direction = signf(dir_f)
 			if animated_sprite:
 				animated_sprite.flip_h = dir_f < 0.0
-			play_anim_if_exists("run")
+		if not is_on_floor():
+			if not play_anim_if_exists("fall"):
+				play_anim_if_exists("jump")
+		elif not is_zero_approx(dir_f):
+			if not play_anim_if_exists("walk"):
+				play_anim_if_exists("run")
 		else:
 			play_anim_if_exists("idle")
 		move_and_slide()
@@ -260,18 +311,41 @@ func _physics_process(delta: float) -> void:
 
 	# --- 2. MANEJO DE MOVIMIENTO EXCLUSIVO DE DASH EN CURSO ---
 	if is_dashing:
+		if not is_on_floor():
+			coyote_timer = 0.0
+		if is_action_just_pressed_safe("salto") or is_action_just_pressed_safe("ui_accept"):
+			jump_buffer_timer = jump_buffer_time
+		_registrar_buffer_acciones(delta)
 		move_and_slide()
 		return
 
 	# --- 3. DETECCIÓN DE ENTRADA Y ACTIVACIÓN DE MECÁNICAS ---
+	# Input buffering: una pulsación se recuerda `accion_buffer_time` s y se ejecuta en cuanto el personaje queda libre.
 	for comp in componentes_mecanicas:
-		if not comp.action_name.is_empty() and is_action_just_pressed_safe(comp.action_name):
-			if not acciones_permitidas.is_empty() and not acciones_permitidas.has(comp.action_name):
-				continue
+		var nombre: String = comp.action_name
+		if nombre.is_empty():
+			continue
+		var t: float = _buffer_acciones.get(nombre, 0.0)
+		var fresca := is_action_just_pressed_safe(nombre) or (_clic_ataque and nombre == "ataque_basico")
+		if fresca:
+			t = accion_buffer_time
+		elif t > 0.0:
+			t -= delta
+		if t <= 0.0:
+			_buffer_acciones[nombre] = 0.0
+			continue
+		if not acciones_permitidas.is_empty() and not acciones_permitidas.has(nombre):
+			_buffer_acciones[nombre] = 0.0
+			continue
+		# Pulsación nueva: se notifica siempre (el ataque ya encadena su combo); recordada: solo cuando está libre.
+		if fresca or not is_action_busy():
 			if is_taunting:
 				cancelar_taunt()
-			accion_ejecutada.emit(comp.action_name)
 			comp.ejecutar_mecanica()
+			if comp.esta_activa():
+				t = 0.0
+		_buffer_acciones[nombre] = t
+	_clic_ataque = false
 	
 	# Verificación de fallback para acción alternativa de definitiva ("definitiva" / "habilidad_2")
 	if not is_action_busy():
@@ -299,6 +373,8 @@ func _physics_process(delta: float) -> void:
 	# --- 6. GRAVEDAD ---
 	if not is_on_floor():
 		var current_gravity = jump_gravity if velocity.y < 0.0 else fall_gravity
+		if absf(velocity.y) < apex_umbral:
+			current_gravity *= apex_gravity_multiplier
 		velocity.y += current_gravity * delta
 		velocity.y = minf(velocity.y, max_fall_speed)
 
@@ -311,8 +387,13 @@ func _physics_process(delta: float) -> void:
 			perform_jump()
 
 	# --- 8. SALTO VARIABLE ---
-	if (is_action_just_released_safe("salto") or is_action_just_released_safe("ui_accept")) and velocity.y < 0.0:
-		velocity.y *= variable_jump_multiplier
+	# Soltar el botón corta la subida (también si se soltó durante un dash o antes de empezar el salto).
+	if _salto_cortable:
+		if velocity.y >= 0.0:
+			_salto_cortable = false
+		elif not ((InputMap.has_action("salto") and Input.is_action_pressed("salto")) or Input.is_action_pressed("ui_accept")):
+			velocity.y *= variable_jump_multiplier
+			_salto_cortable = false
 
 	# --- 9. MOVIMIENTO HORIZONTAL ---
 	var accel = get_acceleration()
@@ -330,7 +411,11 @@ func _physics_process(delta: float) -> void:
 		if animated_sprite:
 			animated_sprite.flip_h = (direction < 0.0)
 
-	if movement_blocked:
+	if _knockback_t > 0.0:
+		# Retroceso tras un golpe: el control horizontal vuelve al acabar
+		_knockback_t -= delta
+		velocity.x = move_toward(velocity.x, 0.0, decel * 0.15 * delta)
+	elif movement_blocked:
 		velocity.x = move_toward(velocity.x, 0.0, decel * delta)
 	elif direction != 0.0:
 		velocity.x = move_toward(velocity.x, direction * max_speed, accel * delta)
@@ -469,7 +554,7 @@ func ejecutar_taunt() -> void:
 	if not anim_reproducida:
 		var tree = get_tree()
 		if tree:
-			tree.create_timer(1.5).timeout.connect(func():
+			tree.create_timer(1.5, false).timeout.connect(func():
 				if is_taunting:
 					_finalizar_taunt()
 			)
@@ -496,33 +581,59 @@ func _finalizar_taunt() -> void:
 # ==========================================================
 
 ## Aplica daño numérico, reproduce sonido de golpe o muerte según la vida restante
-func recibir_dano(cantidad: float, _origen: Vector2 = Vector2.ZERO) -> void:
-	if is_dead or invulnerable or is_dashing:
+func recibir_dano(cantidad: float, origen: Vector2 = Vector2.ZERO) -> void:
+	if is_dead or invulnerable or _invuln_golpe or is_dashing:
 		return
 	vida_actual = maxf(0.0, vida_actual - cantidad)
 	vida_cambiada.emit(vida_actual, vida_maxima)
 	dano_recibido.emit(cantidad, vida_actual)
+	Juice.golpe_recibido(self)
 	if vida_actual <= 0.0:
 		morir()
 	else:
 		recibir_hit(cantidad)
+		_aplicar_knockback(origen)
 		_iniciar_invulnerabilidad_tras_golpe()
+
+## Empuja al personaje lejos del origen del golpe (o hacia atrás si no hay origen).
+func _aplicar_knockback(origen: Vector2) -> void:
+	if knockback_fuerza <= 0.0:
+		return
+	var dir := signf(global_position.x - origen.x) if origen != Vector2.ZERO else -facing_direction
+	if is_zero_approx(dir):
+		dir = -facing_direction
+	velocity = Vector2(dir * knockback_fuerza, -knockback_vertical)
+	_knockback_t = knockback_duracion
+
+## Registra pulsaciones de acciones mientras el personaje no puede procesarlas (p. ej. en pleno dash).
+func _registrar_buffer_acciones(delta: float) -> void:
+	for comp in componentes_mecanicas:
+		var nombre: String = comp.action_name
+		if nombre.is_empty():
+			continue
+		if is_action_just_pressed_safe(nombre) or (_clic_ataque and nombre == "ataque_basico"):
+			_buffer_acciones[nombre] = accion_buffer_time
+		elif _buffer_acciones.get(nombre, 0.0) > 0.0:
+			_buffer_acciones[nombre] -= delta
+	_clic_ataque = false
 
 ## Invulnerabilidad breve tras un golpe, con parpadeo de modulate.a
 func _iniciar_invulnerabilidad_tras_golpe() -> void:
 	if tiempo_invulnerable_tras_golpe <= 0.0 or not is_inside_tree():
 		return
-	invulnerable = true
+	_invuln_golpe = true
 	if _tween_parpadeo and _tween_parpadeo.is_valid():
 		_tween_parpadeo.kill()
-	var spr: CanvasItem = animated_sprite if animated_sprite else self
+	var spr: CanvasItem = self
+	if animated_sprite:
+		spr = animated_sprite
 	var pasos := maxi(1, int(tiempo_invulnerable_tras_golpe / 0.1))
 	_tween_parpadeo = create_tween()
 	for i in pasos:
 		_tween_parpadeo.tween_property(spr, "modulate:a", 0.35, 0.05)
 		_tween_parpadeo.tween_property(spr, "modulate:a", 1.0, 0.05)
 	_tween_parpadeo.finished.connect(func():
-		invulnerable = false
+		_invuln_golpe = false
 		if is_instance_valid(spr):
 			spr.modulate.a = 1.0)
 
@@ -532,6 +643,20 @@ func curar(cantidad: float) -> void:
 		return
 	vida_actual = minf(vida_maxima, vida_actual + cantidad)
 	vida_cambiada.emit(vida_actual, vida_maxima)
+
+## Revive al personaje en `pos` con la vida llena (reaparición suave en un checkpoint).
+func revivir(pos: Vector2) -> void:
+	is_dead = false
+	is_hit = false
+	_hit_timer = 0.0
+	vida_actual = vida_maxima
+	vida_cambiada.emit(vida_actual, vida_maxima)
+	global_position = pos
+	velocity = Vector2.ZERO
+	if animated_sprite:
+		animated_sprite.play()      # morir() puede haberlo pausado
+	play_anim_if_exists("idle")
+	_iniciar_invulnerabilidad_tras_golpe()
 
 ## Método para activar la animación 'hit' cuando el personaje sea golpeado
 func recibir_hit(_danio: float = 0.0) -> void:
@@ -547,12 +672,13 @@ func recibir_hit(_danio: float = 0.0) -> void:
 	is_dashing = false
 	is_using_skill = false
 	reproducir_sonido_recibir_dano()
-	play_action_anim("hit")
+	_hit_timer = minf(play_action_anim("hit"), 0.4)
 
 ## Provoca la muerte del personaje, reproduciendo su sonido y bloqueando inputs
 func morir() -> void:
 	if is_dead:
 		return
+	_cancelar_mecanicas()
 	is_dead = true
 	is_attacking = false
 	is_dashing = false
@@ -568,6 +694,22 @@ func morir() -> void:
 		if not play_anim_if_exists("muerte"):
 			if not play_anim_if_exists("morir"):
 				play_anim_if_exists("hit")
+				# "hit" es un bucle: congelar al terminar la primera pasada
+				if animated_sprite and animated_sprite.animation == "hit":
+					animated_sprite.animation_looped.connect(animated_sprite.pause, CONNECT_ONE_SHOT)
+
+## Cierra cualquier mecánica activa (dash/ataque/habilidad) para que no quede a medias.
+func _cancelar_mecanicas() -> void:
+	for comp in componentes_mecanicas:
+		if not is_instance_valid(comp) or not comp.esta_activa():
+			continue
+		if comp.has_method("finalizar_dash"):
+			comp.call("finalizar_dash")
+		elif comp.has_method("finalizar_ataque"):
+			comp.set("combo_buffered", false)
+			comp.call("finalizar_ataque")
+		elif comp.has_method("finalizar_habilidad"):
+			comp.call("finalizar_habilidad")
 
 func _buscar_componente_por_tipo(tipo: Variant) -> MecanicaBase:
 	for comp in componentes_mecanicas:
@@ -582,6 +724,7 @@ func perform_jump() -> void:
 	taunt_ejecutado = false
 
 	velocity.y = jump_velocity
+	_salto_cortable = true
 	accion_ejecutada.emit("salto")
 	var is_double_jump := (jumps_left < max_jumps - 1)
 	jumps_left -= 1
@@ -589,15 +732,16 @@ func perform_jump() -> void:
 	
 	reproducir_sonido_salto()
 	
-	if is_double_jump:
-		if not play_anim_if_exists("dublejump"):
-			if not play_anim_if_exists("doublejump"):
-				play_anim_if_exists("jump")
-	else:
-		play_anim_if_exists("jump")
+	if not is_action_busy():
+		if is_double_jump:
+			if not play_anim_if_exists("dublejump"):
+				if not play_anim_if_exists("doublejump"):
+					play_anim_if_exists("jump")
+		else:
+			play_anim_if_exists("jump")
 		
-	if animated_sprite and animated_sprite.animation in ["jump", "dublejump", "doublejump"]:
-		animated_sprite.set_frame_and_progress(0, 0.0)
+		if animated_sprite and animated_sprite.animation in ["jump", "dublejump", "doublejump"]:
+			animated_sprite.set_frame_and_progress(0, 0.0)
 
 func _on_action_anim_completed() -> void:
 	if not animated_sprite:
