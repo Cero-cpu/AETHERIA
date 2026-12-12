@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://capitulos/cap1/escenas/herramientas/generar_e1.gd" id="1_g"]
+
+[node name="GenerarE1" type="Node"]
+script = ExtResource("1_g")

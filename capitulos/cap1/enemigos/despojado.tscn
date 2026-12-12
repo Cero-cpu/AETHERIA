@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://personajes_scenes/POR REINOS/Sylvaneth/enemigos/goblin/goblin.tscn" id="1_base"]
+[ext_resource type="Script" path="res://capitulos/cap1/enemigos/despojado.gd" id="2_script"]
+
+[node name="Despojado" instance=ExtResource("1_base")]
+scale = Vector2(1.35, 1.35)
+script = ExtResource("2_script")
+vida_maxima = 90.0
+velocidad_persecucion = 144.0

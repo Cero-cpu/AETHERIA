@@ -1,0 +1,9 @@
+{
+	"scene_characters": [
+		{ "id": "Vespera", "slot": 2 }
+	],
+	"lines": [
+		{ "speaker_id": "Vespera", "expression": "sorpresa", "text": "..." },
+		{ "speaker_id": "Vespera", "expression": "seria", "text": "Definitivamente no estaba en mi lista de compras" }
+	]
+}

@@ -1,0 +1,8 @@
+{
+	"scene_characters": [
+		{ "id": "Vespera", "slot": 2 }
+	],
+	"lines": [
+		{ "speaker_id": "Vespera", "expression": "confundida", "text": "Y esto... Bueno, prefiero no saber qué era" }
+	]
+}

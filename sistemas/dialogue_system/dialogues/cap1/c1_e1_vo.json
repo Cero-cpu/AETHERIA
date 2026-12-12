@@ -1,0 +1,12 @@
+{
+	"scene_characters": [
+		{ "id": "Vespera", "slot": 2 }
+	],
+	"lines": [
+		{
+			"speaker_id": "Vespera",
+			"expression": "seria",
+			"text": "La gente suele pensar que vivir lejos de la civilización es una decisión complicada. No lo es. Basta con tener una casa, un poco de magia y una tolerancia bastante baja hacia los demás"
+		}
+	]
+}

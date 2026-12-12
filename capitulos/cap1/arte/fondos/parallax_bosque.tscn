@@ -1,0 +1,224 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/bosque/parallax_bosque_1.png" id="1_us36k"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/bosque/parallax_bosque_2.png" id="2_14i3x"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/bosque/parallax_bosque_3.png" id="3_ebijp"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/bosque/parallax_bosque_4.png" id="4_dg3mn"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/bosque/parallax_bosque_5.png" id="5_or76p"]
+
+[ext_resource type="Shader" path="res://capitulos/cap1/arte/fondos/niebla_lejana.gdshader" id="9_niebla"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lejos"]
+shader = ExtResource("9_niebla")
+shader_parameter/niebla = Color(0.23, 0.21, 0.42, 1)
+shader_parameter/cantidad = 0.55
+shader_parameter/desaturar = 0.55
+shader_parameter/oscurecer = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_medio"]
+shader = ExtResource("9_niebla")
+shader_parameter/niebla = Color(0.23, 0.21, 0.42, 1)
+shader_parameter/cantidad = 0.38
+shader_parameter/desaturar = 0.45
+shader_parameter/oscurecer = 0.08
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cerca"]
+shader = ExtResource("9_niebla")
+shader_parameter/niebla = Color(0.19, 0.17, 0.36, 1)
+shader_parameter/cantidad = 0.3
+shader_parameter/desaturar = 0.4
+shader_parameter/oscurecer = 0.05
+
+[node name="ParallaxBosque" type="Node2D" unique_id=613235452]
+
+[node name="Cielo" type="Parallax2D" parent="." unique_id=1348754636]
+texture_filter = 1
+scroll_scale = Vector2(0.02, 0.01)
+repeat_size = Vector2(504, 0)
+
+[node name="Copia-2" type="Sprite2D" parent="Cielo" unique_id=1396665054]
+position = Vector2(-1260, 184.37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_us36k")
+centered = false
+
+[node name="Copia-1" type="Sprite2D" parent="Cielo" unique_id=644359259]
+position = Vector2(-756, 184.37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_us36k")
+centered = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Cielo" unique_id=393059439]
+position = Vector2(-252, 184.37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_us36k")
+centered = false
+
+[node name="Copia1" type="Sprite2D" parent="Cielo" unique_id=1230251277]
+position = Vector2(252, 184.37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_us36k")
+centered = false
+
+[node name="Copia2" type="Sprite2D" parent="Cielo" unique_id=944249352]
+position = Vector2(756, 184.37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_us36k")
+centered = false
+
+[node name="Colinas" type="Parallax2D" parent="." unique_id=1322544082]
+texture_filter = 1
+scroll_scale = Vector2(0.08, 0.04)
+repeat_size = Vector2(504, 0)
+
+[node name="Copia-2" type="Sprite2D" parent="Colinas" unique_id=1098541241]
+position = Vector2(-1260, 112.48001)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_14i3x")
+centered = false
+
+[node name="Copia-1" type="Sprite2D" parent="Colinas" unique_id=1490272727]
+position = Vector2(-756, 112.48001)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_14i3x")
+centered = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Colinas" unique_id=1351545767]
+position = Vector2(-252, 112.48001)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_14i3x")
+centered = false
+
+[node name="Copia1" type="Sprite2D" parent="Colinas" unique_id=1648618037]
+position = Vector2(252, 112.48001)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_14i3x")
+centered = false
+
+[node name="Copia2" type="Sprite2D" parent="Colinas" unique_id=1528817429]
+position = Vector2(756, 112.48001)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_14i3x")
+centered = false
+
+[node name="ArbolesLejanos" type="Parallax2D" parent="." unique_id=1223776072]
+modulate = Color(1, 1, 1, 0.9)
+texture_filter = 1
+scroll_scale = Vector2(0.2, 0.1)
+repeat_size = Vector2(288, 0)
+
+[node name="Copia-2" type="Sprite2D" parent="ArbolesLejanos" unique_id=264476097]
+material = SubResource("ShaderMaterial_lejos")
+position = Vector2(-720, 75.70001)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ebijp")
+centered = false
+
+[node name="Copia-1" type="Sprite2D" parent="ArbolesLejanos" unique_id=2077437336]
+material = SubResource("ShaderMaterial_lejos")
+position = Vector2(-432, 75.70001)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ebijp")
+centered = false
+
+[node name="Sprite2D" type="Sprite2D" parent="ArbolesLejanos" unique_id=1918671771]
+material = SubResource("ShaderMaterial_lejos")
+position = Vector2(-144, 75.70001)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ebijp")
+centered = false
+
+[node name="Copia1" type="Sprite2D" parent="ArbolesLejanos" unique_id=723734829]
+material = SubResource("ShaderMaterial_lejos")
+position = Vector2(144, 75.70001)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ebijp")
+centered = false
+
+[node name="Copia2" type="Sprite2D" parent="ArbolesLejanos" unique_id=144900088]
+material = SubResource("ShaderMaterial_lejos")
+position = Vector2(432, 75.70001)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ebijp")
+centered = false
+
+[node name="ArbolesGrandes" type="Parallax2D" parent="." unique_id=1559726480]
+texture_filter = 1
+scroll_scale = Vector2(0.4, 0.2)
+repeat_size = Vector2(576, 0)
+
+[node name="Copia-2" type="Sprite2D" parent="ArbolesGrandes" unique_id=52732544]
+material = SubResource("ShaderMaterial_medio")
+position = Vector2(-1440, 52.399994)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_dg3mn")
+centered = false
+
+[node name="Copia-1" type="Sprite2D" parent="ArbolesGrandes" unique_id=1174725605]
+material = SubResource("ShaderMaterial_medio")
+position = Vector2(-864, 52.399994)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_dg3mn")
+centered = false
+
+[node name="Sprite2D" type="Sprite2D" parent="ArbolesGrandes" unique_id=1073216758]
+material = SubResource("ShaderMaterial_medio")
+position = Vector2(-288, 52.399994)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_dg3mn")
+centered = false
+
+[node name="Copia1" type="Sprite2D" parent="ArbolesGrandes" unique_id=840512881]
+material = SubResource("ShaderMaterial_medio")
+position = Vector2(288, 52.399994)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_dg3mn")
+centered = false
+
+[node name="Copia2" type="Sprite2D" parent="ArbolesGrandes" unique_id=488218579]
+material = SubResource("ShaderMaterial_medio")
+position = Vector2(864, 52.399994)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_dg3mn")
+centered = false
+
+[node name="Siluetas" type="Parallax2D" parent="." unique_id=666973551]
+modulate = Color(1, 1, 1, 0.5)
+texture_filter = 1
+scroll_scale = Vector2(0.65, 0.3)
+repeat_size = Vector2(336, 0)
+
+[node name="Copia-2" type="Sprite2D" parent="Siluetas" unique_id=1998441841]
+material = SubResource("ShaderMaterial_cerca")
+position = Vector2(-840, 98.1)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("5_or76p")
+centered = false
+
+[node name="Copia-1" type="Sprite2D" parent="Siluetas" unique_id=1335622218]
+material = SubResource("ShaderMaterial_cerca")
+position = Vector2(-504, 98.1)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("5_or76p")
+centered = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Siluetas" unique_id=1175927418]
+material = SubResource("ShaderMaterial_cerca")
+position = Vector2(-168, 98.1)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("5_or76p")
+centered = false
+
+[node name="Copia1" type="Sprite2D" parent="Siluetas" unique_id=215639645]
+material = SubResource("ShaderMaterial_cerca")
+position = Vector2(168, 98.1)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("5_or76p")
+centered = false
+
+[node name="Copia2" type="Sprite2D" parent="Siluetas" unique_id=584254972]
+material = SubResource("ShaderMaterial_cerca")
+position = Vector2(504, 98.1)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("5_or76p")
+centered = false

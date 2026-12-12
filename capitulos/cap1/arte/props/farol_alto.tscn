@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/lumenar/farol_alto.png" id="1_abrg3"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_dorado_128.png" id="2_r7ehm"]
+[ext_resource type="Script" path="res://capitulos/cap1/arte/props/luz_pulso.gd" id="3_o2bcn"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3mbk3"]
+blend_mode = 1
+
+[node name="FarolAlto" type="Node2D" unique_id=1223277949 groups=["luces_ciudad"]]
+scale = Vector2(0.64, 0.64)
+texture_filter = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1197235349]
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("1_abrg3")
+centered = false
+offset = Vector2(-33, -384)
+
+[node name="Halo" type="Sprite2D" parent="." unique_id=2020923707]
+modulate = Color(1, 1, 1, 0.8)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_3mbk3")
+position = Vector2(0.42156857, -110.7402)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("2_r7ehm")
+script = ExtResource("3_o2bcn")

@@ -1,0 +1,9 @@
+{
+	"scene_characters": [
+		{ "id": "Vespera", "slot": 2 }
+	],
+	"lines": [
+		{ "speaker_id": "habitante", "expression": "normal", "text": "¡Nos has salvado! ¡Muchas gracias!" },
+		{ "speaker_id": "Vespera", "expression": "sonriente", "text": "Sí, sí. No hay de qué. Si alguien pudiera agradecerme ayudándome a cargar mis compras, sería todavía mejor" }
+	]
+}

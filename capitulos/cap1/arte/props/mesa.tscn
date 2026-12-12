@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/cabana/mesa.png" id="1_diy23"]
+
+[node name="Mesa" type="Node2D" unique_id=1130982526]
+texture_filter = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1233588000]
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("1_diy23")
+centered = false
+offset = Vector2(-93, -63)

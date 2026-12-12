@@ -1,0 +1,8 @@
+{
+	"scene_characters": [
+		{ "id": "Vespera", "slot": 2 }
+	],
+	"lines": [
+		{ "speaker_id": "Vespera", "expression": "enojada", "text": "¡Muy bien! ¡Ya he tenido suficiente por hoy!" }
+	]
+}

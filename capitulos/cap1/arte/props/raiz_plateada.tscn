@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/bosque_marchito/raices.png" id="1_guq3u"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_teal_128.png" id="2_pm2nn"]
+[ext_resource type="Script" path="res://capitulos/cap1/arte/props/luz_pulso.gd" id="3_sglwg"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_j2kyd"]
+blend_mode = 1
+
+[node name="RaizPlateada" type="Node2D" unique_id=957924951]
+texture_filter = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2113144847]
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("1_guq3u")
+centered = false
+offset = Vector2(-274.5, -174)
+
+[node name="Halo" type="Sprite2D" parent="." unique_id=400762037]
+modulate = Color(1, 1, 1, 0.35)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_j2kyd")
+position = Vector2(0.16666667, -28)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("2_pm2nn")
+script = ExtResource("3_sglwg")

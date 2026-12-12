@@ -1,0 +1,63 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://capitulos/cap1/jefe/guardian_velo.gd" id="1"]
+[ext_resource type="Texture2D" path="res://personajes_scenes/POR REINOS/Sylvaneth/enemigos/golem/spritesheet/Mecha-stone Golem 0.1/PNG sheet/Character_sheet.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_violeta_128.png" id="3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cuerpo"]
+size = Vector2(70, 130)
+
+[node name="GuardianVelo" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Cuerpo" type="Node2D" parent="."]
+
+[node name="Aura" type="Sprite2D" parent="Cuerpo"]
+z_index = -2
+texture = ExtResource("3")
+
+[node name="CapaFondo2" type="Sprite2D" parent="Cuerpo"]
+z_index = -1
+scale = Vector2(3.8, 3.8)
+texture = ExtResource("2")
+hframes = 10
+vframes = 10
+
+[node name="CapaFondo1" type="Sprite2D" parent="Cuerpo"]
+scale = Vector2(3.35, 3.35)
+texture = ExtResource("2")
+hframes = 10
+vframes = 10
+
+[node name="Nucleo" type="Sprite2D" parent="Cuerpo"]
+position = Vector2(0, -60)
+scale = Vector2(3, 3)
+texture = ExtResource("2")
+hframes = 10
+vframes = 10
+
+[node name="Astillas" type="Node2D" parent="Cuerpo"]
+
+[node name="Runas1" type="GPUParticles2D" parent="."]
+
+[node name="Runas2" type="GPUParticles2D" parent="."]
+
+[node name="Lluvia" type="GPUParticles2D" parent="."]
+emitting = false
+
+[node name="Overlay" type="Node2D" parent="."]
+z_index = 2
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -70)
+shape = SubResource("RectangleShape2D_cuerpo")
+
+[node name="Puntos" type="Node2D" parent="."]
+z_index = 3
+
+[node name="Ataques" type="Node2D" parent="."]
+top_level = true

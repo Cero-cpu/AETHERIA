@@ -1,0 +1,163 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://capitulos/cap1/npcs/kaelen_silueta.gd" id="1_2awmc"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_uyh7n"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_4wi57"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_y8fdq"]
+gradient = SubResource("Gradient_4wi57")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="KaelenSilueta" type="Node2D" unique_id=1467563062]
+texture_filter = 1
+script = ExtResource("1_2awmc")
+
+[node name="Cuerpo" type="Node2D" parent="." unique_id=465029874]
+
+[node name="BrazoTrasero" type="Polygon2D" parent="Cuerpo" unique_id=1231284436]
+color = Color(0.11, 0.09, 0.25, 1)
+polygon = PackedVector2Array(10, -40, 15, -38, 14, -26, 9, -27)
+
+[node name="Contorno" type="Line2D" parent="Cuerpo/BrazoTrasero" unique_id=23006365]
+points = PackedVector2Array(10, -40, 15, -38, 14, -26, 9, -27)
+closed = true
+width = 0.9
+default_color = Color(0.72, 0.64, 0.96, 1)
+
+[node name="PiernaTrasera" type="Polygon2D" parent="Cuerpo" unique_id=1079791636]
+color = Color(0.11, 0.09, 0.25, 1)
+polygon = PackedVector2Array(1, 0, 8, 0, 8, -20, 0, -20)
+
+[node name="Contorno" type="Line2D" parent="Cuerpo/PiernaTrasera" unique_id=286106681]
+points = PackedVector2Array(1, 0, 8, 0, 8, -20, 0, -20)
+closed = true
+width = 0.9
+default_color = Color(0.72, 0.64, 0.96, 1)
+
+[node name="PiernaDelantera" type="Polygon2D" parent="Cuerpo" unique_id=1855965556]
+color = Color(0.11, 0.09, 0.25, 1)
+polygon = PackedVector2Array(-7, 0, -1, 0, 0, -20, -8, -20)
+
+[node name="Contorno" type="Line2D" parent="Cuerpo/PiernaDelantera" unique_id=1362634180]
+points = PackedVector2Array(-7, 0, -1, 0, 0, -20, -8, -20)
+closed = true
+width = 0.9
+default_color = Color(0.72, 0.64, 0.96, 1)
+
+[node name="Coleta" type="Polygon2D" parent="Cuerpo" unique_id=404575035]
+color = Color(0.11, 0.09, 0.25, 1)
+polygon = PackedVector2Array(3, -49, 11, -46, 10, -39, 5, -43)
+
+[node name="Contorno" type="Line2D" parent="Cuerpo/Coleta" unique_id=2103225708]
+points = PackedVector2Array(3, -49, 11, -46, 10, -39, 5, -43)
+closed = true
+width = 0.9
+default_color = Color(0.72, 0.64, 0.96, 1)
+
+[node name="Torso" type="Polygon2D" parent="Cuerpo" unique_id=411940925]
+color = Color(0.11, 0.09, 0.25, 1)
+polygon = PackedVector2Array(-8, -20, 8, -20, 10, -30, 13, -42, -13, -42, -10, -30)
+
+[node name="Contorno" type="Line2D" parent="Cuerpo/Torso" unique_id=1661391993]
+points = PackedVector2Array(-8, -20, 8, -20, 10, -30, 13, -42, -13, -42, -10, -30)
+closed = true
+width = 0.9
+default_color = Color(0.72, 0.64, 0.96, 1)
+
+[node name="HombreraTrasera" type="Polygon2D" parent="Cuerpo" unique_id=134829801]
+color = Color(0.11, 0.09, 0.25, 1)
+polygon = PackedVector2Array(15, -41, 9, -46, 5, -43, 6, -35, 14, -35)
+
+[node name="Contorno" type="Line2D" parent="Cuerpo/HombreraTrasera" unique_id=892354734]
+points = PackedVector2Array(15, -41, 9, -46, 5, -43, 6, -35, 14, -35)
+closed = true
+width = 0.9
+default_color = Color(0.72, 0.64, 0.96, 1)
+
+[node name="HombreraDelantera" type="Polygon2D" parent="Cuerpo" unique_id=641482112]
+color = Color(0.11, 0.09, 0.25, 1)
+polygon = PackedVector2Array(-15, -41, -9, -46, -5, -43, -6, -35, -14, -35)
+
+[node name="Contorno" type="Line2D" parent="Cuerpo/HombreraDelantera" unique_id=987936341]
+points = PackedVector2Array(-15, -41, -9, -46, -5, -43, -6, -35, -14, -35)
+closed = true
+width = 0.9
+default_color = Color(0.72, 0.64, 0.96, 1)
+
+[node name="Cabeza" type="Polygon2D" parent="Cuerpo" unique_id=970148090]
+color = Color(0.11, 0.09, 0.25, 1)
+polygon = PackedVector2Array(-3, -52, 3, -52, 5, -48, 5, -45, 2, -43, -2, -43, -5, -45, -5, -48)
+
+[node name="Contorno" type="Line2D" parent="Cuerpo/Cabeza" unique_id=1890390832]
+points = PackedVector2Array(-3, -52, 3, -52, 5, -48, 5, -45, 2, -43, -2, -43, -5, -45, -5, -48)
+closed = true
+width = 0.9
+default_color = Color(0.72, 0.64, 0.96, 1)
+
+[node name="BrazoDelantero" type="Polygon2D" parent="Cuerpo" unique_id=617449477]
+color = Color(0.11, 0.09, 0.25, 1)
+polygon = PackedVector2Array(-16, -40, -10, -40, -11, -30, -17, -30)
+
+[node name="Contorno" type="Line2D" parent="Cuerpo/BrazoDelantero" unique_id=1955752566]
+points = PackedVector2Array(-16, -40, -10, -40, -11, -30, -17, -30)
+closed = true
+width = 0.9
+default_color = Color(0.72, 0.64, 0.96, 1)
+
+[node name="Antebrazo" type="Polygon2D" parent="Cuerpo" unique_id=1219608409]
+color = Color(0.11, 0.09, 0.25, 1)
+polygon = PackedVector2Array(-18, -33, -11, -30, -14, -22, -21, -24)
+
+[node name="Contorno" type="Line2D" parent="Cuerpo/Antebrazo" unique_id=1161364162]
+points = PackedVector2Array(-18, -33, -11, -30, -14, -22, -21, -24)
+closed = true
+width = 0.9
+default_color = Color(0.72, 0.64, 0.96, 1)
+
+[node name="Puno" type="Polygon2D" parent="Cuerpo" unique_id=1107173831]
+color = Color(0.11, 0.09, 0.25, 1)
+polygon = PackedVector2Array(-25, -26, -14, -26, -13, -16, -25, -15)
+
+[node name="Contorno" type="Line2D" parent="Cuerpo/Puno" unique_id=225805054]
+points = PackedVector2Array(-25, -26, -14, -26, -13, -16, -25, -15)
+closed = true
+width = 0.9
+default_color = Color(0.72, 0.64, 0.96, 1)
+
+[node name="Circuito1" type="Line2D" parent="Cuerpo" unique_id=1064210479]
+points = PackedVector2Array(-6, -22, -6, -30, -3, -33, -3, -40)
+width = 0.6
+default_color = Color(0.6, 0.55, 0.95, 0.8)
+
+[node name="Circuito2" type="Line2D" parent="Cuerpo" unique_id=1057619541]
+points = PackedVector2Array(-1, -22, -1, -30, 2, -33, 2, -40)
+width = 0.6
+default_color = Color(0.6, 0.55, 0.95, 0.8)
+
+[node name="Circuito3" type="Line2D" parent="Cuerpo" unique_id=82989180]
+points = PackedVector2Array(4, -22, 4, -30, 7, -33, 7, -40)
+width = 0.6
+default_color = Color(0.6, 0.55, 0.95, 0.8)
+
+[node name="Puno" type="Marker2D" parent="." unique_id=580238514]
+position = Vector2(-19, -21)
+
+[node name="Halo" type="Sprite2D" parent="Puno" unique_id=562991967]
+modulate = Color(0.8, 0.86, 1, 0.8)
+material = SubResource("CanvasItemMaterial_uyh7n")
+scale = Vector2(0.28, 0.28)
+texture = SubResource("GradientTexture2D_y8fdq")
+
+[node name="Luz" type="PointLight2D" parent="Puno" unique_id=2110488280]
+color = Color(0.82, 0.88, 1, 1)
+energy = 0.6
+texture = SubResource("GradientTexture2D_y8fdq")
+texture_scale = 0.5

@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/lumenar/farol.png" id="1_sjw0x"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_dorado_128.png" id="2_bx44e"]
+[ext_resource type="Script" path="res://capitulos/cap1/arte/props/luz_pulso.gd" id="3_d6gl6"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ev7so"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_n2pny"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qt1qr"]
+blend_mode = 1
+
+[node name="Farol" type="Node2D" unique_id=1173163058 groups=["luces_ciudad"]]
+scale = Vector2(0.72, 0.72)
+texture_filter = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=580804069]
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("1_sjw0x")
+centered = false
+offset = Vector2(-52.5, -324)
+
+[node name="Halo" type="Sprite2D" parent="." unique_id=1368274551]
+modulate = Color(1, 1, 1, 0.75)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_ev7so")
+position = Vector2(-11.666667, -86.5)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_bx44e")
+script = ExtResource("3_d6gl6")
+
+[node name="Halo1" type="Sprite2D" parent="." unique_id=303556940]
+modulate = Color(1, 1, 1, 0.75)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_n2pny")
+position = Vector2(0, -86.5)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_bx44e")
+script = ExtResource("3_d6gl6")
+
+[node name="Halo2" type="Sprite2D" parent="." unique_id=1601613553]
+modulate = Color(1, 1, 1, 0.75)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_qt1qr")
+position = Vector2(11.666667, -86.5)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_bx44e")
+script = ExtResource("3_d6gl6")

@@ -1,0 +1,10 @@
+{
+	"scene_characters": [
+		{ "id": "Vespera", "slot": 2 }
+	],
+	"lines": [
+		{ "speaker_id": "comerciante", "expression": "normal", "text": "¡Los Despojados! ¡Hay que evacuar la plaza!", "event": "e5_civiles_huyen" },
+		{ "speaker_id": "Vespera", "expression": "seria", "text": "Bueno... parece que hoy tampoco voy a terminar mis compras" },
+		{ "speaker_id": "Vespera", "expression": "seductora", "text": "Vamos, queridos. Intentemos resolver esto sin destruir demasiadas propiedades", "event": "e5_sello_cadenas" }
+	]
+}

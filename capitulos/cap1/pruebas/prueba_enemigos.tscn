@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://capitulos/cap1/enemigos/criatura_salvaje.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/enemigos/criatura_corrupta.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/enemigos/imp_corrupto.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/enemigos/despojado.tscn" id="4"]
+[ext_resource type="Script" path="res://capitulos/cap1/pruebas/prueba_enemigos.gd" id="5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s"]
+size = Vector2(1200, 20)
+
+[node name="PruebaEnemigos" type="Node2D"]
+script = ExtResource("5")
+
+[node name="Fondo" type="ColorRect" parent="."]
+offset_left = -400.0
+offset_top = -200.0
+offset_right = 400.0
+offset_bottom = 200.0
+color = Color(0.17, 0.14, 0.3, 1)
+
+[node name="CriaturaSalvaje" parent="." instance=ExtResource("1")]
+position = Vector2(-150, 60)
+
+[node name="CriaturaCorrupta" parent="." instance=ExtResource("2")]
+position = Vector2(-50, 60)
+
+[node name="ImpCorrupto" parent="." instance=ExtResource("3")]
+position = Vector2(50, 40)
+
+[node name="Despojado" parent="." instance=ExtResource("4")]
+position = Vector2(150, 60)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(3, 3)
+
+[node name="Suelo" type="StaticBody2D" parent="."]
+position = Vector2(0, 90)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Suelo"]
+shape = SubResource("RectangleShape2D_s")

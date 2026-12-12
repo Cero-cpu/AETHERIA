@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://sistemas/recoleccion/drop_ingredientes.gd" id="9_drop"]
+[ext_resource type="PackedScene" path="res://personajes_scenes/POR REINOS/Sylvaneth/enemigos/goblin/goblin.tscn" id="1_base"]
+[ext_resource type="Script" path="res://capitulos/cap1/enemigos/criatura_corrupta.gd" id="2_script"]
+
+[node name="CriaturaCorrupta" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+vida_maxima = 60.0
+dano_contacto = 15.0
+
+[node name="DropIngredientes" type="Node" parent="." index="0"]
+script = ExtResource("9_drop")
+tabla = {"esencia_plateada": 0.5, "musgo_lunar": 0.3}

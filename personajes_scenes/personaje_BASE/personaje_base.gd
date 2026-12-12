@@ -88,6 +88,19 @@ signal taunt_finalizado()
 signal vida_cambiada(nueva_vida: float, vida_max: float)
 signal dano_recibido(cantidad: float, vida_restante: float)
 signal personaje_murio()
+signal accion_ejecutada(accion: String)
+
+# --- Control externo (directores de escena / capítulos) ---
+## Bloquea el input del jugador (cinemáticas). La gravedad sigue aplicándose.
+var entrada_bloqueada := false
+## Dirección horizontal forzada (-1, 0, 1) mientras entrada_bloqueada es true.
+var direccion_forzada := 0.0
+## Ignora todo daño mientras es true.
+var invulnerable := false
+## Acciones permitidas (nombres de action_name). Vacío = todas.
+var acciones_permitidas: Array[String] = []
+@export var tiempo_invulnerable_tras_golpe := 0.7
+var _tween_parpadeo: Tween = null
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -212,11 +225,22 @@ func _physics_process(delta: float) -> void:
 		return
 
 	var dialogue_mgr = get_node_or_null("/root/DialogueManager")
-	if dialogue_mgr and dialogue_mgr.get("is_active") == true:
+	if (dialogue_mgr and dialogue_mgr.get("is_active") == true) or entrada_bloqueada:
 		if is_taunting:
 			cancelar_taunt()
-		velocity.x = move_toward(velocity.x, 0.0, get_deceleration() * delta)
-		play_anim_if_exists("idle")
+		if not is_on_floor():
+			var grav = jump_gravity if velocity.y < 0.0 else fall_gravity
+			velocity.y += grav * delta
+			velocity.y = minf(velocity.y, max_fall_speed)
+		var dir_f := direccion_forzada if entrada_bloqueada else 0.0
+		velocity.x = move_toward(velocity.x, dir_f * max_speed * 0.45, get_deceleration() * delta)
+		if not is_zero_approx(dir_f):
+			facing_direction = signf(dir_f)
+			if animated_sprite:
+				animated_sprite.flip_h = dir_f < 0.0
+			play_anim_if_exists("run")
+		else:
+			play_anim_if_exists("idle")
 		move_and_slide()
 		return
 
@@ -242,13 +266,17 @@ func _physics_process(delta: float) -> void:
 	# --- 3. DETECCIÓN DE ENTRADA Y ACTIVACIÓN DE MECÁNICAS ---
 	for comp in componentes_mecanicas:
 		if not comp.action_name.is_empty() and is_action_just_pressed_safe(comp.action_name):
+			if not acciones_permitidas.is_empty() and not acciones_permitidas.has(comp.action_name):
+				continue
 			if is_taunting:
 				cancelar_taunt()
+			accion_ejecutada.emit(comp.action_name)
 			comp.ejecutar_mecanica()
 	
 	# Verificación de fallback para acción alternativa de definitiva ("definitiva" / "habilidad_2")
 	if not is_action_busy():
-		if is_action_just_pressed_safe("definitiva") or is_action_just_pressed_safe("habilidad_2"):
+		if (is_action_just_pressed_safe("definitiva") or is_action_just_pressed_safe("habilidad_2")) \
+				and (acciones_permitidas.is_empty() or acciones_permitidas.has("habilidad_definitiva")):
 			if is_taunting:
 				cancelar_taunt()
 			start_ultimate()
@@ -468,8 +496,8 @@ func _finalizar_taunt() -> void:
 # ==========================================================
 
 ## Aplica daño numérico, reproduce sonido de golpe o muerte según la vida restante
-func recibir_dano(cantidad: float) -> void:
-	if is_dead:
+func recibir_dano(cantidad: float, _origen: Vector2 = Vector2.ZERO) -> void:
+	if is_dead or invulnerable or is_dashing:
 		return
 	vida_actual = maxf(0.0, vida_actual - cantidad)
 	vida_cambiada.emit(vida_actual, vida_maxima)
@@ -478,6 +506,25 @@ func recibir_dano(cantidad: float) -> void:
 		morir()
 	else:
 		recibir_hit(cantidad)
+		_iniciar_invulnerabilidad_tras_golpe()
+
+## Invulnerabilidad breve tras un golpe, con parpadeo de modulate.a
+func _iniciar_invulnerabilidad_tras_golpe() -> void:
+	if tiempo_invulnerable_tras_golpe <= 0.0 or not is_inside_tree():
+		return
+	invulnerable = true
+	if _tween_parpadeo and _tween_parpadeo.is_valid():
+		_tween_parpadeo.kill()
+	var spr: CanvasItem = animated_sprite if animated_sprite else self
+	var pasos := maxi(1, int(tiempo_invulnerable_tras_golpe / 0.1))
+	_tween_parpadeo = create_tween()
+	for i in pasos:
+		_tween_parpadeo.tween_property(spr, "modulate:a", 0.35, 0.05)
+		_tween_parpadeo.tween_property(spr, "modulate:a", 1.0, 0.05)
+	_tween_parpadeo.finished.connect(func():
+		invulnerable = false
+		if is_instance_valid(spr):
+			spr.modulate.a = 1.0)
 
 ## Restaura vida respetando la vida máxima
 func curar(cantidad: float) -> void:
@@ -535,6 +582,7 @@ func perform_jump() -> void:
 	taunt_ejecutado = false
 
 	velocity.y = jump_velocity
+	accion_ejecutada.emit("salto")
 	var is_double_jump := (jumps_left < max_jumps - 1)
 	jumps_left -= 1
 	jump_buffer_timer = 0.0

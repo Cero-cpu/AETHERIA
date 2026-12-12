@@ -31,7 +31,8 @@ signal skip_pressed
 # — Cuadro del texto (debajo del nombre)
 @onready var _text_box:      Panel         = $DialogueScene/DialogueBox/TextArea/TextBox
 @onready var _dlg_text:      RichTextLabel = $DialogueScene/DialogueBox/TextArea/TextBox/DialogueText
-@onready var _continue_ind:  Label         = $DialogueScene/DialogueBox/TextArea/TextBox/ContinueIndicator
+@onready var _continue_ind:  Control       = $DialogueScene/DialogueBox/TextArea/TextBox/ContinueIndicator
+@onready var _flecha:        Control       = $DialogueScene/DialogueBox/TextArea/TextBox/ContinueIndicator/Flecha
 
 # — Botón saltar (esquina sup-der)
 @onready var _skip_btn: Button = $DialogueScene/DialogueBox/SkipButton
@@ -58,7 +59,13 @@ const DIM_COLOR     := Color(0.45, 0.45, 0.55, 1.0)
 const BRIGHT_COLOR  := Color(1.0,  1.0,  1.0,  1.0)
 const SCALE_SPEAKER := Vector2(1.06, 1.06)
 const SCALE_SILENT  := Vector2(0.94, 0.94)
-const BLINK_SPEED   := 0.004   # velocidad parpadeo ▼
+const BLINK_SPEED   := 0.004   # velocidad parpadeo de la flecha de continuar
+const BOB_SPEED     := 0.006   # vaivén vertical de la flecha
+const BOB_PX        := 3.0
+# Layout (px del viewport base): con retrato / sin retrato (comerciante, habitante, narrador)
+const TXT_LEFT_PORTRAIT := 190.0
+const TXT_LEFT_NO_PORT  := 34.0
+const PORTRAIT_INNER    := 132.0   # hueco interior del marco (148 - 2*8)
 
 # ══════════════════════════════════════════════════════════════════
 #  ESTADO DEL TYPEWRITER
@@ -77,6 +84,7 @@ func _ready() -> void:
 	for slot in _slot_nodes:
 		slot.visible = false
 	_continue_ind.visible = false
+	_aplicar_layout(true)
 
 func _collect_slot_refs() -> void:
 	## Recoge los 4 slots de fondo y sus sprites del árbol de escena.
@@ -133,8 +141,12 @@ func update_character_sprite(slot: int, frames: SpriteFrames, expression: String
 func update_portrait(frames: SpriteFrames, expression: String) -> void:
 	if frames == null:
 		_portrait_sprite.visible = false
+		_portrait_box.visible = false
+		_aplicar_layout(false)
 		return
 	_portrait_sprite.visible = true
+	_portrait_box.visible = true
+	_aplicar_layout(true)
 	_portrait_sprite.sprite_frames = frames
 	if frames.has_animation(expression):
 		_portrait_sprite.play(expression)
@@ -142,6 +154,27 @@ func update_portrait(frames: SpriteFrames, expression: String) -> void:
 		_portrait_sprite.play("idle")
 	elif frames.get_animation_names().size() > 0:
 		_portrait_sprite.play(frames.get_animation_names()[0])
+	_ajustar_retrato(frames)
+
+## Escala el retrato (p. ej. 300x300) para rellenar el hueco del marco, sin deformarlo.
+func _ajustar_retrato(frames: SpriteFrames) -> void:
+	var anim: StringName = _portrait_sprite.animation
+	if not frames.has_animation(anim) or frames.get_frame_count(anim) == 0:
+		return
+	var tex := frames.get_frame_texture(anim, 0)
+	if tex == null:
+		return
+	var lado := float(maxi(1, mini(tex.get_width(), tex.get_height())))
+	var k := PORTRAIT_INNER / lado
+	_portrait_sprite.scale = Vector2(k, k)
+	_portrait_sprite.position = _portrait_box.size * 0.5
+
+## Ajusta texto y cinta del nombre según haya o no marco de retrato.
+func _aplicar_layout(con_retrato: bool) -> void:
+	var izq := TXT_LEFT_PORTRAIT if con_retrato else TXT_LEFT_NO_PORT
+	_dlg_text.offset_left = izq
+	_name_box.offset_left = izq
+	_name_box.size.x = maxf(_name_box.size.x, 120.0)
 
 ## Muestra los datos de una línea: nombre, color, retrato, texto y resaltado.
 func show_line(line_data: Dictionary) -> void:
@@ -153,10 +186,11 @@ func show_line(line_data: Dictionary) -> void:
 	var expression:    String = line_data.get("expression", "idle")
 
 	# — Nombre
-	_name_label.text = display_name
-	_name_label.add_theme_color_override("font_color", name_color)
-	# Ocultar NameBox si es narrador (sin nombre)
+	_name_label.text = display_name.to_upper()
+	_name_label.add_theme_color_override("font_color", name_color.lightened(0.25))
+	# Ocultar NameBox si es narrador (sin nombre); el ancho de la cinta se ajusta al texto
 	_name_box.visible = not display_name.is_empty()
+	_name_box.size.x = maxf(_name_label.get_minimum_size().x + 56.0, 120.0)
 
 	# — Retrato en el cuadrito izquierdo
 	update_portrait(portrait, expression)
@@ -231,9 +265,11 @@ func _process(delta: float) -> void:
 			_dlg_text.visible_characters = -1
 			_continue_ind.visible = true
 
-	# Parpadeo sinusoidal del indicador ▼
+	# Flecha de continuar: parpadeo + vaivén (a pasos de 1 px para no romper el pixel art)
 	if _continue_ind.visible:
-		_continue_ind.modulate.a = 0.55 + 0.45 * sin(Time.get_ticks_msec() * BLINK_SPEED)
+		var t := float(Time.get_ticks_msec())
+		_continue_ind.modulate.a = 0.6 + 0.4 * sin(t * BLINK_SPEED)
+		_flecha.position.y = roundf(sin(t * BOB_SPEED) * BOB_PX)
 
 func _play_voice_sound() -> void:
 	if not _voice_player or not _voice_player.stream:

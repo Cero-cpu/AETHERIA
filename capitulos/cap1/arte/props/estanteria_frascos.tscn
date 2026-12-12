@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://54jmiunofx7m"]
+
+[ext_resource type="Texture2D" uid="uid://b1eyns7e3ocbl" path="res://assets_externos/cap1/cabana/estanteria.png" id="1_tqlhf"]
+[ext_resource type="Texture2D" uid="uid://dyvvkhskd47h2" path="res://assets_externos/cap1/cabana/pocion_teal.png" id="2_8tkxb"]
+[ext_resource type="Texture2D" uid="uid://dpl6kbdmf31mv" path="res://assets_externos/cap1/efectos/halo_teal_64.png" id="3_yl5ll"]
+[ext_resource type="Script" uid="uid://ddjwry3ovom70" path="res://capitulos/cap1/arte/props/luz_pulso.gd" id="4_lnvhw"]
+[ext_resource type="Texture2D" uid="uid://de5xnell6lnx5" path="res://assets_externos/cap1/cabana/pocion_magenta.png" id="5_krq2w"]
+[ext_resource type="Texture2D" uid="uid://pdpo866jwy8g" path="res://assets_externos/cap1/efectos/halo_violeta_64.png" id="6_0bfki"]
+[ext_resource type="Texture2D" uid="uid://dspp6lbirur5c" path="res://assets_externos/cap1/cabana/pocion_dorada.png" id="7_vjlwt"]
+[ext_resource type="Texture2D" uid="uid://b8ya2ellpl2lu" path="res://assets_externos/cap1/efectos/halo_dorado_64.png" id="8_4e183"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7akpe"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xdglp"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8swxa"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_p1hce"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_l146h"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_btoll"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1sse1"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_dlv34"]
+blend_mode = 1
+
+[node name="EstanteriaFrascos" type="Node2D" unique_id=1668473372]
+texture_filter = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1895591820]
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("1_tqlhf")
+centered = false
+offset = Vector2(-96, -186)
+
+[node name="Pocion1" type="Sprite2D" parent="." unique_id=2034878571]
+position = Vector2(-8.000003, -56)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("2_8tkxb")
+centered = false
+
+[node name="HaloPocion1" type="Sprite2D" parent="." unique_id=856362025]
+modulate = Color(1, 1, 1, 0.55)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_7akpe")
+position = Vector2(-3.999999, -51.999996)
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("3_yl5ll")
+script = ExtResource("4_lnvhw")
+
+[node name="Pocion2" type="Sprite2D" parent="." unique_id=397308032]
+position = Vector2(4.999999, -56)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("5_krq2w")
+centered = false
+
+[node name="HaloPocion2" type="Sprite2D" parent="." unique_id=1802414034]
+modulate = Color(1, 1, 1, 0.55)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_xdglp")
+position = Vector2(8, -51.999996)
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("6_0bfki")
+script = ExtResource("4_lnvhw")
+
+[node name="Pocion3" type="Sprite2D" parent="." unique_id=1360554393]
+position = Vector2(15, -56)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("7_vjlwt")
+centered = false
+
+[node name="HaloPocion3" type="Sprite2D" parent="." unique_id=166962730]
+modulate = Color(1, 1, 1, 0.55)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_8swxa")
+position = Vector2(19, -51.999996)
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("8_4e183")
+script = ExtResource("4_lnvhw")
+
+[node name="Pocion4" type="Sprite2D" parent="." unique_id=225622275]
+position = Vector2(-8.000003, -42.000004)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("5_krq2w")
+centered = false
+
+[node name="HaloPocion4" type="Sprite2D" parent="." unique_id=1006127375]
+modulate = Color(1, 1, 1, 0.55)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_p1hce")
+position = Vector2(-4.999999, -38)
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("6_0bfki")
+script = ExtResource("4_lnvhw")
+
+[node name="Pocion5" type="Sprite2D" parent="." unique_id=235624298]
+position = Vector2(3.999999, -42.000004)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("2_8tkxb")
+centered = false
+
+[node name="Pocion6" type="Sprite2D" parent="." unique_id=1506293256]
+position = Vector2(15.999998, -42.000004)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("7_vjlwt")
+centered = false
+
+[node name="HaloPocion6" type="Sprite2D" parent="." unique_id=1952531277]
+modulate = Color(1, 1, 1, 0.55)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_l146h")
+position = Vector2(20, -37)
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("8_4e183")
+script = ExtResource("4_lnvhw")
+
+[node name="Pocion7" type="Sprite2D" parent="." unique_id=1804627340]
+position = Vector2(-9.000003, -28)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("2_8tkxb")
+centered = false
+
+[node name="HaloPocion7" type="Sprite2D" parent="." unique_id=1012078002]
+modulate = Color(1, 1, 1, 0.55)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_btoll")
+position = Vector2(-4.999999, -23)
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("3_yl5ll")
+script = ExtResource("4_lnvhw")
+
+[node name="Pocion8" type="Sprite2D" parent="." unique_id=619745328]
+position = Vector2(2.999999, -28)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("7_vjlwt")
+centered = false
+
+[node name="HaloPocion8" type="Sprite2D" parent="." unique_id=673778010]
+modulate = Color(1, 1, 1, 0.55)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_1sse1")
+position = Vector2(6, -23)
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("8_4e183")
+script = ExtResource("4_lnvhw")
+
+[node name="Pocion9" type="Sprite2D" parent="." unique_id=431236203]
+position = Vector2(15.000006, -28)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("5_krq2w")
+centered = false
+
+[node name="HaloPocion9" type="Sprite2D" parent="." unique_id=1402525356]
+modulate = Color(1, 1, 1, 0.55)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_dlv34")
+position = Vector2(18, -23)
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("6_0bfki")
+script = ExtResource("4_lnvhw")

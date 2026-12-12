@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://dxkt3ttny13lu"]
 
 [ext_resource type="Script" uid="uid://dp8agc7mjehaq" path="res://sistemas/dialogue_system/scripts/dialogue_box.gd" id="1_script"]
+[ext_resource type="Theme" path="res://sistemas/ui_tema/tema_aetheria.tres" id="3_tema"]
+[ext_resource type="Texture2D" path="res://assets_externos/ui/marcos_retrato/x2/marco_retrato_dorado.png" id="4_marco"]
+[ext_resource type="Texture2D" path="res://assets_externos/ui/iconos/x2/flecha_continuar.png" id="5_flecha"]
+[ext_resource type="Texture2D" path="res://assets_externos/ui/iconos/x2/icono_triangulo_derecha.png" id="6_skip"]
 [ext_resource type="AudioStream" uid="uid://chtbqqnaiw5u3" path="res://sistemas/dialogue_system/sounds/undertale_voice.wav" id="2_voice"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_slot1"]
@@ -35,22 +39,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_portrait"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.03, 0.02, 0.1, 0.97)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.55, 0.28, 0.85, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_portrait"]
 animations = [{
 "frames": [],
@@ -59,74 +47,12 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_namebox"]
-content_margin_left = 12.0
-content_margin_top = 5.0
-content_margin_right = 12.0
-content_margin_bottom = 5.0
-bg_color = Color(0.1, 0.04, 0.25, 0.98)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.55, 0.28, 0.85, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_textbox"]
-content_margin_left = 14.0
-content_margin_top = 10.0
-content_margin_right = 14.0
-content_margin_bottom = 10.0
-bg_color = Color(0.04, 0.02, 0.12, 0.94)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.55, 0.28, 0.85, 1)
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_skip_normal"]
-content_margin_left = 10.0
-content_margin_top = 4.0
-content_margin_right = 10.0
-content_margin_bottom = 4.0
-bg_color = Color(0.15, 0.06, 0.3, 0.9)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.5, 0.25, 0.78, 0.75)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_skip_hover"]
-content_margin_left = 10.0
-content_margin_top = 4.0
-content_margin_right = 10.0
-content_margin_bottom = 4.0
-bg_color = Color(0.28, 0.12, 0.52, 0.97)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.65, 0.35, 0.95, 0.95)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-
 [node name="DialogueLayer" type="CanvasLayer" unique_id=1642225395]
 layer = 10
 script = ExtResource("1_script")
 
 [node name="DialogueScene" type="Control" parent="." unique_id=119562064]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -134,6 +60,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme = ExtResource("3_tema")
 
 [node name="CharacterSlot1" type="Control" parent="DialogueScene" unique_id=36856979]
 layout_mode = 1
@@ -197,96 +124,57 @@ animation = &"idle"
 
 [node name="DialogueBox" type="Control" parent="DialogueScene" unique_id=1288840255]
 layout_mode = 1
-anchor_top = 0.74
-anchor_right = 1.0
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
+offset_left = -512.0
+offset_top = -206.0
+offset_right = 512.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
 mouse_filter = 2
-
-[node name="PortraitBox" type="Panel" parent="DialogueScene/DialogueBox" unique_id=410065409]
-z_index = -1
-layout_mode = 1
-offset_left = 16.0
-offset_top = 11.47998
-offset_right = 171.0
-offset_bottom = 165.47998
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_portrait")
-
-[node name="PortraitSprite" type="AnimatedSprite2D" parent="DialogueScene/DialogueBox/PortraitBox" unique_id=410065410]
-position = Vector2(70, 71.00001)
-scale = Vector2(0.46857136, 0.39175254)
-sprite_frames = SubResource("SpriteFrames_portrait")
-animation = &"idle"
 
 [node name="TextArea" type="Control" parent="DialogueScene/DialogueBox" unique_id=410065411]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 179.0
-offset_top = 8.0
-offset_right = -8.0
-offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-
-[node name="NameBox" type="Panel" parent="DialogueScene/DialogueBox/TextArea" unique_id=410065412]
-layout_mode = 1
-offset_left = 1.0
-offset_top = -9.52002
-offset_right = 201.0
-offset_bottom = 26.47998
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_namebox")
-
-[node name="NameLabel" type="Label" parent="DialogueScene/DialogueBox/TextArea/NameBox" unique_id=407645197]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 3.0
-offset_top = 0.47998047
-offset_right = 3.0
-offset_bottom = 0.47998047
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.95, 0.85, 1, 1)
-theme_override_font_sizes/font_size = 18
-text = "Nombre"
-vertical_alignment = 1
 
 [node name="TextBox" type="Panel" parent="DialogueScene/DialogueBox/TextArea" unique_id=410065413]
+modulate = Color(1, 1, 1, 0.96)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 1.0
-offset_top = 39.47998
-offset_right = 1.0
-offset_bottom = 3.4799805
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_textbox")
 
 [node name="DialogueText" type="RichTextLabel" parent="DialogueScene/DialogueBox/TextArea/TextBox" unique_id=2078695403]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 14.0
-offset_top = 10.0
-offset_right = -14.0
-offset_bottom = -10.0
+offset_left = 190.0
+offset_top = 26.0
+offset_right = -64.0
+offset_bottom = -22.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_colors/default_color = Color(0.95, 0.93, 1, 1)
-theme_override_font_sizes/normal_font_size = 17
+theme_override_constants/line_separation = 2
+theme_override_font_sizes/normal_font_size = 26
 bbcode_enabled = true
 scroll_active = false
 
-[node name="ContinueIndicator" type="Label" parent="DialogueScene/DialogueBox/TextArea/TextBox" unique_id=1344282451]
+[node name="ContinueIndicator" type="Control" parent="DialogueScene/DialogueBox/TextArea/TextBox" unique_id=1344282451]
 visible = false
 layout_mode = 1
 anchors_preset = 3
@@ -294,36 +182,91 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -36.0
-offset_top = -32.0
-offset_right = -6.0
-offset_bottom = -4.0
+offset_left = -58.0
+offset_top = -54.0
+offset_right = -26.0
+offset_bottom = -22.0
 grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Flecha" type="TextureRect" parent="DialogueScene/DialogueBox/TextArea/TextBox/ContinueIndicator"]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("5_flecha")
+
+[node name="NameBox" type="Panel" parent="DialogueScene/DialogueBox/TextArea" unique_id=410065412]
+layout_mode = 1
+offset_left = 190.0
+offset_top = -24.0
+offset_right = 400.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_type_variation = &"PanelDorado"
+
+[node name="NameLabel" type="Label" parent="DialogueScene/DialogueBox/TextArea/NameBox" unique_id=407645197]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.85, 0.72, 1, 1)
-theme_override_font_sizes/font_size = 20
-text = "▼"
+theme_override_colors/font_color = Color(0.95, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "Nombre"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="PortraitBox" type="Panel" parent="DialogueScene/DialogueBox" unique_id=410065409]
+clip_contents = true
+layout_mode = 1
+offset_left = 22.0
+offset_top = 28.0
+offset_right = 170.0
+offset_bottom = 176.0
+mouse_filter = 2
+theme_type_variation = &"PanelInterior"
+
+[node name="PortraitSprite" type="AnimatedSprite2D" parent="DialogueScene/DialogueBox/PortraitBox" unique_id=410065410]
+texture_filter = 2
+position = Vector2(74, 74)
+scale = Vector2(0.44, 0.44)
+sprite_frames = SubResource("SpriteFrames_portrait")
+animation = &"idle"
+
+[node name="Marco" type="NinePatchRect" parent="DialogueScene/DialogueBox/PortraitBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_marco")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
 
 [node name="SkipButton" type="Button" parent="DialogueScene/DialogueBox" unique_id=833255720]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -118.0
-offset_top = -46.0
-offset_right = -6.0
-offset_bottom = -6.0
+offset_left = -176.0
+offset_top = -50.0
+offset_right = -8.0
+offset_bottom = 0.0
 grow_horizontal = 0
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.82, 0.72, 1, 1)
-theme_override_font_sizes/font_size = 13
-theme_override_styles/normal = SubResource("StyleBoxFlat_skip_normal")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_skip_normal")
-theme_override_styles/hover = SubResource("StyleBoxFlat_skip_hover")
-theme_override_styles/focus = SubResource("StyleBoxFlat_skip_normal")
-text = "Saltar  ▶▶"
+theme_override_font_sizes/font_size = 20
+text = "SALTAR"
+icon = ExtResource("6_skip")
+icon_alignment = 2
 
 [node name="VoicePlayer" type="AudioStreamPlayer" parent="." unique_id=987654321]
 stream = ExtResource("2_voice")

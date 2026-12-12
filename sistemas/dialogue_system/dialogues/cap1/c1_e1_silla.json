@@ -1,0 +1,8 @@
+{
+	"scene_characters": [
+		{ "id": "Vespera", "slot": 2 }
+	],
+	"lines": [
+		{ "speaker_id": "Vespera", "expression": "seria", "text": "Fantástico. Otra excursión a Lumenar", "event": "e1_sentarse" }
+	]
+}

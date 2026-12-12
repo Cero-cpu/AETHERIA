@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://capitulos/cap1/escenas/piezas_e4/orbe_magico.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_violeta_64.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_teal_64.png" id="3"]
+
+[sub_resource type="CanvasItemMaterial" id="Aditivo"]
+blend_mode = 1
+
+[node name="OrbeE4" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="Violeta" type="Sprite2D" parent="."]
+material = SubResource("Aditivo")
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("2")
+
+[node name="Teal" type="Sprite2D" parent="."]
+material = SubResource("Aditivo")
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("3")

@@ -1,0 +1,8 @@
+{
+	"scene_characters": [
+		{ "id": "Vespera", "slot": 2 }
+	],
+	"lines": [
+		{ "speaker_id": "Vespera", "expression": "sonriente", "text": "Espero que los comerciantes hayan aprendido a cobrar precios razonables. Aunque, siendo realistas, probablemente no" }
+	]
+}

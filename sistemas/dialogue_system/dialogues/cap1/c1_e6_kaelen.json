@@ -1,0 +1,16 @@
+{
+	"scene_characters": [
+		{ "id": "kaelen", "slot": 1 },
+		{ "id": "Vespera", "slot": 2 }
+	],
+	"lines": [
+		{ "speaker_id": "kaelen", "expression": "neutral", "text": "Tú" },
+		{ "speaker_id": "Vespera", "expression": "confundida", "text": "¿Sí?" },
+		{ "speaker_id": "kaelen", "expression": "serena", "text": "He observado lo que ocurrió aquí" },
+		{ "speaker_id": "Vespera", "expression": "coqueta", "text": "Entonces espero que hayas disfrutado del espectáculo" },
+		{ "speaker_id": "kaelen", "expression": "dudosa", "text": "Esa magia que utilizaste... No es habitual" },
+		{ "speaker_id": "Vespera", "expression": "sonriente", "text": "Qué observadora" },
+		{ "speaker_id": "kaelen", "expression": "desafiante", "text": "¿Quién eres realmente?", "event": "e6_kaelen_avanza" },
+		{ "speaker_id": "Vespera", "expression": "incomoda", "text": "Solo alguien que vino a comprar ingredientes", "event": "e6_primer_plano_puno" }
+	]
+}

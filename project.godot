@@ -21,6 +21,8 @@ config/icon="res://logo_empresa/icono playstore.png"
 
 DialogueManager="*res://sistemas/dialogue_system/scripts/dialogue_manager.gd"
 SceneManager="*res://sistemas/scene_transition/scene_manager.tscn"
+EstadoJuego="*res://sistemas/estado_juego/estado_juego.gd"
+Hud="*res://sistemas/hud/hud.tscn"
 
 [display]
 

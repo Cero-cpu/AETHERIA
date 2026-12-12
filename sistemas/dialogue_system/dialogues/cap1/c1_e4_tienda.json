@@ -1,0 +1,14 @@
+{
+	"scene_characters": [
+		{ "id": "Vespera", "slot": 2 }
+	],
+	"lines": [
+		{ "speaker_id": "comerciante", "expression": "normal", "text": "¡Vespera! ¡Cuánto tiempo sin verte!" },
+		{ "speaker_id": "Vespera", "expression": "sonriente", "text": "Lo suficiente como para empezar a extrañar los precios de este lugar" },
+		{ "speaker_id": "comerciante", "expression": "normal", "text": "Siempre tan encantadora" },
+		{ "speaker_id": "Vespera", "expression": "coqueta", "text": "Y tú siempre tan caro. Dame esencia lunar, polvo de hada y extracto de mandrágora" },
+		{ "speaker_id": "comerciante", "expression": "normal", "text": "¿Qué demonios...?", "event": "e4_luces_parpadean" },
+		{ "speaker_id": "Vespera", "expression": "sorpresa", "text": "Oh, no", "event": "e4_estruendo" },
+		{ "speaker_id": "Vespera", "expression": "incomoda", "text": "Por favor, dime que eso no va a interrumpir mis compras" }
+	]
+}

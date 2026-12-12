@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/lumenar/fuente.png" id="1_2kweg"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_teal_128.png" id="2_oaebp"]
+[ext_resource type="Script" path="res://capitulos/cap1/arte/props/luz_pulso.gd" id="3_xrjui"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_5t2wb"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_o7e52"]
+blend_mode = 1
+
+[node name="Fuente" type="Node2D" unique_id=3794781]
+scale = Vector2(0.65, 0.65)
+texture_filter = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=67598846]
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("1_2kweg")
+centered = false
+offset = Vector2(-240, -444)
+
+[node name="Halo" type="Sprite2D" parent="." unique_id=495179159]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_5t2wb")
+position = Vector2(-66.71213, -83.21537)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_oaebp")
+script = ExtResource("3_xrjui")
+
+[node name="Halo1" type="Sprite2D" parent="." unique_id=1480390558]
+modulate = Color(1, 1, 1, 0.5)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_o7e52")
+position = Vector2(-66.71213, -53.215374)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_oaebp")
+script = ExtResource("3_xrjui")

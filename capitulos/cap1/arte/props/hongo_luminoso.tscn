@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://scenasBASE/niveles_Base(scenas)/nivel1_inicio_de_la_historia/tilset/suelo/hongos/hongos1.png" id="1_cap"]
+[ext_resource type="Texture2D" path="res://scenasBASE/niveles_Base(scenas)/nivel1_inicio_de_la_historia/tilset/suelo/hongos/hongos2.png" id="2_peq"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_teal_64.png" id="3_halo"]
+[ext_resource type="Script" path="res://capitulos/cap1/arte/props/luz_pulso.gd" id="4_pulso"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_aditivo"]
+blend_mode = 1
+
+[node name="HongoLuminoso" type="Node2D"]
+texture_filter = 1
+
+[node name="Halo" type="Sprite2D" parent="."]
+show_behind_parent = true
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_aditivo")
+modulate = Color(1, 1, 1, 0.3)
+position = Vector2(0, -14)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_halo")
+script = ExtResource("4_pulso")
+
+[node name="BrilloSuelo" type="Sprite2D" parent="."]
+show_behind_parent = true
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_aditivo")
+modulate = Color(1, 1, 1, 0.35)
+position = Vector2(0, -1)
+scale = Vector2(0.55, 0.14)
+texture = ExtResource("3_halo")
+
+[node name="Pequeno" type="Sprite2D" parent="."]
+position = Vector2(-9, 0)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_peq")
+centered = false
+offset = Vector2(-11, -23)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_cap")
+centered = false
+offset = Vector2(-11, -23)

@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://sistemas/recoleccion/ingrediente_pickup.tscn" id="1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 20.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1"]
+blend_mode = 1
+
+[node name="CorrienteMagica" instance=ExtResource("1")]
+collision_mask = 3
+id = "corriente"
+radio_iman = 70.0
+
+[node name="Sprite2D" parent="." index="0"]
+material = SubResource("CanvasItemMaterial_1")
+
+[node name="CollisionShape2D" parent="." index="1"]
+shape = SubResource("CircleShape2D_1")

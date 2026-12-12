@@ -49,6 +49,16 @@
 	  "display_name": "Shama",
 	  "name_color": "#2979FF",
 	  "voice_pitch": 1.2
+	},
+	"comerciante": {
+	  "display_name": "Comerciante",
+	  "name_color": "#E0B866",
+	  "voice_pitch": 1.1
+	},
+	"habitante": {
+	  "display_name": "Habitante",
+	  "name_color": "#A9C3D9",
+	  "voice_pitch": 1.2
 	}
   }
 }

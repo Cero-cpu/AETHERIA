@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_dorado_128.png" id="2_6wp8e"]
+[ext_resource type="Script" path="res://capitulos/cap1/arte/props/luz_pulso.gd" id="3_mmrnj"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_26dqy"]
+blend_mode = 1
+
+[node name="VentanaDorada" type="Node2D" unique_id=463927937 groups=["luces_ciudad"]]
+texture_filter = 1
+
+[node name="Halo" type="Sprite2D" parent="." unique_id=937737619]
+modulate = Color(1, 0.82, 0.45, 0.55)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_26dqy")
+position = Vector2(0, -24)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_6wp8e")
+script = ExtResource("3_mmrnj")

@@ -1,0 +1,633 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/lumenar/parallax_lumenar_1.png" id="1_5nplj"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/lumenar/nubes.png" id="2_g7iky"]
+[ext_resource type="Texture2D" path="res://capitulos/cap1/arte/texturas/skyline_lumenar.png" id="3_k2ykx"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_dorado_64.png" id="4_hc0k2"]
+[ext_resource type="Script" path="res://capitulos/cap1/arte/props/luz_pulso.gd" id="5_fkck0"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_dorado_128.png" id="6_h586n"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/lumenar/parallax_lumenar_2.png" id="7_vpbf3"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_crfle"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_b42sy"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_n8rwx"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_t64pg"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xt847"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ptjon"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_uplql"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8lsnv"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ciy28"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_06b8t"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_e1am2"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_t7jmc"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_drr7i"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7q58o"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_aia1n"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_sb674"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_o8a26"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_hthtm"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_otelc"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_gfx68"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_6t01j"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_un2n1"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fc11e"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2mh3f"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_87ixr"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_bkcl6"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_topoh"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_6hrof"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1b11q"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_5edg7"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ueao7"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_11l83"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_vn6x8"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_pbde1"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_x7cpf"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xpxts"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_02m7n"]
+blend_mode = 1
+
+[node name="ParallaxLumenar" type="Node2D" unique_id=1780031275]
+
+[node name="Cielo" type="Parallax2D" parent="." unique_id=336924447]
+texture_filter = 1
+scroll_scale = Vector2(0.02, 0.01)
+repeat_size = Vector2(576, 0)
+
+[node name="Copia-2" type="Sprite2D" parent="Cielo" unique_id=623735620]
+position = Vector2(-1440, 129.37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_5nplj")
+centered = false
+
+[node name="Copia-1" type="Sprite2D" parent="Cielo" unique_id=1883371889]
+position = Vector2(-864, 129.37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_5nplj")
+centered = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Cielo" unique_id=398132770]
+position = Vector2(-288, 129.37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_5nplj")
+centered = false
+
+[node name="Copia1" type="Sprite2D" parent="Cielo" unique_id=743195062]
+position = Vector2(288, 129.37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_5nplj")
+centered = false
+
+[node name="Copia2" type="Sprite2D" parent="Cielo" unique_id=502146573]
+position = Vector2(864, 129.37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_5nplj")
+centered = false
+
+[node name="Nubes" type="Parallax2D" parent="." unique_id=999305865]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+scroll_scale = Vector2(0.06, 0.02)
+repeat_size = Vector2(230.4, 0)
+autoscroll = Vector2(-3, 0)
+
+[node name="Copia-2" type="Sprite2D" parent="Nubes" unique_id=1503245913]
+position = Vector2(-580.8, 205.73999)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_g7iky")
+centered = false
+
+[node name="Copia-1" type="Sprite2D" parent="Nubes" unique_id=1711923944]
+position = Vector2(-350.4, 205.73999)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_g7iky")
+centered = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Nubes" unique_id=388874030]
+position = Vector2(-120, 205.73999)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_g7iky")
+centered = false
+
+[node name="Copia1" type="Sprite2D" parent="Nubes" unique_id=429685799]
+position = Vector2(110.399994, 205.73999)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_g7iky")
+centered = false
+
+[node name="Copia2" type="Sprite2D" parent="Nubes" unique_id=718008795]
+position = Vector2(340.8, 205.73999)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_g7iky")
+centered = false
+
+[node name="SkylineLejano" type="Parallax2D" parent="." unique_id=190628969]
+texture_filter = 1
+scroll_scale = Vector2(0.15, 0.08)
+repeat_size = Vector2(576, 0)
+
+[node name="Copia-2" type="Sprite2D" parent="SkylineLejano" unique_id=2114150909]
+position = Vector2(-1440, 153.95999)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_k2ykx")
+centered = false
+
+[node name="Copia-1" type="Sprite2D" parent="SkylineLejano" unique_id=1528269710]
+position = Vector2(-864, 153.95999)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_k2ykx")
+centered = false
+
+[node name="Sprite2D" type="Sprite2D" parent="SkylineLejano" unique_id=364511271]
+position = Vector2(-288, 153.95999)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_k2ykx")
+centered = false
+
+[node name="Copia1" type="Sprite2D" parent="SkylineLejano" unique_id=476836801]
+position = Vector2(288, 153.95999)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_k2ykx")
+centered = false
+
+[node name="Copia2" type="Sprite2D" parent="SkylineLejano" unique_id=238828910]
+position = Vector2(864, 153.95999)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_k2ykx")
+centered = false
+
+[node name="HaloVentana0" type="Sprite2D" parent="SkylineLejano" unique_id=618973062]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_crfle")
+position = Vector2(-6, 198.96)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.7926612
+
+[node name="HaloVentana1" type="Sprite2D" parent="SkylineLejano" unique_id=803785042]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_b42sy")
+position = Vector2(-6, 225.96)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.0946864
+
+[node name="HaloVentana2" type="Sprite2D" parent="SkylineLejano" unique_id=2008470023]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_n8rwx")
+position = Vector2(-24, 252.96)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.407901
+
+[node name="HaloVentana3" type="Sprite2D" parent="SkylineLejano" unique_id=1459605163]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_t64pg")
+position = Vector2(6, 252.96)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 0.9734812
+
+[node name="HaloVentana4" type="Sprite2D" parent="SkylineLejano" unique_id=814451577]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_xt847")
+position = Vector2(-244.5, 264.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.6564397
+
+[node name="HaloVentana5" type="Sprite2D" parent="SkylineLejano" unique_id=1251737740]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_ptjon")
+position = Vector2(180, 267.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.0901539
+
+[node name="HaloVentana6" type="Sprite2D" parent="SkylineLejano" unique_id=1063623130]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_uplql")
+position = Vector2(-30, 279.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.2522806
+
+[node name="HaloVentana7" type="Sprite2D" parent="SkylineLejano" unique_id=1954847798]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_8lsnv")
+position = Vector2(-6, 279.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.9418206
+
+[node name="HaloVentana8" type="Sprite2D" parent="SkylineLejano" unique_id=2112280063]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_ciy28")
+position = Vector2(207, 281.46002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 0.80772954
+
+[node name="HaloVentana9" type="Sprite2D" parent="SkylineLejano" unique_id=1146797461]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_06b8t")
+position = Vector2(-225, 288.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.1211375
+
+[node name="HaloVentana10" type="Sprite2D" parent="SkylineLejano" unique_id=792137128]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_e1am2")
+position = Vector2(-150, 288.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.6485307
+
+[node name="HaloVentana11" type="Sprite2D" parent="SkylineLejano" unique_id=332029564]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_t7jmc")
+position = Vector2(27, 288.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.4872308
+
+[node name="HaloVentana12" type="Sprite2D" parent="SkylineLejano" unique_id=700771179]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_drr7i")
+position = Vector2(-102, 294.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.0421393
+
+[node name="HaloVentana13" type="Sprite2D" parent="SkylineLejano" unique_id=1087093023]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_7q58o")
+position = Vector2(241.5, 299.46002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 0.86594254
+
+[node name="HaloVentana14" type="Sprite2D" parent="SkylineLejano" unique_id=504877345]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_aia1n")
+position = Vector2(-244.5, 300.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.7547233
+
+[node name="HaloVentana15" type="Sprite2D" parent="SkylineLejano" unique_id=1954045789]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_sb674")
+position = Vector2(-178.5, 302.46002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.3386273
+
+[node name="HaloVentana16" type="Sprite2D" parent="SkylineLejano" unique_id=1473933851]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_o8a26")
+position = Vector2(144, 303.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.5207734
+
+[node name="HaloVentana17" type="Sprite2D" parent="SkylineLejano" unique_id=79342864]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_hthtm")
+position = Vector2(-48, 306.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 0.8894672
+
+[node name="HaloVentana18" type="Sprite2D" parent="SkylineLejano" unique_id=2139912287]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_otelc")
+position = Vector2(-6, 306.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.5373827
+
+[node name="HaloVentana19" type="Sprite2D" parent="SkylineLejano" unique_id=1232936207]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_gfx68")
+position = Vector2(201, 317.46002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.3379123
+
+[node name="HaloVentana20" type="Sprite2D" parent="SkylineLejano" unique_id=1066734875]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_6t01j")
+position = Vector2(40.5, 318.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.942311
+
+[node name="HaloVentana21" type="Sprite2D" parent="SkylineLejano" unique_id=581164748]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_un2n1")
+position = Vector2(115.5, 318.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.6640849
+
+[node name="HaloVentana22" type="Sprite2D" parent="SkylineLejano" unique_id=306006232]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_fc11e")
+position = Vector2(-79.5, 320.46002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.8880823
+
+[node name="HaloVentana23" type="Sprite2D" parent="SkylineLejano" unique_id=1586800849]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_2mh3f")
+position = Vector2(-279, 321.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.9569871
+
+[node name="HaloVentana24" type="Sprite2D" parent="SkylineLejano" unique_id=1407045012]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_87ixr")
+position = Vector2(-30, 324.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.3656152
+
+[node name="HaloVentana25" type="Sprite2D" parent="SkylineLejano" unique_id=1005244207]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_bkcl6")
+position = Vector2(-244.5, 327.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.409042
+
+[node name="HaloVentana26" type="Sprite2D" parent="SkylineLejano" unique_id=406629928]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_topoh")
+position = Vector2(220.5, 329.46002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.9228024
+
+[node name="HaloVentana27" type="Sprite2D" parent="SkylineLejano" unique_id=1838331240]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_6hrof")
+position = Vector2(-108, 330.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.9131253
+
+[node name="HaloVentana28" type="Sprite2D" parent="SkylineLejano" unique_id=1164327399]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_1b11q")
+position = Vector2(93, 330.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.3842125
+
+[node name="HaloVentana29" type="Sprite2D" parent="SkylineLejano" unique_id=43108037]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_5edg7")
+position = Vector2(63, 332.46002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.1986438
+
+[node name="HaloVentana30" type="Sprite2D" parent="SkylineLejano" unique_id=2011075402]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_ueao7")
+position = Vector2(-213, 333.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.9379423
+
+[node name="HaloVentana31" type="Sprite2D" parent="SkylineLejano" unique_id=529489563]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_11l83")
+position = Vector2(-189, 339.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.3410974
+
+[node name="HaloVentana32" type="Sprite2D" parent="SkylineLejano" unique_id=1812841723]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_vn6x8")
+position = Vector2(138, 339.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.9904115
+
+[node name="HaloVentana33" type="Sprite2D" parent="SkylineLejano" unique_id=1584931146]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_pbde1")
+position = Vector2(162, 339.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 0.97720957
+
+[node name="HaloVentana34" type="Sprite2D" parent="SkylineLejano" unique_id=1369925271]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_x7cpf")
+position = Vector2(-156, 342.96002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.8985424
+
+[node name="HaloVentana35" type="Sprite2D" parent="SkylineLejano" unique_id=98785101]
+modulate = Color(1, 1, 1, 0.7)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_xpxts")
+position = Vector2(195, 344.46002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_hc0k2")
+script = ExtResource("5_fkck0")
+velocidad = 1.9250758
+
+[node name="HaloPalacio" type="Sprite2D" parent="SkylineLejano" unique_id=1001795961]
+modulate = Color(1, 1, 1, 0.8)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_02m7n")
+position = Vector2(-5, 174.96)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_h586n")
+script = ExtResource("5_fkck0")
+
+[node name="CiudadLejana" type="Parallax2D" parent="." unique_id=772103871]
+texture_filter = 1
+scroll_scale = Vector2(0.3, 0.15)
+repeat_size = Vector2(384, 0)
+
+[node name="Copia-2" type="Sprite2D" parent="CiudadLejana" unique_id=1640734596]
+position = Vector2(-960, 148.54999)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("7_vpbf3")
+centered = false
+
+[node name="Copia-1" type="Sprite2D" parent="CiudadLejana" unique_id=553764789]
+position = Vector2(-576, 148.54999)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("7_vpbf3")
+centered = false
+
+[node name="Sprite2D" type="Sprite2D" parent="CiudadLejana" unique_id=1537853097]
+position = Vector2(-192, 148.54999)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("7_vpbf3")
+centered = false
+
+[node name="Copia1" type="Sprite2D" parent="CiudadLejana" unique_id=798930879]
+position = Vector2(192, 148.54999)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("7_vpbf3")
+centered = false
+
+[node name="Copia2" type="Sprite2D" parent="CiudadLejana" unique_id=534688605]
+position = Vector2(576, 148.54999)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("7_vpbf3")
+centered = false

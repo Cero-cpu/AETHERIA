@@ -1,0 +1,11 @@
+{
+	"scene_characters": [
+		{ "id": "Vespera", "slot": 2 }
+	],
+	"lines": [
+		{ "speaker_id": "Vespera", "expression": "pensativa", "text": "Veamos... tres raíces de mandrágora, un poco de musgo lunar y..." },
+		{ "speaker_id": "Vespera", "expression": "seria", "text": "No" },
+		{ "speaker_id": "Vespera", "expression": "enojada", "text": "Ni se te ocurra" },
+		{ "speaker_id": "Vespera", "expression": "enojada", "text": "¡Qué modales! ¿Es que nadie les ha enseñado a llamar antes de atacar?", "event": "e2_salta_criatura" }
+	]
+}

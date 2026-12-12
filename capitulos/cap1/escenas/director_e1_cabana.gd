@@ -1,0 +1,120 @@
+extends DirectorEscena
+## Escena 1 del Capítulo 1: la cabaña de Vespera.
+## Negro + V.O. -> fundido -> revisar provisiones (5 interactuables) -> puerta -> e2.
+
+const DLG := "res://sistemas/dialogue_system/dialogues/cap1/"
+const SIGUIENTE := "res://capitulos/cap1/escenas/c1_e2_sendero.tscn"
+const NECESARIOS := ["frasco1", "frasco2", "recipiente", "silla", "lista"]
+
+signal progreso
+
+var _vistos := {}
+var _listo := false
+var _saliendo := false
+var _aviso_activo := false
+var _tween_silla: Tween
+
+@onready var _escena: Node = get_parent()
+@onready var _negro: ColorRect = _escena.get_node("CapaNegro/Negro")
+@onready var _interactuables: Node = _escena.get_node("Interactuables")
+@onready var _asiento: Marker2D = _escena.get_node("Interactuables/SillaInteractuable/Asiento")
+@onready var _puerta: Area2D = _escena.get_node("Salida/PuertaSalida")
+@onready var _aviso: Area2D = _escena.get_node("Salida/AvisoPuerta")
+@onready var _bloqueo: StaticBody2D = _escena.get_node("Salida/BloqueoSalida")
+@onready var _retroceso: Marker2D = _escena.get_node("Salida/RetrocesoPuerta")
+
+func _ready() -> void:
+	if EstadoJuego.reintentando:
+		EstadoJuego.reintentando = false
+	else:
+		EstadoJuego.reiniciar()
+	_negro.color.a = 1.0
+	for it in _interactuables.get_children():
+		if it.has_signal("interactuado"):
+			it.interactuado.connect(_on_interactuado)
+	_aviso.body_entered.connect(_on_aviso)
+	DialogueManager.dialogue_finished.connect(_on_dialogo_terminado)
+	super._ready()
+
+func _exit_tree() -> void:
+	super._exit_tree()
+	if DialogueManager.dialogue_finished.is_connected(_on_dialogo_terminado):
+		DialogueManager.dialogue_finished.disconnect(_on_dialogo_terminado)
+
+func secuencia() -> void:
+	cine(true)
+	await esperar(0.8)
+	if not is_inside_tree(): return
+	await dialogo(DLG + "c1_e1_vo.json")
+	if not is_inside_tree(): return
+	var t := create_tween()
+	t.tween_property(_negro, "color:a", 0.0, 1.8)
+	await t.finished
+	if not is_inside_tree(): return
+	cine(false)
+	objetivo("Revisa tus provisiones")
+	await esperar(0.6)
+	Hud.mostrar_indicacion("A/D moverte · E interactuar", "Acércate a un objeto y toca el botón", "interactuar")
+	while not _todo_visto():
+		await progreso
+		if not is_inside_tree(): return
+	Hud.ocultar_indicacion()
+	objetivo_ok()
+	await esperar(1.6)
+	if not is_inside_tree(): return
+	objetivo("Sal hacia Lumenar")
+	_habilitar_puerta()
+
+func _todo_visto() -> bool:
+	for id in NECESARIOS:
+		if not _vistos.has(id):
+			return false
+	return true
+
+func _on_interactuado(id: String) -> void:
+	_vistos[id] = true
+	if DialogueManager.is_active:
+		await DialogueManager.dialogue_finished
+	if not is_inside_tree(): return
+	progreso.emit()
+
+func _on_dialogo_terminado() -> void:
+	if _tween_silla and _tween_silla.is_valid():
+		_tween_silla.kill()
+
+func _on_evento(id: String) -> void:
+	if id == "e1_sentarse":
+		_sentarse()
+
+func _sentarse() -> void:
+	if jugador == null:
+		return
+	jugador.direccion_forzada = 0.0
+	_tween_silla = create_tween()
+	_tween_silla.tween_property(jugador, "global_position:x", _asiento.global_position.x, 0.7) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+func _habilitar_puerta() -> void:
+	_listo = true
+	_bloqueo.get_node("CollisionShape2D").set_deferred("disabled", true)
+	_puerta.body_entered.connect(_on_puerta)
+	_puerta.set_deferred("monitoring", true)
+
+func _on_aviso(body: Node2D) -> void:
+	if _listo or _aviso_activo or not body.is_in_group("player") or DialogueManager.is_active:
+		return
+	_aviso_activo = true
+	await dialogo(DLG + "c1_e1_puerta_pronto.json")
+	if not is_inside_tree(): return
+	await caminar_hasta(_retroceso.global_position.x)
+	_aviso_activo = false
+
+func _on_puerta(body: Node2D) -> void:
+	if _saliendo or not _listo or not body.is_in_group("player"):
+		return
+	_saliendo = true
+	if ResourceLoader.exists(SIGUIENTE):
+		ir_a(SIGUIENTE)
+	else:
+		push_warning("c1_e1: %s aún no existe; fin de la escena." % SIGUIENTE)
+		print("E1_SALIDA_SIN_DESTINO")

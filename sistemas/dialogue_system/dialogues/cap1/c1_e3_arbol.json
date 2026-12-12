@@ -1,0 +1,9 @@
+{
+	"scene_characters": [
+		{ "id": "Vespera", "slot": 2 }
+	],
+	"lines": [
+		{ "speaker_id": "Vespera", "expression": "pensativa", "text": "Mmm... Qué curioso" },
+		{ "speaker_id": "Vespera", "expression": "pensativa", "text": "Esto no parece una alteración natural", "event": "e3_rugido" }
+	]
+}

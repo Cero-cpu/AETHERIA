@@ -1,0 +1,10 @@
+{
+	"scene_characters": [
+		{ "id": "Vespera", "slot": 2 }
+	],
+	"lines": [
+		{ "speaker_id": "Vespera", "expression": "incomoda", "text": "Genial... Absolutamente genial" },
+		{ "speaker_id": "Vespera", "expression": "seria", "text": "Una visita rápida a la ciudad, dijeron. Solo necesitaba unos ingredientes" },
+		{ "speaker_id": "Vespera", "expression": "pensativa", "text": "Y ahora esto...", "event": "e5_marca_muneca" }
+	]
+}

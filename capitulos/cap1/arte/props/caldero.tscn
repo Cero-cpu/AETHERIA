@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/cabana/caldero.png" id="1_n8spd"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_teal_64.png" id="2_5ck6s"]
+[ext_resource type="Script" path="res://capitulos/cap1/arte/props/luz_pulso.gd" id="3_sq6rl"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_agvrl"]
+blend_mode = 1
+
+[node name="Caldero" type="Node2D" unique_id=2004684759]
+texture_filter = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=304363362]
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("1_n8spd")
+centered = false
+offset = Vector2(-37.5, -51)
+
+[node name="Halo" type="Sprite2D" parent="." unique_id=1546342090]
+modulate = Color(1, 1, 1, 0.8)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_agvrl")
+position = Vector2(-0.041666668, -13.479167)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("2_5ck6s")
+script = ExtResource("3_sq6rl")

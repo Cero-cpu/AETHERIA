@@ -16,10 +16,14 @@ const ShaderParalisisScript = preload("res://personajes_scenes/POR REINOS/Lumena
 @export var duracion_onda: float = 0.6 # Duración de la expansión de la onda temporal
 @export var desaturacion_tiempo: float = 0.85
 
+@export_category("Cooldown")
+@export var cooldown_habilidad: float = 4.0 # Segundos entre usos
+
 @export_category("Configuración Parálisis / Stun")
 @export var radio_stun: float = 280.0 # Radio en píxeles del área de parálisis
 @export var duracion_stun: float = 1.0 # Duración del stun en segundos
 
+var _cooldown_hasta_ms: int = 0
 var overlay_canvas: CanvasLayer = null
 var color_rect_efecto: ColorRect = null
 var material_shader: ShaderMaterial = null
@@ -31,6 +35,9 @@ var _proyectiles_congelados: Array = []
 func ejecutar_mecanica() -> void:
 	if not puede_ejecutar():
 		return
+	if Time.get_ticks_msec() < _cooldown_hasta_ms:
+		return
+	_cooldown_hasta_ms = Time.get_ticks_msec() + int(cooldown_habilidad * 1000.0)
 		
 	is_using_skill = true
 	if personaje:
@@ -63,6 +70,21 @@ func _activar_chasquido_temporal() -> void:
 	_animar_efecto_temporal()
 	_aplicar_stun_enemigos_en_rango()
 	_congelar_proyectiles_en_rango()
+	_invocar_sello_astral()
+
+## Sello Astral: zona de control de área en el suelo delante de Vespera.
+func _invocar_sello_astral() -> void:
+	if not is_instance_valid(personaje):
+		return
+	var dir_x: float = 1.0 if personaje.facing_direction >= 0.0 else -1.0
+	var pos: Vector2 = personaje.global_position + Vector2(dir_x * 36.0, 0.0)
+	# Suelo: raycast hacia abajo desde un poco por encima (cubre salto y escalones)
+	var suelo := SelloAstral.proyectar_al_suelo(personaje.get_world_2d(), pos + Vector2(0, -20))
+	if suelo != pos + Vector2(0, -20):
+		pos = suelo
+	var sello := SelloAstral.invocar_en(pos)
+	if sello:
+		sello.global_position = pos
 
 func _aplicar_stun_enemigos_en_rango() -> void:
 	if not is_instance_valid(personaje):

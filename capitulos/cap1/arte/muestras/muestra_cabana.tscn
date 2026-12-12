@@ -1,0 +1,53 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://capitulos/cap1/arte/fondos/fondo_cabana.tscn" id="1_q0u8a"]
+[ext_resource type="TileSet" path="res://capitulos/cap1/arte/tilesets/ts_cabana.tres" id="2_hlodm"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/estanteria_frascos.tscn" id="3_4cd3i"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/mesa.tscn" id="4_uram4"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/silla.tscn" id="5_os1ve"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/caldero.tscn" id="6_o75jm"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/barril.tscn" id="7_28l6k"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/cajas.tscn" id="8_i0u3w"]
+[ext_resource type="PackedScene" path="res://personajes_scenes/POR REINOS/Lumenar/vespera/vespera.tscn" id="9_x37xe"]
+[ext_resource type="Script" path="res://personajes_scenes/POR REINOS/Lumenar/vespera/vespera.gd" id="10_jpsro"]
+
+[node name="MuestraCabana" type="Node2D" unique_id=303941508]
+
+[node name="Fondo" type="Node2D" parent="." unique_id=1023450511 instance=ExtResource("1_q0u8a")]
+
+[node name="Suelo" type="TileMapLayer" parent="." unique_id=271207812 groups=["tilemap"]]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAmAAAAAAAAAAAAAAAlAAAAAAAAAAAAAAAkAAAAAAABAAAAAAAjAAAAAAABAAAAAAAiAAAAAAAAAAAAAAAhAAAAAAABAAAAAAAgAAAAAAABAAAAAAAfAAAAAAABAAAAAAAeAAAAAAAAAAAAAAAdAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAbAAAAAAAAAAAAAAAaAAAAAAAAAAAAAAAZAAAAAAAAAAAAAAAYAAAAAAABAAAAAAAXAAAAAAAAAAAAAAAWAAAAAAABAAAAAAAVAAAAAAABAAAAAAAUAAAAAAAAAAAAAAATAAAAAAAAAAAAAAASAAAAAAAAAAAAAAARAAAAAAAAAAAAAAAQAAAAAAABAAAAAAAPAAAAAAABAAAAAAAOAAAAAAABAAAAAAANAAAAAAABAAAAAAAMAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAKAAAAAAABAAAAAAAJAAAAAAAAAAAAAAAIAAAAAAABAAAAAAAHAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAFAAAAAAABAAAAAAAEAAAAAAAAAAAAAAADAAAAAAABAAAAAAACAAAAAAABAAAAAAABAAAAAAAAAAAAAAAIAP3/AAAAAAAAAQAJAP3/AAABAAAAAQAKAP3/AAAAAAAAAQALAP3/AAABAAAAAQA=")
+tile_set = ExtResource("2_hlodm")
+
+[node name="Props" type="Node2D" parent="." unique_id=1592966403]
+
+[node name="EstanteriaFrascos" type="Node2D" parent="Props" unique_id=1668473372 instance=ExtResource("3_4cd3i")]
+texture_filter = 1
+position = Vector2(40, 0)
+
+[node name="Mesa" type="Node2D" parent="Props" unique_id=1130982526 instance=ExtResource("4_uram4")]
+texture_filter = 1
+position = Vector2(130, 0)
+
+[node name="Silla" type="Node2D" parent="Props" unique_id=182488098 instance=ExtResource("5_os1ve")]
+texture_filter = 1
+position = Vector2(175, 0)
+
+[node name="Caldero" type="Node2D" parent="Props" unique_id=2004684759 instance=ExtResource("6_o75jm")]
+texture_filter = 1
+position = Vector2(225, 0)
+
+[node name="Barril" type="Node2D" parent="Props" unique_id=959671560 instance=ExtResource("7_28l6k")]
+texture_filter = 1
+position = Vector2(280, 0)
+
+[node name="Cajas" type="Node2D" parent="Props" unique_id=651417372 instance=ExtResource("8_i0u3w")]
+texture_filter = 1
+position = Vector2(330, 0)
+
+[node name="Vespera" type="CharacterBody2D" parent="." unique_id=1040658430 groups=["player"] instance=ExtResource("9_x37xe")]
+position = Vector2(90, -2)
+scale = Vector2(0.6, 0.6)
+collision_layer = 2
+script = ExtResource("10_jpsro")

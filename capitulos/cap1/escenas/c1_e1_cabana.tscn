@@ -1,0 +1,583 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://cyub4fq62c4vy" path="res://scenasBASE/niveles_Base(scenas)/Nivel_Base.tscn" id="0_base"]
+
+[ext_resource type="PackedScene" path="res://personajes_scenes/POR REINOS/Lumenar/vespera/vespera.tscn" id="1_qod6n"]
+[ext_resource type="Script" path="res://personajes_scenes/POR REINOS/Lumenar/vespera/vespera.gd" id="2_8xloa"]
+[ext_resource type="TileSet" path="res://capitulos/cap1/arte/tilesets/ts_cabana.tres" id="3_ei81b"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/arte/fondos/fondo_cabana.tscn" id="4_1an72"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/bosque/tileset_tronco_gigante.png" id="5_myssi"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/bosque/raices.png" id="6_7ywrb"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/estanteria_frascos.tscn" id="7_skkuo"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/caldero.tscn" id="8_xhn7h"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/mesa.tscn" id="9_jonnp"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/silla.tscn" id="10_cd4l1"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/barril.tscn" id="11_ecfa5"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/cajas.tscn" id="12_unib3"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/cabana/pergamino.png" id="13_xph01"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/cabana/libro.png" id="14_myijl"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/cabana/taza.png" id="15_6aklo"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/cabana/tintero.png" id="16_q8g22"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/cabana/jarron_flores.png" id="17_0ctn6"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/cabana/frascos.png" id="18_44e7a"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/cabana/puerta.png" id="19_2la4j"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/cabana/vela.png" id="20_01quv"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_dorado_128.png" id="21_6ypu4"]
+[ext_resource type="Script" path="res://capitulos/cap1/arte/props/luz_pulso.gd" id="22_sxpgl"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_dorado_64.png" id="23_u21lc"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/cabana/ventana.png" id="24_estby"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/bosque/enredadera.png" id="25_j67mt"]
+[ext_resource type="Texture2D" path="res://assets_externos/cap1/bosque/planta.png" id="26_36i8l"]
+[ext_resource type="PackedScene" path="res://sistemas/sistemadebotonesmobiles/sistemadebotonesmobiles.tscn" id="27_ufe21"]
+[ext_resource type="Script" path="res://sistemas/scene_transition/spawn_point.gd" id="28_batig"]
+[ext_resource type="Script" path="res://sistemas/interaccion/interactuable.gd" id="29_18ljx"]
+[ext_resource type="Script" path="res://capitulos/cap1/escenas/director_e1_cabana.gd" id="30_i6omv"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7iew4"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_hhoww"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_b4upv"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8jn4f"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_0x84g"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nm8w7"]
+size = Vector2(8, 400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vpmqg"]
+size = Vector2(8, 400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mbem5"]
+size = Vector2(42, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d4gy4"]
+size = Vector2(42, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jlxd5"]
+size = Vector2(30, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1uky1"]
+size = Vector2(26, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_usoc0"]
+size = Vector2(22, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uymht"]
+size = Vector2(30, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_miyfe"]
+size = Vector2(26, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rxcam"]
+size = Vector2(4, 60)
+
+[node name="C1E1Cabana" unique_id=928974403 instance=ExtResource("0_base")]
+texture_filter = 1
+
+[node name="Vespera" parent="Personaje" unique_id=1040658430 instance=ExtResource("1_qod6n")]
+position = Vector2(70, -2)
+
+[node name="Suelo" type="TileMapLayer" parent="tilemaplayers" unique_id=1159676630 groups=["tilemap"]]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAD9/wAAAAABAAAAAAD9/wEAAAABAAEAAAD9/wIAAAAAAAEAAAD9/wMAAAABAAEAAAD9/wQAAAABAAEAAAD9/wUAAAABAAEAAAD9/wYAAAAAAAEAAAD+/wAAAAABAAAAAAD+/wEAAAABAAEAAAD+/wIAAAAAAAEAAAD+/wMAAAABAAEAAAD+/wQAAAABAAEAAAD+/wUAAAAAAAEAAAD+/wYAAAABAAEAAAD//wAAAAAAAAAAAAD//wEAAAAAAAEAAAD//wIAAAABAAEAAAD//wMAAAAAAAEAAAD//wQAAAABAAEAAAD//wUAAAAAAAEAAAD//wYAAAAAAAEAAAAAAAAAAAABAAAAAAAAAAEAAAAAAAEAAAAAAAIAAAAAAAEAAAAAAAMAAAABAAEAAAAAAAQAAAABAAEAAAAAAAUAAAABAAEAAAAAAAYAAAAAAAEAAAABAAAAAAABAAAAAAABAAEAAAABAAEAAAABAAIAAAAAAAEAAAABAAMAAAABAAEAAAABAAQAAAAAAAEAAAABAAUAAAABAAEAAAABAAYAAAABAAEAAAACAAAAAAAAAAAAAAACAAEAAAABAAEAAAACAAIAAAAAAAEAAAACAAMAAAABAAEAAAACAAQAAAABAAEAAAACAAUAAAABAAEAAAACAAYAAAABAAEAAAADAAAAAAABAAAAAAADAAEAAAAAAAEAAAADAAIAAAABAAEAAAADAAMAAAAAAAEAAAADAAQAAAABAAEAAAADAAUAAAAAAAEAAAADAAYAAAAAAAEAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAEAAAAEAAIAAAABAAEAAAAEAAMAAAAAAAEAAAAEAAQAAAABAAEAAAAEAAUAAAABAAEAAAAEAAYAAAAAAAEAAAAFAAAAAAAAAAAAAAAFAAEAAAABAAEAAAAFAAIAAAABAAEAAAAFAAMAAAABAAEAAAAFAAQAAAABAAEAAAAFAAUAAAAAAAEAAAAFAAYAAAABAAEAAAAGAAAAAAABAAAAAAAGAAEAAAAAAAEAAAAGAAIAAAABAAEAAAAGAAMAAAABAAEAAAAGAAQAAAABAAEAAAAGAAUAAAABAAEAAAAGAAYAAAAAAAEAAAAHAAAAAAAAAAAAAAAHAAEAAAAAAAEAAAAHAAIAAAABAAEAAAAHAAMAAAABAAEAAAAHAAQAAAAAAAEAAAAHAAUAAAAAAAEAAAAHAAYAAAABAAEAAAAIAAAAAAAAAAAAAAAIAAEAAAABAAEAAAAIAAIAAAABAAEAAAAIAAMAAAAAAAEAAAAIAAQAAAAAAAEAAAAIAAUAAAABAAEAAAAIAAYAAAABAAEAAAAJAAAAAAAAAAAAAAAJAAEAAAAAAAEAAAAJAAIAAAABAAEAAAAJAAMAAAABAAEAAAAJAAQAAAAAAAEAAAAJAAUAAAAAAAEAAAAJAAYAAAAAAAEAAAAKAAAAAAAAAAAAAAAKAAEAAAAAAAEAAAAKAAIAAAABAAEAAAAKAAMAAAAAAAEAAAAKAAQAAAAAAAEAAAAKAAUAAAABAAEAAAAKAAYAAAAAAAEAAAALAAAAAAAAAAAAAAALAAEAAAABAAEAAAALAAIAAAAAAAEAAAALAAMAAAAAAAEAAAALAAQAAAAAAAEAAAALAAUAAAABAAEAAAALAAYAAAAAAAEAAAAMAAAAAAABAAAAAAAMAAEAAAABAAEAAAAMAAIAAAAAAAEAAAAMAAMAAAAAAAEAAAAMAAQAAAABAAEAAAAMAAUAAAAAAAEAAAAMAAYAAAAAAAEAAAANAAAAAAABAAAAAAANAAEAAAABAAEAAAANAAIAAAAAAAEAAAANAAMAAAABAAEAAAANAAQAAAAAAAEAAAANAAUAAAAAAAEAAAANAAYAAAABAAEAAAAOAAAAAAAAAAAAAAAOAAEAAAAAAAEAAAAOAAIAAAAAAAEAAAAOAAMAAAABAAEAAAAOAAQAAAAAAAEAAAAOAAUAAAAAAAEAAAAOAAYAAAAAAAEAAAAPAAAAAAABAAAAAAAPAAEAAAABAAEAAAAPAAIAAAAAAAEAAAAPAAMAAAABAAEAAAAPAAQAAAAAAAEAAAAPAAUAAAAAAAEAAAAPAAYAAAAAAAEAAAAQAAAAAAAAAAAAAAAQAAEAAAAAAAEAAAAQAAIAAAAAAAEAAAAQAAMAAAABAAEAAAAQAAQAAAABAAEAAAAQAAUAAAABAAEAAAAQAAYAAAABAAEAAAARAAAAAAAAAAAAAAARAAEAAAAAAAEAAAARAAIAAAAAAAEAAAARAAMAAAAAAAEAAAARAAQAAAABAAEAAAARAAUAAAABAAEAAAARAAYAAAABAAEAAAASAAAAAAAAAAAAAAASAAEAAAAAAAEAAAASAAIAAAABAAEAAAASAAMAAAAAAAEAAAASAAQAAAAAAAEAAAASAAUAAAAAAAEAAAASAAYAAAAAAAEAAAATAAAAAAAAAAAAAAATAAEAAAAAAAEAAAATAAIAAAABAAEAAAATAAMAAAABAAEAAAATAAQAAAABAAEAAAATAAUAAAABAAEAAAATAAYAAAAAAAEAAAAUAAAAAAAAAAAAAAAUAAEAAAABAAEAAAAUAAIAAAABAAEAAAAUAAMAAAABAAEAAAAUAAQAAAABAAEAAAAUAAUAAAABAAEAAAAUAAYAAAABAAEAAAAVAAAAAAAAAAAAAAAVAAEAAAAAAAEAAAAVAAIAAAAAAAEAAAAVAAMAAAABAAEAAAAVAAQAAAAAAAEAAAAVAAUAAAAAAAEAAAAVAAYAAAAAAAEAAAAWAAAAAAAAAAAAAAAWAAEAAAABAAEAAAAWAAIAAAAAAAEAAAAWAAMAAAAAAAEAAAAWAAQAAAABAAEAAAAWAAUAAAAAAAEAAAAWAAYAAAAAAAEAAAAXAAAAAAAAAAAAAAAXAAEAAAAAAAEAAAAXAAIAAAABAAEAAAAXAAMAAAABAAEAAAAXAAQAAAAAAAEAAAAXAAUAAAABAAEAAAAXAAYAAAABAAEAAAAYAAAAAAABAAAAAAAYAAEAAAAAAAEAAAAYAAIAAAAAAAEAAAAYAAMAAAABAAEAAAAYAAQAAAABAAEAAAAYAAUAAAAAAAEAAAAYAAYAAAAAAAEAAAAZAAAAAAAAAAAAAAAZAAEAAAABAAEAAAAZAAIAAAAAAAEAAAAZAAMAAAABAAEAAAAZAAQAAAABAAEAAAAZAAUAAAABAAEAAAAZAAYAAAABAAEAAAAaAAAAAAABAAAAAAAaAAEAAAAAAAEAAAAaAAIAAAAAAAEAAAAaAAMAAAAAAAEAAAAaAAQAAAABAAEAAAAaAAUAAAAAAAEAAAAaAAYAAAABAAEAAAAbAAAAAAAAAAAAAAAbAAEAAAABAAEAAAAbAAIAAAABAAEAAAAbAAMAAAABAAEAAAAbAAQAAAAAAAEAAAAbAAUAAAABAAEAAAAbAAYAAAABAAEAAAAcAAAAAAABAAAAAAAcAAEAAAABAAEAAAAcAAIAAAABAAEAAAAcAAMAAAABAAEAAAAcAAQAAAABAAEAAAAcAAUAAAAAAAEAAAAcAAYAAAAAAAEAAAAdAAAAAAAAAAAAAAAdAAEAAAABAAEAAAAdAAIAAAABAAEAAAAdAAMAAAABAAEAAAAdAAQAAAABAAEAAAAdAAUAAAABAAEAAAAdAAYAAAABAAEAAAA=")
+tile_set = ExtResource("3_ei81b")
+
+[node name="Techo" type="TileMapLayer" parent="tilemaplayers" unique_id=1817369151 groups=["tilemap"]]
+z_index = -3
+texture_filter = 1
+tile_map_data = PackedByteArray("AAD9//T/AAABAAEAAAD+//T/AAABAAEAAAD///T/AAAAAAEAAAAAAPT/AAAAAAEAAAABAPT/AAABAAEAAAACAPT/AAABAAEAAAADAPT/AAABAAEAAAAEAPT/AAAAAAEAAAAFAPT/AAABAAEAAAAGAPT/AAAAAAEAAAAHAPT/AAABAAEAAAAIAPT/AAAAAAEAAAAJAPT/AAABAAEAAAAKAPT/AAAAAAEAAAALAPT/AAABAAEAAAAMAPT/AAAAAAEAAAANAPT/AAAAAAEAAAAOAPT/AAAAAAEAAAAPAPT/AAAAAAEAAAAQAPT/AAABAAEAAAARAPT/AAAAAAEAAAASAPT/AAAAAAEAAAATAPT/AAAAAAEAAAAUAPT/AAAAAAEAAAAVAPT/AAABAAEAAAAWAPT/AAABAAEAAAAXAPT/AAAAAAEAAAAYAPT/AAABAAEAAAAZAPT/AAAAAAEAAAAaAPT/AAABAAEAAAAbAPT/AAABAAEAAAAcAPT/AAAAAAEAAAAdAPT/AAABAAEAAAA=")
+tile_set = ExtResource("3_ei81b")
+
+[node name="FondoCabana" parent="sprites" unique_id=1023450511 instance=ExtResource("4_1an72")]
+z_index = -5
+
+[node name="Troncos" type="Node2D" parent="sprites" unique_id=469649319]
+z_index = -2
+
+[node name="CortezaIzq0" type="Sprite2D" parent="sprites/Troncos" unique_id=951324706]
+position = Vector2(-48, -176)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("5_myssi")
+centered = false
+region_enabled = true
+region_rect = Rect2(722, 96, 142, 142)
+
+[node name="CortezaIzq1" type="Sprite2D" parent="sprites/Troncos" unique_id=278485903]
+position = Vector2(-48, -128.6)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("5_myssi")
+centered = false
+region_enabled = true
+region_rect = Rect2(722, 288, 142, 142)
+
+[node name="CortezaIzq2" type="Sprite2D" parent="sprites/Troncos" unique_id=1001271402]
+position = Vector2(-48, -81.2)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("5_myssi")
+centered = false
+region_enabled = true
+region_rect = Rect2(722, 480, 142, 142)
+
+[node name="CortezaIzq3" type="Sprite2D" parent="sprites/Troncos" unique_id=1404508739]
+position = Vector2(-48, -33.8)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("5_myssi")
+centered = false
+region_enabled = true
+region_rect = Rect2(722, 288, 142, 101)
+
+[node name="CortezaDer0" type="Sprite2D" parent="sprites/Troncos" unique_id=1407977862]
+position = Vector2(432, -176)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("5_myssi")
+centered = false
+region_enabled = true
+region_rect = Rect2(866, 96, 142, 142)
+
+[node name="CortezaDer1" type="Sprite2D" parent="sprites/Troncos" unique_id=1714107654]
+position = Vector2(432, -128.6)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("5_myssi")
+centered = false
+region_enabled = true
+region_rect = Rect2(866, 288, 142, 142)
+
+[node name="CortezaDer2" type="Sprite2D" parent="sprites/Troncos" unique_id=74331445]
+position = Vector2(432, -81.2)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("5_myssi")
+centered = false
+region_enabled = true
+region_rect = Rect2(866, 480, 142, 142)
+
+[node name="CortezaDer3" type="Sprite2D" parent="sprites/Troncos" unique_id=1955629254]
+position = Vector2(432, -33.8)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("5_myssi")
+centered = false
+region_enabled = true
+region_rect = Rect2(866, 288, 142, 101)
+
+[node name="RaizIzq" type="Sprite2D" parent="sprites/Troncos" unique_id=2057333491]
+texture_filter = 1
+position = Vector2(14, 1)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("6_7ywrb")
+centered = false
+offset = Vector2(-274.5, -174)
+
+[node name="RaizDer" type="Sprite2D" parent="sprites/Troncos" unique_id=1661783658]
+texture_filter = 1
+position = Vector2(466, 1)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("6_7ywrb")
+centered = false
+offset = Vector2(-274.5, -174)
+flip_h = true
+
+[node name="RaizTecho1" type="Sprite2D" parent="sprites/Troncos" unique_id=294058808]
+texture_filter = 1
+position = Vector2(70, -128)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("6_7ywrb")
+centered = false
+offset = Vector2(-274.5, -174)
+flip_v = true
+
+[node name="RaizTecho2" type="Sprite2D" parent="sprites/Troncos" unique_id=702037851]
+texture_filter = 1
+position = Vector2(300, -128)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("6_7ywrb")
+centered = false
+offset = Vector2(-274.5, -174)
+flip_v = true
+
+[node name="Props" type="Node2D" parent="sprites" unique_id=636832850]
+
+[node name="EstanteriaFrascos1" parent="sprites/Props" unique_id=1668473372 instance=ExtResource("7_skkuo")]
+texture_filter = 1
+position = Vector2(40, 0)
+
+[node name="EstanteriaFrascos2" parent="sprites/Props" unique_id=85169658 instance=ExtResource("7_skkuo")]
+texture_filter = 1
+position = Vector2(118, 0)
+
+[node name="Caldero" parent="sprites/Props" unique_id=2004684759 instance=ExtResource("8_xhn7h")]
+texture_filter = 1
+position = Vector2(205, 0)
+
+[node name="Mesa" parent="sprites/Props" unique_id=1130982526 instance=ExtResource("9_jonnp")]
+texture_filter = 1
+position = Vector2(275, 0)
+
+[node name="Silla" parent="sprites/Props" unique_id=182488098 instance=ExtResource("10_cd4l1")]
+texture_filter = 1
+position = Vector2(322, 0)
+
+[node name="Barril" parent="sprites/Props" unique_id=959671560 instance=ExtResource("11_ecfa5")]
+texture_filter = 1
+position = Vector2(372, 0)
+
+[node name="Cajas" parent="sprites/Props" unique_id=651417372 instance=ExtResource("12_unib3")]
+texture_filter = 1
+position = Vector2(406, 0)
+
+[node name="SobreMesa" type="Node2D" parent="sprites/Props" unique_id=1480873212]
+z_index = 1
+
+[node name="Pergamino" type="Sprite2D" parent="sprites/Props/SobreMesa" unique_id=344783740]
+texture_filter = 1
+position = Vector2(266, -20)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("13_xph01")
+centered = false
+offset = Vector2(-31.5, -18)
+
+[node name="Libro" type="Sprite2D" parent="sprites/Props/SobreMesa" unique_id=1571368345]
+texture_filter = 1
+position = Vector2(284, -20)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("14_myijl")
+centered = false
+offset = Vector2(-31.5, -21)
+
+[node name="Taza" type="Sprite2D" parent="sprites/Props/SobreMesa" unique_id=1307095506]
+texture_filter = 1
+position = Vector2(294, -20)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("15_6aklo")
+centered = false
+offset = Vector2(-13.5, -15)
+
+[node name="Tintero" type="Sprite2D" parent="sprites/Props/SobreMesa" unique_id=707100879]
+texture_filter = 1
+position = Vector2(256, -20)
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("16_q8g22")
+centered = false
+offset = Vector2(-22.5, -48)
+
+[node name="JarronFlores" type="Sprite2D" parent="sprites/Props" unique_id=313189268]
+z_index = 1
+texture_filter = 1
+position = Vector2(372, -30)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("17_0ctn6")
+centered = false
+offset = Vector2(-18, -57)
+
+[node name="Frascos" type="Sprite2D" parent="sprites/Props" unique_id=732477957]
+z_index = 1
+texture_filter = 1
+position = Vector2(413, -34)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("18_44e7a")
+centered = false
+offset = Vector2(-37.5, -30)
+
+[node name="Puerta" type="Sprite2D" parent="sprites/Props" unique_id=1438276626]
+z_index = -1
+texture_filter = 1
+position = Vector2(452, 0)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("19_2la4j")
+centered = false
+offset = Vector2(-51, -198)
+
+[node name="VelaSuelo" type="Sprite2D" parent="sprites/Props" unique_id=535887841]
+z_index = 1
+texture_filter = 1
+position = Vector2(14, 0)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("20_01quv")
+centered = false
+offset = Vector2(-15, -102)
+
+[node name="VelaMesa" type="Sprite2D" parent="sprites/Props" unique_id=295976582]
+z_index = 1
+texture_filter = 1
+position = Vector2(265, -21)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("20_01quv")
+centered = false
+offset = Vector2(-15, -102)
+
+[node name="VelaCaldero" type="Sprite2D" parent="sprites/Props" unique_id=1287059471]
+z_index = 1
+texture_filter = 1
+position = Vector2(233, 0)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("20_01quv")
+centered = false
+offset = Vector2(-15, -102)
+
+[node name="Luces" type="Node2D" parent="sprites" unique_id=564821867]
+z_index = 3
+
+[node name="HaloVentana200" type="Sprite2D" parent="sprites/Luces" unique_id=467940750]
+modulate = Color(1, 1, 1, 0.4)
+material = SubResource("CanvasItemMaterial_7iew4")
+position = Vector2(200, -68)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("21_6ypu4")
+script = ExtResource("22_sxpgl")
+
+[node name="HaloVentana345" type="Sprite2D" parent="sprites/Luces" unique_id=1632892393]
+modulate = Color(1, 1, 1, 0.4)
+material = SubResource("CanvasItemMaterial_hhoww")
+position = Vector2(345, -68)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("21_6ypu4")
+script = ExtResource("22_sxpgl")
+
+[node name="HaloVelaSuelo" type="Sprite2D" parent="sprites/Luces" unique_id=21895267]
+modulate = Color(1, 1, 1, 0.6)
+material = SubResource("CanvasItemMaterial_b4upv")
+position = Vector2(14, -17)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("23_u21lc")
+script = ExtResource("22_sxpgl")
+
+[node name="HaloVelaMesa" type="Sprite2D" parent="sprites/Luces" unique_id=362505943]
+modulate = Color(1, 1, 1, 0.6)
+material = SubResource("CanvasItemMaterial_8jn4f")
+position = Vector2(265, -33)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("23_u21lc")
+script = ExtResource("22_sxpgl")
+
+[node name="HaloVelaCaldero" type="Sprite2D" parent="sprites/Luces" unique_id=889863601]
+modulate = Color(1, 1, 1, 0.6)
+material = SubResource("CanvasItemMaterial_0x84g")
+position = Vector2(233, -17)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("23_u21lc")
+script = ExtResource("22_sxpgl")
+
+[node name="Ventanas" type="Node2D" parent="sprites" unique_id=889526169]
+z_index = -4
+
+[node name="Ventana200" type="Sprite2D" parent="sprites/Ventanas" unique_id=1839365191]
+texture_filter = 1
+position = Vector2(200, -36)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("24_estby")
+centered = false
+offset = Vector2(-48, -192)
+
+[node name="Ventana345" type="Sprite2D" parent="sprites/Ventanas" unique_id=1656998907]
+texture_filter = 1
+position = Vector2(345, -36)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("24_estby")
+centered = false
+offset = Vector2(-48, -192)
+
+[node name="PlantasColgantes" type="Node2D" parent="sprites" unique_id=1440375079]
+z_index = 2
+
+[node name="Colgante1" type="Sprite2D" parent="sprites/PlantasColgantes" unique_id=774666759]
+texture_filter = 1
+position = Vector2(8, -150)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("25_j67mt")
+centered = false
+offset = Vector2(-61.5, 0)
+
+[node name="Colgante2" type="Sprite2D" parent="sprites/PlantasColgantes" unique_id=1855952384]
+texture_filter = 1
+position = Vector2(100, -140)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("26_36i8l")
+centered = false
+offset = Vector2(-54, 0)
+flip_h = true
+
+[node name="Colgante3" type="Sprite2D" parent="sprites/PlantasColgantes" unique_id=1032952698]
+texture_filter = 1
+position = Vector2(175, -150)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("25_j67mt")
+centered = false
+offset = Vector2(-61.5, 0)
+
+[node name="Colgante4" type="Sprite2D" parent="sprites/PlantasColgantes" unique_id=672918232]
+texture_filter = 1
+position = Vector2(240, -140)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("26_36i8l")
+centered = false
+offset = Vector2(-54, 0)
+
+[node name="Colgante5" type="Sprite2D" parent="sprites/PlantasColgantes" unique_id=206813170]
+texture_filter = 1
+position = Vector2(330, -150)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("25_j67mt")
+centered = false
+offset = Vector2(-61.5, 0)
+flip_h = true
+
+[node name="Colgante6" type="Sprite2D" parent="sprites/PlantasColgantes" unique_id=1312861502]
+texture_filter = 1
+position = Vector2(400, -140)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("26_36i8l")
+centered = false
+offset = Vector2(-54, 0)
+
+[node name="Colgante7" type="Sprite2D" parent="sprites/PlantasColgantes" unique_id=668587783]
+texture_filter = 1
+position = Vector2(462, -150)
+scale = Vector2(0.33333334, 0.33333334)
+texture = ExtResource("25_j67mt")
+centered = false
+offset = Vector2(-61.5, 0)
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=991073466]
+position = Vector2(70, -2)
+script = ExtResource("28_batig")
+door_id = "inicio"
+
+[node name="Paredes" type="Node2D" parent="." unique_id=756718537]
+
+[node name="MuroIzq" type="StaticBody2D" parent="Paredes" unique_id=472673811]
+position = Vector2(-52, -100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Paredes/MuroIzq" unique_id=1432469937]
+shape = SubResource("RectangleShape2D_nm8w7")
+
+[node name="MuroDer" type="StaticBody2D" parent="Paredes" unique_id=1049408528]
+position = Vector2(484, -100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Paredes/MuroDer" unique_id=1106551045]
+shape = SubResource("RectangleShape2D_vpmqg")
+
+[node name="Interactuables" type="Node2D" parent="." unique_id=1159297322]
+
+[node name="Frasco1" type="Area2D" parent="Interactuables" unique_id=1316767035]
+position = Vector2(40, 0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("29_18ljx")
+id = "frasco1"
+offset_icono = Vector2(0, -62)
+dialogue_path = "res://sistemas/dialogue_system/dialogues/cap1/c1_e1_frasco1.json"
+interaction_key = "interactuar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactuables/Frasco1" unique_id=97019859]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_mbem5")
+
+[node name="Frasco2" type="Area2D" parent="Interactuables" unique_id=1954207418]
+position = Vector2(118, 0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("29_18ljx")
+id = "frasco2"
+offset_icono = Vector2(0, -62)
+dialogue_path = "res://sistemas/dialogue_system/dialogues/cap1/c1_e1_frasco2.json"
+interaction_key = "interactuar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactuables/Frasco2" unique_id=927731159]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_d4gy4")
+
+[node name="Recipiente" type="Area2D" parent="Interactuables" unique_id=1192476432]
+position = Vector2(205, 0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("29_18ljx")
+id = "recipiente"
+offset_icono = Vector2(0, -62)
+dialogue_path = "res://sistemas/dialogue_system/dialogues/cap1/c1_e1_recipiente.json"
+interaction_key = "interactuar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactuables/Recipiente" unique_id=1494223261]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_jlxd5")
+
+[node name="Lista" type="Area2D" parent="Interactuables" unique_id=139641823]
+position = Vector2(272, 0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("29_18ljx")
+id = "lista"
+offset_icono = Vector2(0, -62)
+dialogue_path = "res://sistemas/dialogue_system/dialogues/cap1/c1_e1_lista.json"
+interaction_key = "interactuar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactuables/Lista" unique_id=1692916605]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_1uky1")
+
+[node name="SillaInteractuable" type="Area2D" parent="Interactuables" unique_id=124134623]
+position = Vector2(322, 0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("29_18ljx")
+id = "silla"
+offset_icono = Vector2(0, -62)
+dialogue_path = "res://sistemas/dialogue_system/dialogues/cap1/c1_e1_silla.json"
+interaction_key = "interactuar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactuables/SillaInteractuable" unique_id=1781550861]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_usoc0")
+
+[node name="Asiento" type="Marker2D" parent="Interactuables/SillaInteractuable" unique_id=1678558809]
+position = Vector2(2, -2)
+
+[node name="Salida" type="Node2D" parent="." unique_id=579459207]
+
+[node name="PuertaSalida" type="Area2D" parent="Salida" unique_id=435815251]
+position = Vector2(452, -32)
+collision_layer = 0
+collision_mask = 4294967295
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Salida/PuertaSalida" unique_id=401823308]
+shape = SubResource("RectangleShape2D_uymht")
+
+[node name="AvisoPuerta" type="Area2D" parent="Salida" unique_id=451177904]
+position = Vector2(412, -30)
+collision_layer = 0
+collision_mask = 4294967295
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Salida/AvisoPuerta" unique_id=1157918932]
+shape = SubResource("RectangleShape2D_miyfe")
+
+[node name="BloqueoSalida" type="StaticBody2D" parent="Salida" unique_id=1699859900]
+position = Vector2(428, -30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Salida/BloqueoSalida" unique_id=1774035013]
+shape = SubResource("RectangleShape2D_rxcam")
+
+[node name="RetrocesoPuerta" type="Marker2D" parent="Salida" unique_id=1585646880]
+position = Vector2(370, -2)
+
+[node name="TinteInterior" type="CanvasModulate" parent="." unique_id=987614735]
+color = Color(0.88, 0.8, 0.95, 1)
+
+[node name="CapaNegro" type="CanvasLayer" parent="." unique_id=1734850228]
+layer = 5
+
+[node name="Negro" type="ColorRect" parent="CapaNegro" unique_id=1138093952]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Director" type="Node" parent="." unique_id=1488343895]
+script = ExtResource("30_i6omv")
+habilidades_iniciales = Array[String](["__ninguna"])
+zoom_camara = 3.2

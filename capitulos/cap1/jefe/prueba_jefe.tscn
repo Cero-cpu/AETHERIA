@@ -1,0 +1,30 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://capitulos/cap1/jefe/prueba_jefe.gd" id="1"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/arte/fondos/parallax_lumenar.tscn" id="2"]
+[ext_resource type="TileSet" path="res://capitulos/cap1/arte/tilesets/ts_lumenar.tres" id="3"]
+[ext_resource type="PackedScene" path="res://personajes_scenes/POR REINOS/Lumenar/vespera/vespera.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/jefe/guardian_velo.tscn" id="5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(16, 16)
+
+[node name="PruebaJefe" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Fondo" parent="." instance=ExtResource("2")]
+
+[node name="Suelo" type="TileMapLayer" parent="." groups=["tilemap"]]
+texture_filter = 1
+tile_set = ExtResource("3")
+
+[node name="Personaje" type="Node2D" parent="."]
+
+[node name="Vespera" parent="Personaje" instance=ExtResource("4")]
+position = Vector2(-60, -30)
+
+[node name="PosJefe" type="Marker2D" parent="."]
+position = Vector2(260, 0)
+
+[node name="GuardianVelo" parent="." instance=ExtResource("5")]
+position = Vector2(260, 0)

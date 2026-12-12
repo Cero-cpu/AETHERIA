@@ -1,0 +1,50 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://capitulos/cap1/arte/fondos/parallax_bosque_marchito.tscn" id="1_haagv"]
+[ext_resource type="TileSet" path="res://capitulos/cap1/arte/tilesets/ts_bosque_marchito.tres" id="2_gdndl"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/arbol_gigante_marchito.tscn" id="3_q0imx"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/hongo_luminoso.tscn" id="4_duwbt"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/runa_flotante.tscn" id="5_f58q6"]
+[ext_resource type="Script" path="res://capitulos/cap1/arte/props/runa_flotante.gd" id="6_bj48a"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/raiz_plateada.tscn" id="7_skac4"]
+[ext_resource type="PackedScene" path="res://personajes_scenes/POR REINOS/Lumenar/vespera/vespera.tscn" id="8_6je84"]
+[ext_resource type="Script" path="res://personajes_scenes/POR REINOS/Lumenar/vespera/vespera.gd" id="9_ct644"]
+
+[node name="MuestraBosqueMarchito" type="Node2D" unique_id=1958537791]
+
+[node name="Fondo" type="Node2D" parent="." unique_id=672131890 instance=ExtResource("1_haagv")]
+
+[node name="Suelo" type="TileMapLayer" parent="." unique_id=940770627 groups=["tilemap"]]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAA6AAEAAAAGAAMAAAA6AAAAAAAJAAIAAAA5AAEAAAAGAAMAAAA5AAAAAAAKAAIAAAA4AAEAAAAGAAMAAAA4AAAAAAAHAAIAAAA3AAEAAAAGAAMAAAA3AAAAAAAJAAIAAAA2AAEAAAAGAAMAAAA2AAAAAAAIAAIAAAA1AAEAAAAGAAMAAAA1AAAAAAAHAAIAAAA0AAEAAAAGAAMAAAA0AAAAAAAIAAIAAAAzAAEAAAAGAAMAAAAzAAAAAAAIAAIAAAAyAAEAAAAGAAMAAAAyAAAAAAAHAAIAAAAxAAEAAAAGAAMAAAAxAAAAAAAJAAIAAAAwAAEAAAAGAAMAAAAwAAAAAAAGAAIAAAAvAAEAAAAGAAMAAAAvAAAAAAAKAAIAAAAuAAEAAAAGAAMAAAAuAAAAAAAIAAIAAAAtAAEAAAAGAAMAAAAtAAAAAAAGAAIAAAAsAAEAAAAGAAMAAAAsAAAAAAAKAAIAAAArAAEAAAAGAAMAAAArAAAAAAAHAAIAAAAqAAEAAAAGAAMAAAAqAAAAAAAJAAIAAAApAAEAAAAGAAMAAAApAAAAAAAJAAIAAAAoAAEAAAAGAAMAAAAoAAAAAAAKAAIAAAAnAAEAAAAGAAMAAAAnAAAAAAAKAAIAAAAmAAEAAAAGAAMAAAAmAAAAAAAIAAIAAAAlAAEAAAAGAAMAAAAlAAAAAAAHAAIAAAAkAAEAAAAGAAMAAAAkAAAAAAAIAAIAAAAjAAEAAAAGAAMAAAAjAAAAAAAJAAIAAAAiAAEAAAAGAAMAAAAiAAAAAAAJAAIAAAAhAAEAAAAGAAMAAAAhAAAAAAAGAAIAAAAgAAEAAAAGAAMAAAAgAAAAAAAIAAIAAAAfAAEAAAAGAAMAAAAfAAAAAAAKAAIAAAAeAAEAAAAGAAMAAAAeAAAAAAAHAAIAAAAdAAEAAAAGAAMAAAAdAAAAAAAHAAIAAAAcAAEAAAAGAAMAAAAcAAAAAAAHAAIAAAAbAAEAAAAGAAMAAAAbAAAAAAAIAAIAAAAaAAEAAAAGAAMAAAAaAAAAAAAHAAIAAAAZAAEAAAAGAAMAAAAZAAAAAAAHAAIAAAAYAAEAAAAGAAMAAAAYAAAAAAAHAAIAAAAXAAEAAAAGAAMAAAAXAAAAAAAIAAIAAAAWAAEAAAAGAAMAAAAWAAAAAAAHAAIAAAAVAAEAAAAGAAMAAAAVAAAAAAAKAAIAAAAUAAEAAAAGAAMAAAAUAAAAAAAJAAIAAAATAAEAAAAGAAMAAAATAAAAAAAIAAIAAAASAAEAAAAGAAMAAAASAAAAAAAKAAIAAAARAAEAAAAGAAMAAAARAAAAAAAIAAIAAAAQAAEAAAAGAAMAAAAQAAAAAAAHAAIAAAAPAAEAAAAGAAMAAAAPAAAAAAAGAAIAAAAOAAEAAAAGAAMAAAAOAAAAAAAJAAIAAAANAAEAAAAGAAMAAAANAAAAAAAJAAIAAAAMAAEAAAAGAAMAAAAMAAAAAAAIAAIAAAALAAEAAAAGAAMAAAALAAAAAAAKAAIAAAAKAAEAAAAGAAMAAAAKAAAAAAAIAAIAAAAJAAEAAAAGAAMAAAAJAAAAAAAHAAIAAAAIAAEAAAAGAAMAAAAIAAAAAAAJAAIAAAAHAAEAAAAGAAMAAAAHAAAAAAAJAAIAAAAGAAEAAAAGAAMAAAAGAAAAAAAIAAIAAAAFAAEAAAAGAAMAAAAFAAAAAAAGAAIAAAAEAAEAAAAGAAMAAAAEAAAAAAAHAAIAAAADAAEAAAAGAAMAAAADAAAAAAAJAAIAAAACAAEAAAAGAAMAAAACAAAAAAAKAAIAAAABAAEAAAAGAAMAAAABAAAAAAAHAAIAAAAMAP3/AQAEAAAAAAANAP3/AQAFAAAAAAAOAP3/AQAGAAAAAAAPAP3/AQAEAAAAAAAQAP3/AQAFAAAAAAAYAPv/AQAEAAAAAAAZAPv/AQAFAAAAAAAaAPv/AQAGAAAAAAAbAPv/AQAEAAAAAAAkAP3/AQAFAAAAAAAlAP3/AQAFAAAAAAAmAP3/AQAFAAAAAAAnAP3/AQAFAAAAAAA=")
+tile_set = ExtResource("2_gdndl")
+
+[node name="Props" type="Node2D" parent="." unique_id=1705818557]
+
+[node name="ArbolGiganteMarchito" type="Node2D" parent="Props" unique_id=1095541662 instance=ExtResource("3_q0imx")]
+texture_filter = 1
+position = Vector2(330, 4)
+
+[node name="HongoLuminoso" type="Node2D" parent="Props" unique_id=1576798450 instance=ExtResource("4_duwbt")]
+texture_filter = 1
+position = Vector2(180, 0)
+
+[node name="@Node2D@5" type="Node2D" parent="Props" unique_id=973102590 instance=ExtResource("4_duwbt")]
+texture_filter = 1
+position = Vector2(530, 0)
+
+[node name="RunaFlotante" type="Node2D" parent="Props" unique_id=259721601 groups=["runas"] instance=ExtResource("5_f58q6")]
+texture_filter = 1
+position = Vector2(130, -44)
+script = ExtResource("6_bj48a")
+variante = 3
+
+[node name="RaizPlateada" type="Node2D" parent="Props" unique_id=957924951 instance=ExtResource("7_skac4")]
+texture_filter = 1
+position = Vector2(440, 2)
+
+[node name="Vespera" type="CharacterBody2D" parent="." unique_id=1040658430 groups=["player"] instance=ExtResource("8_6je84")]
+position = Vector2(112, -2)
+scale = Vector2(0.6, 0.6)
+collision_layer = 2
+script = ExtResource("9_ct644")
