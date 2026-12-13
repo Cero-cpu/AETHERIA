@@ -3,14 +3,14 @@ extends SceneTree
 ## godot --headless --path /home/cachy/aetheria --script res://capitulos/cap1/arte/herramientas/generar.gd
 ## Antes: python3 -I herramientas/preparar_texturas.py (+ godot --headless --import).
 ## Escala del mundo: assets x3 -> sprites a 1/3 (tile 16 px). Vespera ~39 px.
-const E := "res://assets_externos/cap1/"
+const E := "res://assets/cap1/"
 const A := "res://capitulos/cap1/arte/"
 const T := "res://capitulos/cap1/arte/texturas/"
 const K := 1.0 / 3.0
 ## Parallax2D coloca la capa respecto a la esquina sup-izq de la pantalla: p = Y_deseada + TOPLEFT_Y*(1-scroll_y).
 ## Medido: Parallax2D usa tl_y = cam_y - alto_viewport/2 (648/2) sin dividir por zoom; con Vespera quieta cam_y=-39 -> -363.
 const TOPLEFT_Y := -363.0
-const VESPERA := "res://personajes_scenes/POR REINOS/Lumenar/vespera/vespera.tscn"
+const VESPERA := "res://personajes/reinos/lumenar/vespera/vespera.tscn"
 const SIDES := [TileSet.CELL_NEIGHBOR_TOP_SIDE, TileSet.CELL_NEIGHBOR_RIGHT_SIDE, TileSet.CELL_NEIGHBOR_BOTTOM_SIDE, TileSet.CELL_NEIGHBOR_LEFT_SIDE]
 
 func _init() -> void:

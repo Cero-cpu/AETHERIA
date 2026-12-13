@@ -64,6 +64,8 @@ func _physics_process(delta: float) -> void:
 			queue_free()
 	queue_redraw()
 
+const ROJO := Color("#FF5A6E")
+
 func _draw() -> void:
 	var x0 := minf(0.0, _x_fin)
 	var w := absf(_x_fin)
@@ -71,16 +73,18 @@ func _draw() -> void:
 	if not _activo:
 		var p := clampf(_t / aviso, 0.0, 1.0)
 		var parp := 0.5 + 0.5 * sin(_t * 26.0)
-		draw_rect(Rect2(x0, _y0, w, h), Color(VIOLETA.r, VIOLETA.g, VIOLETA.b, 0.10 + 0.22 * p * parp))
-		draw_line(Vector2(x0, _y0), Vector2(x0 + w, _y0), Color(PLATA.r, PLATA.g, PLATA.b, 0.5 + 0.4 * parp), 1.0)
-		draw_line(Vector2(x0, _y1), Vector2(x0 + w, _y1), Color(PLATA.r, PLATA.g, PLATA.b, 0.5 + 0.4 * parp), 1.0)
+		draw_rect(Rect2(x0, _y0, w, h), Color(ROJO.r, ROJO.g, ROJO.b, 0.12 + 0.30 * p * parp))
+		draw_rect(Rect2(x0, _y0, w, 2.0), Color(ROJO.r, ROJO.g, ROJO.b, 0.6 + 0.4 * parp))
+		draw_rect(Rect2(x0, _y1 - 2.0, w, 2.0), Color(ROJO.r, ROJO.g, ROJO.b, 0.6 + 0.4 * parp))
 		# flechas: abajo = quédate en el suelo (alto); arriba = salta (bajo)
 		var sentido := 1.0 if alto else -1.0
 		for i in int(w / 60.0):
 			var cx := x0 + 30.0 + i * 60.0
 			var cy := (_y0 + _y1) * 0.5
 			var pts := PackedVector2Array([Vector2(cx - 5, cy - 3 * sentido), Vector2(cx, cy + 3 * sentido), Vector2(cx + 5, cy - 3 * sentido)])
-			draw_polyline(pts, Color(LAVANDA.r, LAVANDA.g, LAVANDA.b, 0.55 * parp + 0.2), 1.5)
+			PixelDibujo.polilinea(self, pts, Color(1.0, 0.8, 0.82, 0.55 * parp + 0.4), 1)
+		var texto := "¡QUÉDATE EN EL SUELO!" if alto else "¡SALTA!"
+		draw_string(ThemeDB.fallback_font, Vector2(x0 + w * 0.5 - 90.0, _y0 - 8.0), texto, HORIZONTAL_ALIGNMENT_CENTER, 180.0, 14, Color(1.0, 0.85, 0.87, 0.6 + 0.4 * parp))
 		draw_rect(Rect2(-6, _y0 - 2, 8, h + 4), Color(PLATA.r, PLATA.g, PLATA.b, 0.4 * p))
 	else:
 		var k := clampf(_t / duracion, 0.0, 1.0)

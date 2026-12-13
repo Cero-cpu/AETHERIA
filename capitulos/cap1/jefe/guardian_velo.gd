@@ -182,8 +182,8 @@ func _crear_astillas() -> void:
 
 func _preparar_particulas() -> void:
 	var runas := [
-		load("res://assets_externos/cap1/efectos/runas/runa_1.png"),
-		load("res://assets_externos/cap1/efectos/runas/runa_4.png"),
+		load("res://assets/cap1/efectos/runas/runa_1.png"),
+		load("res://assets/cap1/efectos/runas/runa_4.png"),
 	]
 	var emisores := [_runas1, _runas2]
 	for i in 2:
@@ -286,16 +286,16 @@ func _dibujar_overlay() -> void:
 				var base := c.lerp(p.position, f)
 				var sacudida := sin(_t * 18.0 + f * 9.0) * 3.0 * sin(f * PI)
 				pts.append(base + Vector2(0, sacudida))
-			_overlay.draw_polyline(pts, Color(col.r, col.g, col.b, 0.55), 1.0)
+			PixelDibujo.polilinea(_overlay, pts, Color(col.r, col.g, col.b, 0.7))
 	# barrera de convergencia: 4 arcos que se encienden con cada corriente
 	if fase >= 3:
 		for i in 4:
 			var lleno := i < _corrientes
 			var a0 := -PI * 0.5 + i * TAU / 4.0 + 0.12
 			var col2 := Color(LAVANDA.r, LAVANDA.g, LAVANDA.b, 0.9) if lleno else Color(VIOLETA.r, VIOLETA.g, VIOLETA.b, 0.18)
-			_overlay.draw_arc(c, 118.0, a0, a0 + TAU / 4.0 - 0.24, 18, col2, 3.0 if lleno else 1.0)
+			PixelDibujo.arco(_overlay, c, 118.0, a0, a0 + TAU / 4.0 - 0.24, col2, 2 if lleno else 1)
 			if lleno:
-				_overlay.draw_arc(c, 124.0, a0, a0 + TAU / 4.0 - 0.24, 18, Color(PLATA.r, PLATA.g, PLATA.b, 0.5), 1.0)
+				PixelDibujo.arco(_overlay, c, 126.0, a0, a0 + TAU / 4.0 - 0.24, Color(PLATA.r, PLATA.g, PLATA.b, 0.6), 1)
 
 # ------------------------------------------------------------- fases -----
 func _buscar_suelo() -> float:
@@ -317,6 +317,8 @@ func _esp(s: float, g: int) -> bool:
 
 func _fase_1() -> void:
 	var g := _gen
+	Hud.mostrar_objetivo("Sobrevive: aún no puedes dañarlo. Esquiva sus ataques")
+	Hud.mostrar_indicacion("Lo ROJO es peligro: salta o usa DASH para esquivar", "Lo ROJO es peligro: salta o usa DASH para esquivar")
 	if not await _esp(1.4, g):
 		return
 	var alto_en := [false, true, false]
@@ -332,9 +334,12 @@ func _fase_1() -> void:
 func _fase_2() -> void:
 	_entrar_fase(2)
 	var g := _gen
+	Hud.completar_objetivo()
 	await _rugido(0.9)
 	if not _valido(g): return
 	_crear_puntos()
+	Hud.mostrar_objetivo("Rompe sus 3 puntos débiles")
+	Hud.mostrar_indicacion("1) HAB junto a un punto rompe su escudo · 2) ATK mientras brilla (4 s)", "1) HAB junto a un punto rompe su escudo · 2) ATK mientras brilla (4 s)", "habilidad_1")
 	Hud.actualizar_jefe(_vida_total, _vida_total)
 	await _bucle_ataques(g, 1.0 / 0.7)
 
@@ -372,6 +377,8 @@ func _fase_3() -> void:
 	_entrar_fase(3)
 	var g := _gen
 	Hud.ocultar_jefe()
+	Hud.ocultar_indicacion()
+	Hud.mostrar_objetivo("Recoge las 4 corrientes de energía")
 	await _rugido(1.1)
 	if not _valido(g): return
 	_energia = 1.2
@@ -417,6 +424,8 @@ func _convergencia_completa() -> void:
 		EstadoJuego.set_habilidades(lista)
 	elif lista.is_empty():
 		EstadoJuego.set_habilidades(lista)
+	Hud.completar_objetivo()
+	Hud.mostrar_objetivo("¡Las 4 corrientes están listas! Libera la Convergencia")
 	Hud.mostrar_indicacion("Pulsa I: Convergencia Etérea", "Pulsa ULT: Convergencia Etérea", "habilidad_definitiva")
 	while is_inside_tree() and jugador and is_instance_valid(jugador):
 		var accion: String = await jugador.accion_ejecutada
@@ -425,7 +434,17 @@ func _convergencia_completa() -> void:
 	if not is_inside_tree():
 		return
 	Hud.ocultar_indicacion()
+	Hud.completar_objetivo()
 	Hud.ocultar_carga_convergencia()
+	# Vespera queda flotando en el aire con los brazos abiertos hasta que acabe la secuencia final
+	var espera := 0.0
+	while is_inside_tree() and jugador and is_instance_valid(jugador) and not jugador.is_using_skill and espera < 0.5:
+		await get_tree().physics_frame   # la habilidad arranca un instante después de la señal
+		espera += get_physics_process_delta_time()
+	while is_inside_tree() and jugador and is_instance_valid(jugador) and jugador.is_using_skill:
+		await get_tree().physics_frame
+	if is_inside_tree() and jugador and is_instance_valid(jugador):
+		jugador.iniciar_levitacion(jugador.global_position.y)
 	await get_tree().create_timer(0.9, false).timeout
 	convergencia_lista.emit()
 	if esperar_dialogo_final and not _continuar_pedido:
@@ -441,14 +460,16 @@ func _secuencia_final() -> void:
 		if is_instance_valid(p):
 			p.queue_free()
 	# sello gigante bajo los pies del Guardián y uno menor bajo Vespera
-	var grande := SelloAstral.invocar_en(Vector2(global_position.x, _suelo_y), false, 5.0)
+	var grande := SelloAstral.invocar_en(Vector2(global_position.x, _suelo_y), false, 3.4)
 	if grande:
-		grande.radio = 170.0
+		grande.radio = 120.0
+		grande.elevacion = 120.0   # círculo vertical apoyado en el suelo, detrás del Guardián
 		grande.z_index = -1
 	if jugador and is_instance_valid(jugador):
-		var chico := SelloAstral.invocar_en(jugador.global_position, true, 3.5)
+		var chico := SelloAstral.invocar_en(jugador.global_position, false, 3.4)
 		if chico:
 			chico.radio = 55.0
+			chico.elevacion = 0.0   # círculo vertical centrado en Vespera, como un halo tras ella
 	_energia = 2.0
 	_sacudir(4.0, 1.2)
 	var tw := create_tween()
@@ -462,6 +483,7 @@ func _secuencia_final() -> void:
 	_runas1.emitting = false
 	_runas2.emitting = false
 	var dis := create_tween().set_parallel(true)
+	dis.tween_property(_overlay, "modulate:a", 0.0, 0.8)
 	for m in _mats:
 		dis.tween_property(m, "shader_parameter/desintegrar", 1.0, 1.7).set_ease(Tween.EASE_IN)
 	dis.tween_property(_aura, "modulate:a", 0.0, 1.4)
@@ -474,7 +496,10 @@ func _secuencia_final() -> void:
 	if not is_inside_tree():
 		return
 	_cuerpo.visible = false
+	_overlay.visible = false
 	Audio.sfx("jefe_derrotado")
+	if jugador and is_instance_valid(jugador):
+		jugador.terminar_levitacion()
 	derrotado.emit()
 
 # ------------------------------------------------------------ ataques -----

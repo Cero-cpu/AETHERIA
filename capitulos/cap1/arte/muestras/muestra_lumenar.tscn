@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/fondos/parallax_lumenar.tscn" id="1_rfid6"]
 [ext_resource type="TileSet" path="res://capitulos/cap1/arte/tilesets/ts_lumenar.tres" id="2_dpyok"]
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/lumenar/casa_a.png" id="3_fmbjr"]
+[ext_resource type="Texture2D" path="res://assets/cap1/lumenar/casa_a.png" id="3_fmbjr"]
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/ventana_dorada.tscn" id="4_yi2ro"]
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/farol.tscn" id="5_l43c3"]
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/farol_alto.tscn" id="6_joqos"]
@@ -10,8 +10,8 @@
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/puesto_mercado.tscn" id="8_2n0sf"]
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/barril.tscn" id="9_l7tet"]
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/cajas.tscn" id="10_iyilo"]
-[ext_resource type="PackedScene" path="res://personajes_scenes/POR REINOS/Lumenar/vespera/vespera.tscn" id="11_apwqg"]
-[ext_resource type="Script" path="res://personajes_scenes/POR REINOS/Lumenar/vespera/vespera.gd" id="12_k57ls"]
+[ext_resource type="PackedScene" path="res://personajes/reinos/lumenar/vespera/vespera.tscn" id="11_apwqg"]
+[ext_resource type="Script" path="res://personajes/reinos/lumenar/vespera/vespera.gd" id="12_k57ls"]
 
 [node name="MuestraLumenar" type="Node2D" unique_id=1628974600]
 

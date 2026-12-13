@@ -3,7 +3,7 @@
 Salida: res://capitulos/cap1/arte/texturas/ . Ejecutar antes de generar.gd (y luego godot --headless --import)."""
 import random, os
 from PIL import Image, ImageDraw
-R = '/home/cachy/aetheria/assets_externos/cap1/'
+R = '/home/cachy/aetheria/assets/cap1/'
 O = '/home/cachy/aetheria/capitulos/cap1/arte/texturas/'
 def down(src, dst):
     im = Image.open(R + src).convert('RGBA'); w, h = im.size

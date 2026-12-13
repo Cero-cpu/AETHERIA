@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/cabana/caja_madera.png" id="1_r6d6o"]
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/cabana/caja.png" id="2_27p1v"]
+[ext_resource type="Texture2D" path="res://assets/cap1/cabana/caja_madera.png" id="1_r6d6o"]
+[ext_resource type="Texture2D" path="res://assets/cap1/cabana/caja.png" id="2_27p1v"]
 
 [node name="Cajas" type="Node2D" unique_id=651417372]
 texture_filter = 1

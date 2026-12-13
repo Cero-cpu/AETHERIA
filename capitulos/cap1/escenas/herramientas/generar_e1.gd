@@ -2,11 +2,11 @@ extends Node
 ## Genera res://capitulos/cap1/escenas/c1_e1_cabana.tscn (blockout + arte). Tras generarla, la .tscn es la fuente de verdad.
 ## godot --headless --path /home/cachy/aetheria res://capitulos/cap1/escenas/herramientas/generar_e1.tscn
 ## Escribe c1_e1_cabana_plano.tscn (plano); luego convertir_e1.py lo vuelve heredado de Nivel_Base.
-const E := "res://assets_externos/cap1/"
+const E := "res://assets/cap1/"
 const A := "res://capitulos/cap1/arte/"
 const K := 1.0 / 3.0
-const BASE := "res://scenasBASE/niveles_Base(scenas)/Nivel_Base.tscn"
-const VESPERA := "res://personajes_scenes/POR REINOS/Lumenar/vespera/vespera.tscn"
+const BASE := "res://niveles/base/Nivel_Base.tscn"
+const VESPERA := "res://personajes/reinos/lumenar/vespera/vespera.tscn"
 const DLG := "res://sistemas/dialogue_system/dialogues/cap1/"
 const IZQ := -48.0     # x del muro izquierdo
 const DER := 480.0     # x del muro derecho

@@ -13,10 +13,10 @@ P = "res://capitulos/cap1/arte/props/"
 for k, f in {"farol":"farol","farol_alto":"farol_alto","fuente":"fuente","puesto":"puesto_mercado","barril":"barril",
              "cajas":"cajas","ventana":"ventana_dorada","runa":"runa_flotante","arbol":"arbol_gigante","hongo":"hongo_luminoso"}.items():
     E(k, "PackedScene", P + f + ".tscn")
-E("base", "PackedScene", "res://scenasBASE/niveles_Base(scenas)/Nivel_Base.tscn")
+E("base", "PackedScene", "res://niveles/base/Nivel_Base.tscn")
 E("fondo", "PackedScene", "res://capitulos/cap1/arte/fondos/parallax_lumenar.tscn")
 E("ts", "TileSet", "res://capitulos/cap1/arte/tilesets/ts_lumenar.tres")
-E("vespera", "PackedScene", "res://personajes_scenes/POR REINOS/Lumenar/vespera/vespera.tscn")
+E("vespera", "PackedScene", "res://personajes/reinos/lumenar/vespera/vespera.tscn")
 E("spawn", "Script", "res://sistemas/scene_transition/spawn_point.gd")
 E("civil", "PackedScene", "res://capitulos/cap1/npcs/civil.tscn")
 E("comer", "PackedScene", "res://capitulos/cap1/npcs/comerciante.tscn")
@@ -25,7 +25,7 @@ E("director", "Script", "res://capitulos/cap1/escenas/director_e4_lumenar.gd")
 E("corriente", "Script", "res://capitulos/cap1/escenas/piezas_e4/corriente_arcana.gd")
 E("automata", "PackedScene", "res://capitulos/cap1/escenas/piezas_e4/automata_e4.tscn")
 E("orbe", "PackedScene", "res://capitulos/cap1/escenas/piezas_e4/orbe_e4.tscn")
-T = "res://assets_externos/cap1/lumenar/"
+T = "res://assets/cap1/lumenar/"
 for k in ["casa_a","casa_b","casa_c","pila_cajas","carreta","seto_topiario","toldo_a","toldo_b","toldo_c","cartel_colgante"]:
     E(k, "Texture2D", T + k + ".png")
 
@@ -189,7 +189,7 @@ open(R + "c1_e4_lumenar.tscn", "w").write(out)
 a = '''[gd_scene format=3]
 
 [ext_resource type="Script" path="res://capitulos/cap1/escenas/piezas_e4/automata_patrulla.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_dorado_64.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/cap1/efectos/halo_dorado_64.png" id="2"]
 [ext_resource type="Script" path="res://capitulos/cap1/arte/props/luz_pulso.gd" id="3"]
 
 [sub_resource type="CanvasItemMaterial" id="Aditivo"]
@@ -259,8 +259,8 @@ open(R + "piezas_e4/automata_e4.tscn", "w").write(a)
 o = '''[gd_scene format=3]
 
 [ext_resource type="Script" path="res://capitulos/cap1/escenas/piezas_e4/orbe_magico.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_violeta_64.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_teal_64.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/cap1/efectos/halo_violeta_64.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/cap1/efectos/halo_teal_64.png" id="3"]
 
 [sub_resource type="CanvasItemMaterial" id="Aditivo"]
 blend_mode = 1

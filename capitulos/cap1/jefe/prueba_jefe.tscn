@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://capitulos/cap1/jefe/prueba_jefe.gd" id="1"]
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/fondos/parallax_lumenar.tscn" id="2"]
 [ext_resource type="TileSet" path="res://capitulos/cap1/arte/tilesets/ts_lumenar.tres" id="3"]
-[ext_resource type="PackedScene" path="res://personajes_scenes/POR REINOS/Lumenar/vespera/vespera.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://personajes/reinos/lumenar/vespera/vespera.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://capitulos/cap1/jefe/guardian_velo.tscn" id="5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]

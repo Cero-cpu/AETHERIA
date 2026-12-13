@@ -1,7 +1,7 @@
 # Plan: Capítulo 1 «El despertar del Velo»
 
 Guion: /home/cachy/Descargas/Capitulo 1.txt (latin1 → `iconv -f latin1 -t utf-8`).
-Assets externos: /home/cachy/aetheria/assets_externos/cap1/ (+ LICENCIAS.md).
+Assets externos: /home/cachy/aetheria/assets/cap1/ (+ LICENCIAS.md).
 
 ## Decisiones tomadas
 1. El logo (entrada.gd:9) lleva directo a `res://capitulos/cap1/escenas/c1_e1_cabana.tscn`. scena1.tscn queda como zona de pruebas, sin tocar.
@@ -17,18 +17,18 @@ Assets externos: /home/cachy/aetheria/assets_externos/cap1/ (+ LICENCIAS.md).
 - Retratos: carpeta `portraits/Vespera` con mayúscula → id `"Vespera"` en JSON. Kaelen `"kaelen"`. Hablante fuera de `scene_characters` = solo nombre sin retrato (comerciante, habitante).
 - Expresiones Vespera: confundida, contenta, coqueta, encantada, enojada, incomoda, pensativa, seductora, seria, sonriente, sonrojada, sorpresa, sssh, atenta_sonrojada (evitar `no _entiende`). Kaelen: neutral, serena, pensativa, duda, dudosa, inquieta, desafiante, molesta, alarmada, confiada, sorprendida, normal. Comprobar con `ls`.
 - Cámara: camara_base.gd:15 fuerza `zoom = target_zoom` (2.6) en _ready; el director ajusta el zoom por escena sin tocar vespera.tscn.
-- Recursos: NPC base `personajes_scenes/NPCBASE/npcBase.tscn`, `Lumenar/LumenarNPCS/smarka.tscn`; golem en `Sylvaneth/enemigos/golem/spritesheet/Mecha-stone Golem 0.1/PNG sheet`. Goblin e Imp tienen `signal enemigo_muerto`, grupo `enemigos`, `recibir_dano(c, origen)`, `aplicar_stun(d)`.
+- Recursos: NPC base `personajes/npc_base/npcBase.tscn`, `Lumenar/LumenarNPCS/smarka.tscn`; golem en `Sylvaneth/enemigos/golem/spritesheet/Mecha-stone Golem 0.1/PNG sheet`. Goblin e Imp tienen `signal enemigo_muerto`, grupo `enemigos`, `recibir_dano(c, origen)`, `aplicar_stun(d)`.
 - Línea base: `godot --headless --path /home/cachy/aetheria --quit` sale limpio.
 
 ## REGLA: no tocar escenas del usuario
 No regenerar ni sobrescribir scena1.tscn, vespera.tscn, Nivel_Base.tscn ni otras escenas existentes. Cambios en scripts compartidos: aditivos y compatibles. Comprobar al final:
-`git -C /home/cachy/aetheria diff --stat -- "scenasBASE" "personajes_scenes/POR REINOS/Lumenar/vespera/vespera.tscn"` → vacío.
+`git -C /home/cachy/aetheria diff --stat -- "niveles" "personajes/reinos/lumenar/vespera/vespera.tscn"` → vacío.
 
 ## ESCALA DEL MUNDO (corrección)
 Vespera mide ≈39 px de alto en coordenadas de mundo (celda 162 × 0.4 × 0.6). Assets externos están ×3 (tile 48): usarlos a escala 1/3 (= tile 16 px en mundo). Zoom de cámara: 2.6 general, 3.2 cabaña, 2.0 arena del jefe. NPCs (civil.gd altura_mundo) ≈40. Distancias del plan en px (radio del sello 90, imán 120, etc.) se reinterpretan a esta escala: dividir aprox. entre 2.5 si se ven enormes.
 
 ## 1. Mapa de escenas (`res://capitulos/cap1/escenas/`)
-Todas las jugables HEREDAN de `scenasBASE/niveles_Base(scenas)/Nivel_Base.tscn` como scena1.tscn:468 (copiar su cabecera). Cada una: instancia vespera.tscn bajo `Personaje`, `SpawnPoint` id `"inicio"`, TileMapLayer en grupo `tilemap` (la cámara toma límites de ahí), nodo `Director` con su script.
+Todas las jugables HEREDAN de `niveles/base/Nivel_Base.tscn` como scena1.tscn:468 (copiar su cabecera). Cada una: instancia vespera.tscn bajo `Personaje`, `SpawnPoint` id `"inicio"`, TileMapLayer en grupo `tilemap` (la cámara toma límites de ahí), nodo `Director` con su script.
 
 | Archivo | Guion | Contenido | Sale a |
 |---|---|---|---|
@@ -171,7 +171,7 @@ Formato actual + clave opcional `"event"` en una línea (dispara event_triggered
 
 ## 6. Fases
 - F0 base (secuencial): 3.1, estado_juego + atajos_teclado, director_escena, hud esqueleto con todas las funciones, autoloads EstadoJuego y Hud en project.godot (solo añadir líneas), cooldown + `_invocar_sello_astral()` vacío en mecanica_habilidad1_vespera.gd.
-- F1 paralelo: A HUD completo · B piezas 3.5 · C shader + enemigos 3.6 · D sello_astral.tscn/.gd (en personajes_scenes/POR REINOS/Lumenar/vespera/, estilo proyectil_vespera.tscn) · E diálogos JSON · F TileSets y parallax por bioma.
+- F1 paralelo: A HUD completo · B piezas 3.5 · C shader + enemigos 3.6 · D sello_astral.tscn/.gd (en personajes/reinos/lumenar/vespera/, estilo proyectil_vespera.tscn) · E diálogos JSON · F TileSets y parallax por bioma.
 - F2 escenas en paralelo (blockout primero, arte después). e5 deja Marker2D PosJefe y `await _pelea_jefe()`.
 - F3 jefe.
 - F4 integración: entrada.gd:9, recorrido completo, equilibrio, revisor, prueba táctil, comprobación de escenas intactas.
@@ -194,9 +194,9 @@ Verificación estándar: `godot --headless --path /home/cachy/aetheria --quit 2>
 - Interactuable (sistemas/interaccion/interactuable.gd, extends dialogue_trigger.gd): @export id, habilitado, offset_icono, dialogue_path (vacío = solo señal); signal interactuado(id); interactuar(). Necesita un CollisionShape2D hijo (Area2D).
 - Civil (capitulos/cap1/npcs/civil.tscn, comerciante.tscn, habitante.tscn): @export tipo, altura_mundo=40, velocidad; huir(hacia_x), volver(a_x), signal llego; grupo "civiles".
 - Enemigos capitulos/cap1/enemigos/: criatura_salvaje.tscn, criatura_corrupta.tscn, imp_corrupto.tscn, despojado.tscn (grupo enemigos, signal enemigo_muerto, recibir_dano, aplicar_stun).
-- SelloAstral (personajes_scenes/POR REINOS/Lumenar/vespera/sello_astral.gd): estática SelloAstral.invocar_en(posicion, al_suelo=false, duracion_s=3.0).
+- SelloAstral (personajes/reinos/lumenar/vespera/sello_astral.gd): estática SelloAstral.invocar_en(posicion, al_suelo=false, duracion_s=3.0).
 - Arte res://capitulos/cap1/arte/: tilesets/ts_{bosque,bosque_marchito,cabana,lumenar}.tres (tile 16, física capa 1, terrain set 0 «suelo»; ver informe en arte/ si hay LEEME); fondos/parallax_{bosque,bosque_marchito,lumenar}.tscn y fondo_cabana.tscn; props/*.tscn (origen base-centro; luces_ciudad, runas); muestras/muestra_*.tscn = REFERENCIA de cómo montar un nivel (cópialas).
   - Parallax2D: calibrado con suelo en y=0 y cámara de Vespera (TOPLEFT_Y=-363). Mantén el suelo principal de cada nivel en y≈0.
   - Herramienta generadora: capitulos/cap1/arte/herramientas/generar.gd.
-- Assets brutos: assets_externos/cap1/ (×3; usar las texturas 1/3 de arte/texturas o scale 1/3).
+- Assets brutos: assets/cap1/ (×3; usar las texturas 1/3 de arte/texturas o scale 1/3).
 - Zoom: 2.6 general, 3.2 cabaña, 2.0 jefe.

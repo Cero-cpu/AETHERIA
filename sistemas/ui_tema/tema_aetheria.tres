@@ -1,33 +1,33 @@
 [gd_resource type="Theme" format=3 uid="uid://c7g4jgjoj0a7t"]
 
-[ext_resource type="Texture2D" uid="uid://cx00bgl6egjuw" path="res://assets_externos/ui/barras/x2/barra_marco.png" id="barras_x2_barra_marco"]
-[ext_resource type="Texture2D" uid="uid://babstgyhko8mk" path="res://assets_externos/ui/barras/x2/barra_relleno_oro.png" id="barras_x2_barra_relleno_oro"]
-[ext_resource type="Texture2D" uid="uid://bsu1vlwc7v3wu" path="res://assets_externos/ui/barras/x2/slider_pista.png" id="barras_x2_slider_pista"]
-[ext_resource type="Texture2D" uid="uid://bodh6ybhnv2a8" path="res://assets_externos/ui/barras/x2/slider_tirador.png" id="barras_x2_slider_tirador"]
-[ext_resource type="Texture2D" uid="uid://b4347n2tgi78f" path="res://assets_externos/ui/barras/x2/toggle_apagado.png" id="barras_x2_toggle_apagado"]
-[ext_resource type="Texture2D" uid="uid://ctyhfoplx3arw" path="res://assets_externos/ui/barras/x2/toggle_encendido.png" id="barras_x2_toggle_encendido"]
-[ext_resource type="Texture2D" uid="uid://caqqdck7k0p1u" path="res://assets_externos/ui/botones/x2/boton_confirmar.png" id="botones_x2_boton_confirmar"]
-[ext_resource type="Texture2D" uid="uid://c3wbrwh7p7qng" path="res://assets_externos/ui/botones/x2/boton_deshabilitado.png" id="botones_x2_boton_deshabilitado"]
-[ext_resource type="Texture2D" uid="uid://cpqf24kprvw66" path="res://assets_externos/ui/botones/x2/boton_hover.png" id="botones_x2_boton_hover"]
-[ext_resource type="Texture2D" uid="uid://7sjpbby0fhuh" path="res://assets_externos/ui/botones/x2/boton_normal.png" id="botones_x2_boton_normal"]
-[ext_resource type="Texture2D" uid="uid://drr8jvsfbdjy6" path="res://assets_externos/ui/botones/x2/boton_peligro.png" id="botones_x2_boton_peligro"]
-[ext_resource type="Texture2D" uid="uid://bl1vocpitd1c0" path="res://assets_externos/ui/botones/x2/boton_pulsado.png" id="botones_x2_boton_pulsado"]
-[ext_resource type="Texture2D" uid="uid://celn5fv0qmxtg" path="res://assets_externos/ui/botones/x3/boton_redondo_deshabilitado.png" id="botones_x3_boton_redondo_deshabilitado"]
-[ext_resource type="Texture2D" uid="uid://btssx5era1few" path="res://assets_externos/ui/botones/x3/boton_redondo_hover.png" id="botones_x3_boton_redondo_hover"]
-[ext_resource type="Texture2D" uid="uid://dv3ebhabipypl" path="res://assets_externos/ui/botones/x3/boton_redondo_normal.png" id="botones_x3_boton_redondo_normal"]
-[ext_resource type="Texture2D" uid="uid://br7b42k6g6tb4" path="res://assets_externos/ui/botones/x3/boton_redondo_pulsado.png" id="botones_x3_boton_redondo_pulsado"]
-[ext_resource type="FontFile" uid="uid://cid0gwl61hvea" path="res://assets_externos/fuentes/PixelifySans.ttf" id="fuente"]
-[ext_resource type="Texture2D" uid="uid://5iyoq3hrak8d" path="res://assets_externos/ui/iconos/x2/casilla_marcada.png" id="iconos_x2_casilla_marcada"]
-[ext_resource type="Texture2D" uid="uid://crc0lsjab0da1" path="res://assets_externos/ui/iconos/x2/casilla_vacia.png" id="iconos_x2_casilla_vacia"]
-[ext_resource type="Texture2D" uid="uid://baj4idif3rmqc" path="res://assets_externos/ui/iconos/x2/radio_marcado.png" id="iconos_x2_radio_marcado"]
-[ext_resource type="Texture2D" uid="uid://kce5gdtd3set" path="res://assets_externos/ui/iconos/x2/radio_vacio.png" id="iconos_x2_radio_vacio"]
-[ext_resource type="Texture2D" uid="uid://dxp0jy8itaqia" path="res://assets_externos/ui/paneles/x2/cinta_titulo.png" id="paneles_x2_cinta_titulo"]
-[ext_resource type="Texture2D" uid="uid://7u68thw8ve45" path="res://assets_externos/ui/paneles/x2/panel_dialogo.png" id="paneles_x2_panel_dialogo"]
-[ext_resource type="Texture2D" uid="uid://b4kota7mhmu5y" path="res://assets_externos/ui/paneles/x2/panel_dorado.png" id="paneles_x2_panel_dorado"]
-[ext_resource type="Texture2D" uid="uid://ea6rvpji7acs" path="res://assets_externos/ui/paneles/x2/panel_hundido.png" id="paneles_x2_panel_hundido"]
-[ext_resource type="Texture2D" uid="uid://bafujppjp222t" path="res://assets_externos/ui/paneles/x2/panel_interior.png" id="paneles_x2_panel_interior"]
-[ext_resource type="Texture2D" uid="uid://dr1fna6453pgc" path="res://assets_externos/ui/paneles/x2/panel_lista.png" id="paneles_x2_panel_lista"]
-[ext_resource type="Texture2D" uid="uid://cyeoyrjx7kw8" path="res://assets_externos/ui/paneles/x2/panel_tooltip.png" id="paneles_x2_panel_tooltip"]
+[ext_resource type="Texture2D" uid="uid://cx00bgl6egjuw" path="res://assets/ui/barras/x2/barra_marco.png" id="barras_x2_barra_marco"]
+[ext_resource type="Texture2D" uid="uid://babstgyhko8mk" path="res://assets/ui/barras/x2/barra_relleno_oro.png" id="barras_x2_barra_relleno_oro"]
+[ext_resource type="Texture2D" uid="uid://bsu1vlwc7v3wu" path="res://assets/ui/barras/x2/slider_pista.png" id="barras_x2_slider_pista"]
+[ext_resource type="Texture2D" uid="uid://bodh6ybhnv2a8" path="res://assets/ui/barras/x2/slider_tirador.png" id="barras_x2_slider_tirador"]
+[ext_resource type="Texture2D" uid="uid://b4347n2tgi78f" path="res://assets/ui/barras/x2/toggle_apagado.png" id="barras_x2_toggle_apagado"]
+[ext_resource type="Texture2D" uid="uid://ctyhfoplx3arw" path="res://assets/ui/barras/x2/toggle_encendido.png" id="barras_x2_toggle_encendido"]
+[ext_resource type="Texture2D" uid="uid://caqqdck7k0p1u" path="res://assets/ui/botones/x2/boton_confirmar.png" id="botones_x2_boton_confirmar"]
+[ext_resource type="Texture2D" uid="uid://c3wbrwh7p7qng" path="res://assets/ui/botones/x2/boton_deshabilitado.png" id="botones_x2_boton_deshabilitado"]
+[ext_resource type="Texture2D" uid="uid://cpqf24kprvw66" path="res://assets/ui/botones/x2/boton_hover.png" id="botones_x2_boton_hover"]
+[ext_resource type="Texture2D" uid="uid://7sjpbby0fhuh" path="res://assets/ui/botones/x2/boton_normal.png" id="botones_x2_boton_normal"]
+[ext_resource type="Texture2D" uid="uid://drr8jvsfbdjy6" path="res://assets/ui/botones/x2/boton_peligro.png" id="botones_x2_boton_peligro"]
+[ext_resource type="Texture2D" uid="uid://bl1vocpitd1c0" path="res://assets/ui/botones/x2/boton_pulsado.png" id="botones_x2_boton_pulsado"]
+[ext_resource type="Texture2D" uid="uid://celn5fv0qmxtg" path="res://assets/ui/botones/x3/boton_redondo_deshabilitado.png" id="botones_x3_boton_redondo_deshabilitado"]
+[ext_resource type="Texture2D" uid="uid://btssx5era1few" path="res://assets/ui/botones/x3/boton_redondo_hover.png" id="botones_x3_boton_redondo_hover"]
+[ext_resource type="Texture2D" uid="uid://dv3ebhabipypl" path="res://assets/ui/botones/x3/boton_redondo_normal.png" id="botones_x3_boton_redondo_normal"]
+[ext_resource type="Texture2D" uid="uid://br7b42k6g6tb4" path="res://assets/ui/botones/x3/boton_redondo_pulsado.png" id="botones_x3_boton_redondo_pulsado"]
+[ext_resource type="FontFile" uid="uid://cid0gwl61hvea" path="res://assets/fuentes/PixelifySans.ttf" id="fuente"]
+[ext_resource type="Texture2D" uid="uid://5iyoq3hrak8d" path="res://assets/ui/iconos/x2/casilla_marcada.png" id="iconos_x2_casilla_marcada"]
+[ext_resource type="Texture2D" uid="uid://crc0lsjab0da1" path="res://assets/ui/iconos/x2/casilla_vacia.png" id="iconos_x2_casilla_vacia"]
+[ext_resource type="Texture2D" uid="uid://baj4idif3rmqc" path="res://assets/ui/iconos/x2/radio_marcado.png" id="iconos_x2_radio_marcado"]
+[ext_resource type="Texture2D" uid="uid://kce5gdtd3set" path="res://assets/ui/iconos/x2/radio_vacio.png" id="iconos_x2_radio_vacio"]
+[ext_resource type="Texture2D" uid="uid://dxp0jy8itaqia" path="res://assets/ui/paneles/x2/cinta_titulo.png" id="paneles_x2_cinta_titulo"]
+[ext_resource type="Texture2D" uid="uid://7u68thw8ve45" path="res://assets/ui/paneles/x2/panel_dialogo.png" id="paneles_x2_panel_dialogo"]
+[ext_resource type="Texture2D" uid="uid://b4kota7mhmu5y" path="res://assets/ui/paneles/x2/panel_dorado.png" id="paneles_x2_panel_dorado"]
+[ext_resource type="Texture2D" uid="uid://ea6rvpji7acs" path="res://assets/ui/paneles/x2/panel_hundido.png" id="paneles_x2_panel_hundido"]
+[ext_resource type="Texture2D" uid="uid://bafujppjp222t" path="res://assets/ui/paneles/x2/panel_interior.png" id="paneles_x2_panel_interior"]
+[ext_resource type="Texture2D" uid="uid://dr1fna6453pgc" path="res://assets/ui/paneles/x2/panel_lista.png" id="paneles_x2_panel_lista"]
+[ext_resource type="Texture2D" uid="uid://cyeoyrjx7kw8" path="res://assets/ui/paneles/x2/panel_tooltip.png" id="paneles_x2_panel_tooltip"]
 
 [sub_resource type="StyleBoxTexture" id="b_desh"]
 content_margin_left = 20.0
@@ -189,14 +189,24 @@ texture_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxEmpty" id="vacio"]
 
-[sub_resource type="StyleBoxTexture" id="slider_bg"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-texture = ExtResource("barras_x2_slider_pista")
-texture_margin_left = 32.0
-texture_margin_right = 32.0
+[sub_resource type="StyleBoxFlat" id="slider_bg"]
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.1, 0.06, 0.24, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.64, 0.55, 0.94, 1)
+
+[sub_resource type="StyleBoxFlat" id="slider_relleno"]
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.96, 0.8, 0.38, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0.64, 0.55, 0.94, 1)
 
 [sub_resource type="StyleBoxTexture" id="p_dialogo"]
 content_margin_left = 20.0
@@ -334,8 +344,8 @@ CheckButton/styles/pressed = SubResource("vacio")
 HSlider/icons/grabber = ExtResource("barras_x2_slider_tirador")
 HSlider/icons/grabber_disabled = ExtResource("barras_x2_slider_tirador")
 HSlider/icons/grabber_highlight = ExtResource("barras_x2_slider_tirador")
-HSlider/styles/grabber_area = SubResource("vacio")
-HSlider/styles/grabber_area_highlight = SubResource("vacio")
+HSlider/styles/grabber_area = SubResource("slider_relleno")
+HSlider/styles/grabber_area_highlight = SubResource("slider_relleno")
 HSlider/styles/slider = SubResource("slider_bg")
 Label/colors/font_color = Color(0.95, 0.93, 1, 1)
 Label/font_sizes/font_size = 20

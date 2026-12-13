@@ -2,11 +2,11 @@ extends Node
 ## Genera c1_e2_sendero.tscn y c1_e3_bosque_marchito.tscn (blockout + decoracion). Despues la .tscn es la fuente de verdad.
 ## godot --headless --path /home/cachy/aetheria res://capitulos/cap1/escenas/herramientas/e2_e3_generar.tscn   (necesita autoloads: por eso es escena)
 ## OJO: regenerar SOBRESCRIBE las escenas; no lo uses si ya las editaste a mano.
-const BASE := "res://scenasBASE/niveles_Base(scenas)/Nivel_Base.tscn"
+const BASE := "res://niveles/base/Nivel_Base.tscn"
 const ARTE := "res://capitulos/cap1/arte/"
-const EXT := "res://assets_externos/cap1/"
+const EXT := "res://assets/cap1/"
 const ESC := "res://capitulos/cap1/escenas/"
-const VESPERA := "res://personajes_scenes/POR REINOS/Lumenar/vespera/vespera.tscn"
+const VESPERA := "res://personajes/reinos/lumenar/vespera/vespera.tscn"
 const K := 1.0 / 3.0
 const COLS := 160   # 2560 px
 

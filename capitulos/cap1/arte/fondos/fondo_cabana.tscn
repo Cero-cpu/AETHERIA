@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://capitulos/cap1/arte/texturas/tiles/cabana_pared.png" id="1_ptyak"]
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/cabana/viga_0.png" id="2_c4gnd"]
+[ext_resource type="Texture2D" path="res://assets/cap1/cabana/viga_0.png" id="2_c4gnd"]
 
 [node name="FondoCabana" type="Node2D" unique_id=1023450511]
 

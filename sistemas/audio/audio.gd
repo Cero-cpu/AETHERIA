@@ -3,9 +3,9 @@ extends Node
 ##   Audio.musica("cabana", 1.0)      Audio.parar_musica(1.0)
 ##   Audio.sfx("salto", 0.0, 0.05)    Audio.ambiente(["bosque", "viento"])   Audio.ambiente("")
 ##   Audio.set_volumen("Music", 0.8)  (0..1, se guarda en user://audio.cfg)
-## Los archivos viven en assets_externos/audio/{musica,sfx,ambiente}/<nombre>.ogg
+## Los archivos viven en assets/audio/{musica,sfx,ambiente}/<nombre>.ogg
 
-const RUTA := "res://assets_externos/audio/"
+const RUTA := "res://assets/audio/"
 const BUSES := ["Music", "SFX", "Ambience", "UI"]
 const GUARDADO := "user://audio.cfg"
 const POOL_SFX := 12

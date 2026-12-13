@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://sistemas/recoleccion/drop_ingredientes.gd" id="9_drop"]
-[ext_resource type="PackedScene" path="res://personajes_scenes/POR REINOS/Sylvaneth/enemigos/goblin/goblin.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://personajes/reinos/sylvaneth/enemigos/goblin/goblin.tscn" id="1_base"]
 
 [node name="CriaturaSalvaje" instance=ExtResource("1_base")]
 scale = Vector2(0.65, 0.65)

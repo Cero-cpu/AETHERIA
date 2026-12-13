@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://capitulos/cap1/jefe/guardian_velo.gd" id="1"]
-[ext_resource type="Texture2D" path="res://personajes_scenes/POR REINOS/Sylvaneth/enemigos/golem/spritesheet/Mecha-stone Golem 0.1/PNG sheet/Character_sheet.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_violeta_128.png" id="3"]
+[ext_resource type="Texture2D" path="res://personajes/reinos/sylvaneth/enemigos/golem/spritesheet/Mecha-stone Golem 0.1/PNG sheet/Character_sheet.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/cap1/efectos/halo_violeta_128.png" id="3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cuerpo"]
 size = Vector2(70, 130)

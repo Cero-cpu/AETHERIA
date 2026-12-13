@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cp7dscp7hkhma"
-path="res://.godot/imported/aliviada.png-8cddc45a5d11e34ecd51896d3b067f68.ctex"
+path="res://.godot/imported/aliviada.png-8a5226023c2a2e946c7ba26f9fa1939f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sistemas/dialogue_system/portraits/Kaelen/aliviada.png"
-dest_files=["res://.godot/imported/aliviada.png-8cddc45a5d11e34ecd51896d3b067f68.ctex"]
+source_file="res://sistemas/dialogue_system/portraits/kaelen/aliviada.png"
+dest_files=["res://.godot/imported/aliviada.png-8a5226023c2a2e946c7ba26f9fa1939f.ctex"]
 
 [params]
 

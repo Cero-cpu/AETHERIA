@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/lumenar/farol_alto.png" id="1_abrg3"]
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_dorado_128.png" id="2_r7ehm"]
+[ext_resource type="Texture2D" path="res://assets/cap1/lumenar/farol_alto.png" id="1_abrg3"]
+[ext_resource type="Texture2D" path="res://assets/cap1/efectos/halo_dorado_128.png" id="2_r7ehm"]
 [ext_resource type="Script" path="res://capitulos/cap1/arte/props/luz_pulso.gd" id="3_o2bcn"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3mbk3"]

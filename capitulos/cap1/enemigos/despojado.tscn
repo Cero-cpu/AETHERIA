@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://personajes_scenes/POR REINOS/Sylvaneth/enemigos/goblin/goblin.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://personajes/reinos/sylvaneth/enemigos/goblin/goblin.tscn" id="1_base"]
 [ext_resource type="Script" path="res://capitulos/cap1/enemigos/despojado.gd" id="2_script"]
 
 [node name="Despojado" instance=ExtResource("1_base")]

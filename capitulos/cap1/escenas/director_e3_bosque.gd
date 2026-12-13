@@ -5,7 +5,7 @@ extends DirectorEscena
 
 const D_EMBOSCADA := "res://sistemas/dialogue_system/dialogues/cap1/c1_e3_emboscada.json"
 const D_MARCA := "res://sistemas/dialogue_system/dialogues/cap1/c1_e3_marca.json"
-const HALO := "res://assets_externos/cap1/efectos/halo_teal_64.png"
+const HALO := "res://assets/cap1/efectos/halo_teal_64.png"
 const COLOR_GRIS := Color(0.72, 0.75, 0.82)
 
 var _acciones: Array[String] = []

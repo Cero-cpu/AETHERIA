@@ -2,7 +2,7 @@ extends SceneTree
 ## Genera escenas/c1_e5_plaza.tscn (hereda Nivel_Base). Despues de generar, la .tscn es la fuente de verdad.
 ## godot --headless --path . -s res://capitulos/cap1/escenas/herramientas/e5_generar_plaza.gd
 
-const BASE := "res://scenasBASE/niveles_Base(scenas)/Nivel_Base.tscn"
+const BASE := "res://niveles/base/Nivel_Base.tscn"
 const P := "res://capitulos/cap1/arte/props/"
 const SALIDA := "res://capitulos/cap1/escenas/c1_e5_plaza.tscn"
 const X_MIN := -96
@@ -45,7 +45,7 @@ func _init() -> void:
 	# --- casas de fondo
 	for c in [["casa_b", 60, 630, 732], ["casa_c", 400, 663, 549], ["casa_a", 760, 504, 549], ["casa_a", 1470, 504, 549], ["casa_b", 1720, 630, 732], ["casa_c", 1930, 663, 549]]:
 		var s := Sprite2D.new()
-		s.texture = load("res://assets_externos/cap1/lumenar/%s.png" % c[0])
+		s.texture = load("res://assets/cap1/lumenar/%s.png" % c[0])
 		s.scale = Vector2.ONE / 3.0
 		s.centered = false
 		s.offset = Vector2(-c[2] / 2.0, -c[3])
@@ -71,7 +71,7 @@ func _init() -> void:
 	for x in [545, 1795]:
 		add(props, inst(P + "ventana_dorada.tscn"), "Ventana_%d" % x, Vector2(x, -30), ["luces_ciudad"])
 	var carreta := Sprite2D.new()
-	carreta.texture = load("res://assets_externos/cap1/lumenar/carreta.png")
+	carreta.texture = load("res://assets/cap1/lumenar/carreta.png")
 	carreta.scale = Vector2.ONE / 3.0
 	carreta.centered = false
 	carreta.offset = Vector2(-139, -225)
@@ -120,7 +120,7 @@ func _init() -> void:
 	sp.set_script(load("res://sistemas/scene_transition/spawn_point.gd"))
 	sp.set("door_id", "inicio")
 	add(pers, sp, "SpawnPoint", Vector2(380, -2))
-	var v := inst("res://personajes_scenes/POR REINOS/Lumenar/vespera/vespera.tscn")
+	var v := inst("res://personajes/reinos/lumenar/vespera/vespera.tscn")
 	add(pers, v, "Vespera", Vector2(380, -2))
 
 	# --- arena del jefe

@@ -68,8 +68,10 @@ func _cristal(c: Vector2, s: float, col: Color) -> void:
 	var pts := PackedVector2Array([
 		c + Vector2(0, -s * 1.6).rotated(_rot * 0.1), c + Vector2(s * 0.7, -s * 0.2), c + Vector2(s * 0.35, s * 0.9),
 		c + Vector2(-s * 0.35, s * 0.9), c + Vector2(-s * 0.7, -s * 0.2)])
-	draw_colored_polygon(pts, col)
-	draw_polyline(PackedVector2Array([pts[0], pts[1], pts[2], pts[3], pts[4], pts[0]]), PLATA, 1.0)
+	PixelDibujo.poligono(self, pts, col)
+	PixelDibujo.polilinea(self, PackedVector2Array([pts[0], pts[1], pts[2], pts[3], pts[4], pts[0]]), PLATA)
+
+const ROJO := Color("#FF5A6E")
 
 func _draw() -> void:
 	match _estado:
@@ -77,16 +79,17 @@ func _draw() -> void:
 			var p := clampf(_t / aviso, 0.0, 1.0)
 			var parp := 0.5 + 0.5 * sin(_t * 30.0)
 			var r := 16.0
-			draw_circle(Vector2(0, -1), r, Color(VIOLETA.r, VIOLETA.g, VIOLETA.b, 0.12 + 0.25 * p))
-			draw_arc(Vector2(0, -1), r, 0.0, TAU, 28, Color(PLATA.r, PLATA.g, PLATA.b, 0.5 + 0.4 * parp), 1.5)
-			draw_arc(Vector2(0, -1), r * (1.0 - p), 0.0, TAU, 24, LAVANDA, 1.0)
-			draw_line(Vector2(0, -2), Vector2(0, -2 - 34.0 * p), Color(LAVANDA.r, LAVANDA.g, LAVANDA.b, 0.6), 1.0)
+			PixelDibujo.disco(self, Vector2(0, -1), r, Color(ROJO.r, ROJO.g, ROJO.b, 0.2 + 0.3 * p))
+			PixelDibujo.anillo(self, Vector2(0, -1), r, Color(ROJO.r, ROJO.g, ROJO.b, 0.7 + 0.3 * parp))
+			PixelDibujo.anillo(self, Vector2(0, -1), maxf(r * (1.0 - p), 2.0), Color(1.0, 0.85, 0.87))
+			draw_string(ThemeDB.fallback_font, Vector2(-4, -22.0 - 34.0 * p), "!", HORIZONTAL_ALIGNMENT_CENTER, 8.0, 16, Color(1.0, 0.85, 0.87, 0.6 + 0.4 * parp))
+			PixelDibujo.linea(self, Vector2(0, -2), Vector2(0, -2 - 34.0 * p), Color(LAVANDA.r, LAVANDA.g, LAVANDA.b, 0.7))
 		1:
-			draw_line(Vector2(0, _caida_y - 40.0), Vector2(0, _caida_y), Color(LAVANDA.r, LAVANDA.g, LAVANDA.b, 0.8), 3.0)
+			draw_rect(Rect2(-2.0, _caida_y - 40.0, 4.0, 40.0), Color(LAVANDA.r, LAVANDA.g, LAVANDA.b, 0.85))
 			_cristal(Vector2(0, _caida_y - 10.0), 8.0, VIOLETA)
 		2:
 			var k := clampf(_t / 0.6, 0.0, 1.0)
-			draw_arc(Vector2(0, -1), 10.0 + 34.0 * k, PI, TAU, 20, Color(PLATA.r, PLATA.g, PLATA.b, 1.0 - k), 2.0)
-			draw_circle(Vector2(0, -2), 14.0 * (1.0 - k), Color(LAVANDA.r, LAVANDA.g, LAVANDA.b, 0.7 * (1.0 - k)))
+			PixelDibujo.arco(self, Vector2(0, -1), 10.0 + 34.0 * k, PI, TAU, Color(PLATA.r, PLATA.g, PLATA.b, 1.0 - k), 1)
+			PixelDibujo.disco(self, Vector2(0, -2), 14.0 * (1.0 - k), Color(LAVANDA.r, LAVANDA.g, LAVANDA.b, 0.7 * (1.0 - k)))
 			for f in _fragmentos:
 				draw_rect(Rect2(f["p"] - Vector2(1.5, 1.5), Vector2(3, 3)), Color(PLATA.r, PLATA.g, PLATA.b, 1.0 - k))

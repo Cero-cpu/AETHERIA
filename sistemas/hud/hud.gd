@@ -4,13 +4,13 @@ extends CanvasLayer
 
 const ZonaSegura := preload("res://sistemas/ui_tema/zona_segura.gd")
 const TEMA := "res://sistemas/ui_tema/tema_aetheria.tres"
-const UI := "res://assets_externos/ui/"
+const UI := "res://assets/ui/"
 ## Los paneles del pack son opacos: alfa que tenía el HUD anterior (se aplica con self_modulate).
 const ALFA_PANEL := 0.92
 const RETRATO := "res://sistemas/dialogue_system/portraits/Vespera/seria.png"
-const HALO_DORADO := "res://assets_externos/cap1/efectos/halo_dorado_64.png"
-const HALO_VIOLETA := "res://assets_externos/cap1/efectos/halo_violeta_64.png"
-const HALO_TEAL := "res://assets_externos/cap1/efectos/halo_teal_64.png"
+const HALO_DORADO := "res://assets/cap1/efectos/halo_dorado_64.png"
+const HALO_VIOLETA := "res://assets/cap1/efectos/halo_violeta_64.png"
+const HALO_TEAL := "res://assets/cap1/efectos/halo_teal_64.png"
 
 const COLOR_TEXTO := Color(0.95, 0.93, 1.0, 1.0)
 const COLOR_DORADO := Color(0.96, 0.8, 0.38, 1.0)

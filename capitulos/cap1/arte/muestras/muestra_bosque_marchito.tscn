@@ -7,8 +7,8 @@
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/runa_flotante.tscn" id="5_f58q6"]
 [ext_resource type="Script" path="res://capitulos/cap1/arte/props/runa_flotante.gd" id="6_bj48a"]
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/raiz_plateada.tscn" id="7_skac4"]
-[ext_resource type="PackedScene" path="res://personajes_scenes/POR REINOS/Lumenar/vespera/vespera.tscn" id="8_6je84"]
-[ext_resource type="Script" path="res://personajes_scenes/POR REINOS/Lumenar/vespera/vespera.gd" id="9_ct644"]
+[ext_resource type="PackedScene" path="res://personajes/reinos/lumenar/vespera/vespera.tscn" id="8_6je84"]
+[ext_resource type="Script" path="res://personajes/reinos/lumenar/vespera/vespera.gd" id="9_ct644"]
 
 [node name="MuestraBosqueMarchito" type="Node2D" unique_id=1958537791]
 

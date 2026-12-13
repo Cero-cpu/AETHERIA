@@ -32,6 +32,6 @@ for b in bloques:
             b = cab2 + ("\n" + b.split("\n", 1)[1] if "\n" in b else "")
     out.append(b)
 res = "\n\n".join(out)
-res = res.replace("[gd_scene format=3]", '[gd_scene format=3]\n\n[ext_resource type="PackedScene" uid="uid://cyub4fq62c4vy" path="res://scenasBASE/niveles_Base(scenas)/Nivel_Base.tscn" id="0_base"]', 1)
+res = res.replace("[gd_scene format=3]", '[gd_scene format=3]\n\n[ext_resource type="PackedScene" uid="uid://cyub4fq62c4vy" path="res://niveles/base/Nivel_Base.tscn" id="0_base"]', 1)
 open(os.path.join(d, "..", "c1_e1_cabana.tscn"), "w", encoding="utf-8").write(res + "\n")
 print("OK")

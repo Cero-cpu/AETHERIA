@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://54jmiunofx7m"]
 
-[ext_resource type="Texture2D" uid="uid://b1eyns7e3ocbl" path="res://assets_externos/cap1/cabana/estanteria.png" id="1_tqlhf"]
-[ext_resource type="Texture2D" uid="uid://dyvvkhskd47h2" path="res://assets_externos/cap1/cabana/pocion_teal.png" id="2_8tkxb"]
-[ext_resource type="Texture2D" uid="uid://dpl6kbdmf31mv" path="res://assets_externos/cap1/efectos/halo_teal_64.png" id="3_yl5ll"]
+[ext_resource type="Texture2D" uid="uid://b1eyns7e3ocbl" path="res://assets/cap1/cabana/estanteria.png" id="1_tqlhf"]
+[ext_resource type="Texture2D" uid="uid://dyvvkhskd47h2" path="res://assets/cap1/cabana/pocion_teal.png" id="2_8tkxb"]
+[ext_resource type="Texture2D" uid="uid://dpl6kbdmf31mv" path="res://assets/cap1/efectos/halo_teal_64.png" id="3_yl5ll"]
 [ext_resource type="Script" uid="uid://ddjwry3ovom70" path="res://capitulos/cap1/arte/props/luz_pulso.gd" id="4_lnvhw"]
-[ext_resource type="Texture2D" uid="uid://de5xnell6lnx5" path="res://assets_externos/cap1/cabana/pocion_magenta.png" id="5_krq2w"]
-[ext_resource type="Texture2D" uid="uid://pdpo866jwy8g" path="res://assets_externos/cap1/efectos/halo_violeta_64.png" id="6_0bfki"]
-[ext_resource type="Texture2D" uid="uid://dspp6lbirur5c" path="res://assets_externos/cap1/cabana/pocion_dorada.png" id="7_vjlwt"]
-[ext_resource type="Texture2D" uid="uid://b8ya2ellpl2lu" path="res://assets_externos/cap1/efectos/halo_dorado_64.png" id="8_4e183"]
+[ext_resource type="Texture2D" uid="uid://de5xnell6lnx5" path="res://assets/cap1/cabana/pocion_magenta.png" id="5_krq2w"]
+[ext_resource type="Texture2D" uid="uid://pdpo866jwy8g" path="res://assets/cap1/efectos/halo_violeta_64.png" id="6_0bfki"]
+[ext_resource type="Texture2D" uid="uid://dspp6lbirur5c" path="res://assets/cap1/cabana/pocion_dorada.png" id="7_vjlwt"]
+[ext_resource type="Texture2D" uid="uid://b8ya2ellpl2lu" path="res://assets/cap1/efectos/halo_dorado_64.png" id="8_4e183"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7akpe"]
 blend_mode = 1

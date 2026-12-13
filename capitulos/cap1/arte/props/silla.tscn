@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/cabana/silla.png" id="1_ml4im"]
+[ext_resource type="Texture2D" path="res://assets/cap1/cabana/silla.png" id="1_ml4im"]
 
 [node name="Silla" type="Node2D" unique_id=182488098]
 texture_filter = 1

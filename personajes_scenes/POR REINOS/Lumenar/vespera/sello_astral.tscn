@@ -1,8 +1,0 @@
-[gd_scene format=3]
-
-[ext_resource type="Script" path="res://personajes_scenes/POR REINOS/Lumenar/vespera/sello_astral.gd" id="1_sello"]
-
-[node name="SelloAstral" type="Node2D"]
-z_index = -1
-texture_filter = 1
-script = ExtResource("1_sello")

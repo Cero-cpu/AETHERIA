@@ -9,7 +9,7 @@ extends Node2D
 
 func _ready() -> void:
 	add_to_group("runas")
-	var ruta := "res://assets_externos/cap1/efectos/runas/runa_%d.png" % variante
+	var ruta := "res://assets/cap1/efectos/runas/runa_%d.png" % variante
 	if ResourceLoader.exists(ruta):
 		_sprite.texture = load(ruta)
 	_flota.position.y = amplitud

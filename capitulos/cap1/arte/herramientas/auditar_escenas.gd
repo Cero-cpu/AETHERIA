@@ -627,7 +627,7 @@ func _evaluar_escala(n: Dictionary, problemas: Array) -> void:
 					"scale *= %.2f (≈ alto %.0f px)" % [f, objetivo], "escala_factor", snappedf(f, 0.01)))
 			break
 	# regla assets externos ×3 → escala 1/3
-	if n.textura.begins_with("res://assets_externos"):
+	if n.textura.begins_with("res://assets"):
 		var sx: float = absf(n.escala[0])
 		var sy: float = absf(n.escala[1])
 		if sx < 0.15 or sx > 0.5 or sy < 0.15 or sy > 0.5:

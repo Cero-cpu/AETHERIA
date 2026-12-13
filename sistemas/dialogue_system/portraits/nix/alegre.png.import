@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyp08oh2tq6hg"
-path="res://.godot/imported/alegre.png-f652eb2db4f4ea1c3e60383c70c6b57a.ctex"
+path="res://.godot/imported/alegre.png-be382b55c25f485d3a473794a65b99d0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sistemas/dialogue_system/portraits/Nix/alegre.png"
-dest_files=["res://.godot/imported/alegre.png-f652eb2db4f4ea1c3e60383c70c6b57a.ctex"]
+source_file="res://sistemas/dialogue_system/portraits/nix/alegre.png"
+dest_files=["res://.godot/imported/alegre.png-be382b55c25f485d3a473794a65b99d0.ctex"]
 
 [params]
 

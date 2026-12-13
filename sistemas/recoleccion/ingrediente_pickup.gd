@@ -9,10 +9,10 @@ const NOMBRES := {
 	"corriente": "Corriente",
 }
 const TEXTURAS := {
-	"mandragora": "res://assets_externos/cap1/bosque/planta.png",
-	"musgo_lunar": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
-	"esencia_plateada": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
-	"corriente": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+	"mandragora": "res://assets/cap1/bosque/planta.png",
+	"musgo_lunar": "res://assets/cap1/bosque/hongo_luminoso.png",
+	"esencia_plateada": "res://assets/cap1/efectos/halo_violeta_64.png",
+	"corriente": "res://assets/cap1/efectos/halo_teal_64.png",
 }
 const ALTURA_MAX := 36.0
 

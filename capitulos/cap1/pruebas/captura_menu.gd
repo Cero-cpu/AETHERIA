@@ -49,7 +49,7 @@ func _correr() -> void:
 		await SceneManager.escena_lista
 		await get_tree().create_timer(float(args[2]) if args.size() > 2 else 4.0).timeout
 	else:
-		var menu = load("res://UI_interfaces/scenas_inicio_juego/menu_principal/menu_principal.tscn").instantiate()
+		var menu = load("res://ui/inicio_juego/menu_principal/menu_principal.tscn").instantiate()
 		get_tree().root.add_child(menu)
 		await get_tree().create_timer(1.0).timeout
 		if modo == "confirmar":

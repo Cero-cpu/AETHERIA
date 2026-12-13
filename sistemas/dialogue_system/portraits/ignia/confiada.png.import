@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://csk6yswg3iq07"
-path="res://.godot/imported/confiada.png-c48bd15645ea5a79f389577b4e4e8ef0.ctex"
+path="res://.godot/imported/confiada.png-2fea34f830e2251ef1a308f5b8c4336b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sistemas/dialogue_system/portraits/Ignia/confiada.png"
-dest_files=["res://.godot/imported/confiada.png-c48bd15645ea5a79f389577b4e4e8ef0.ctex"]
+source_file="res://sistemas/dialogue_system/portraits/ignia/confiada.png"
+dest_files=["res://.godot/imported/confiada.png-2fea34f830e2251ef1a308f5b8c4336b.ctex"]
 
 [params]
 

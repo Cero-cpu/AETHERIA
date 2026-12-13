@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://capitulos/cap1/escenas/piezas_e4/orbe_magico.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_violeta_64.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_teal_64.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/cap1/efectos/halo_violeta_64.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/cap1/efectos/halo_teal_64.png" id="3"]
 
 [sub_resource type="CanvasItemMaterial" id="Aditivo"]
 blend_mode = 1

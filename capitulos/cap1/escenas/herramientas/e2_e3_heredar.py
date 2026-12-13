@@ -4,7 +4,7 @@ import re
 import sys
 
 BASE_UID = "uid://cyub4fq62c4vy"
-BASE_PATH = "res://scenasBASE/niveles_Base(scenas)/Nivel_Base.tscn"
+BASE_PATH = "res://niveles/base/Nivel_Base.tscn"
 ID_BASE = "0_nivelbase"
 ROOT_ID = 928974403
 # nodos de Nivel_Base: ruta -> (unique_id, numero de hijos que ya tiene en la base)

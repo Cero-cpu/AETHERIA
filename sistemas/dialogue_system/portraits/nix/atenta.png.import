@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bsvlyx6cow6id"
-path="res://.godot/imported/atenta.png-b1e23e640d0b3626edcddcbaca6da4a5.ctex"
+path="res://.godot/imported/atenta.png-791504e2daa4e4de02eb558262f5c18a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sistemas/dialogue_system/portraits/Nix/atenta.png"
-dest_files=["res://.godot/imported/atenta.png-b1e23e640d0b3626edcddcbaca6da4a5.ctex"]
+source_file="res://sistemas/dialogue_system/portraits/nix/atenta.png"
+dest_files=["res://.godot/imported/atenta.png-791504e2daa4e4de02eb558262f5c18a.ctex"]
 
 [params]
 

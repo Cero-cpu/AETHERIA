@@ -1,9 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://capitulos/cap1/arte/props/runa_flotante.gd" id="1_6acwq"]
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_violeta_128.png" id="2_txhjx"]
+[ext_resource type="Texture2D" path="res://assets/cap1/efectos/halo_violeta_128.png" id="2_txhjx"]
 [ext_resource type="Script" path="res://capitulos/cap1/arte/props/luz_pulso.gd" id="3_1qmwc"]
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/runas/runa_1.png" id="4_0253d"]
+[ext_resource type="Texture2D" path="res://assets/cap1/efectos/runas/runa_1.png" id="4_0253d"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7gyx8"]
 blend_mode = 1

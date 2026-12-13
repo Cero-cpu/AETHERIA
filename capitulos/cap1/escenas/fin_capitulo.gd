@@ -1,7 +1,7 @@
 extends Control
 ## Pantalla de cierre del Capítulo 1: rótulos en fundido, guarda el progreso y vuelve a la entrada.
 
-const SIGUIENTE := "res://UI_interfaces/scenas_inicio_juego/entrar_al_juego/entrada.tscn"
+const SIGUIENTE := "res://ui/inicio_juego/entrar_al_juego/entrada.tscn"
 const RUTA_PROGRESO := "user://progreso.cfg"
 const DORADO := Color(0.96, 0.8, 0.38)
 

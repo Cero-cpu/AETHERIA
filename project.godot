@@ -16,7 +16,7 @@ run/main_scene="uid://dff2aj6xmx1ip"
 config/features=PackedStringArray("4.7", "Mobile")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
-config/icon="res://logo_empresa/icono playstore.png"
+config/icon="res://assets/logo/icono_playstore.png"
 
 [autoload]
 

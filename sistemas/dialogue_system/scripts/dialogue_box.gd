@@ -70,7 +70,7 @@ const TXT_LEFT_PORTRAIT := 190.0
 const TXT_LEFT_NO_PORT  := 34.0
 const PORTRAIT_INNER    := 132.0   # hueco interior del marco (148 - 2*8)
 const SLOT_ALTO_MAX     := 0.45    # los personajes de fondo no ocupan mas de este % del alto
-const SLOT_SOLAPE_CAJA  := 36.0    # px que el personaje se mete tras la caja de dialogo
+const SLOT_SEPARACION_CAJA := 44.0  # px de aire entre los pies de los personajes y el borde superior de la caja (deja libre la cinta del nombre y el botón Saltar)
 
 # ══════════════════════════════════════════════════════════════════
 #  ESTADO DEL TYPEWRITER
@@ -195,7 +195,7 @@ func _alto_sprite(sp: AnimatedSprite2D) -> float:
 	return float(tex.get_height()) if tex else 0.0
 
 ## Reduce el personaje de fondo para que no pase del SLOT_ALTO_MAX del alto, centrado en su slot
-## y con los pies apoyados justo tras la caja de dialogo (todo relativo al tamano actual: re-ancla en cualquier aspecto).
+## y con los pies en una misma línea, justo por encima de la caja de dialogo (todo relativo al tamano actual: re-ancla en cualquier aspecto).
 func _ajustar_slot(i: int) -> void:
 	var sp := _sprite_nodes[i]
 	var alto := _alto_sprite(sp)
@@ -205,7 +205,7 @@ func _ajustar_slot(i: int) -> void:
 	_fit[i] = minf(1.0, max_h / alto)
 	var slot := _slot_nodes[i]
 	var caja_top: float = _scene.size.y + $DialogueScene/DialogueBox.offset_top   # borde superior de la caja
-	var pies: float = caja_top + SLOT_SOLAPE_CAJA - slot.position.y
+	var pies: float = caja_top - SLOT_SEPARACION_CAJA - slot.position.y
 	sp.position = Vector2(slot.size.x * 0.5, pies - alto * _fit[i] * 0.5)
 	sp.scale = Vector2.ONE * _fit[i] * (SCALE_SPEAKER.x if sp.modulate == BRIGHT_COLOR else SCALE_SILENT.x)
 

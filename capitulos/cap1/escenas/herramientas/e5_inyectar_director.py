@@ -27,11 +27,11 @@ for b in nodos:
         b = b.rstrip("\n") + '\nscript = ExtResource("director_e5")\nhabilidades_iniciales = Array[String](["ataque_basico", "dash", "habilidad_1", "salto"])\nzoom_camara = 2.0\n'
     out.append(b)
 cab = cab.replace("[gd_scene format=4]", "[gd_scene format=4]", 1)
-nuevas = '[ext_resource type="PackedScene" uid="uid://cyub4fq62c4vy" path="res://scenasBASE/niveles_Base(scenas)/Nivel_Base.tscn" id="base_nivel"]\n[ext_resource type="Script" path="res://capitulos/cap1/escenas/director_e5_plaza.gd" id="director_e5"]\n'
+nuevas = '[ext_resource type="PackedScene" uid="uid://cyub4fq62c4vy" path="res://niveles/base/Nivel_Base.tscn" id="base_nivel"]\n[ext_resource type="Script" path="res://capitulos/cap1/escenas/director_e5_plaza.gd" id="director_e5"]\n'
 primera = cab.index("[ext_resource")
 cab = cab[:primera] + nuevas + cab[primera:]
 # ext_resource del script de vespera sobrante
-cab = re.sub(r'\[ext_resource type="Script" path="res://personajes_scenes/POR REINOS/Lumenar/vespera/vespera.gd" id="[^"]+"\]\n', "", cab)
+cab = re.sub(r'\[ext_resource type="Script" path="res://personajes/reinos/lumenar/vespera/vespera.gd" id="[^"]+"\]\n', "", cab)
 # los hijos directos de nodos base necesitan parent_id_path? (Godot lo resuelve por ruta)
 res = cab + "\n" + "\n".join(out)
 res = re.sub(r"\n{3,}", "\n\n", res)

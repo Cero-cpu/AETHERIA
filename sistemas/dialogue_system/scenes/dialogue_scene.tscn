@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dp8agc7mjehaq" path="res://sistemas/dialogue_system/scripts/dialogue_box.gd" id="1_script"]
 [ext_resource type="Theme" path="res://sistemas/ui_tema/tema_aetheria.tres" id="3_tema"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/marcos_retrato/x2/marco_retrato_dorado.png" id="4_marco"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/iconos/x2/flecha_continuar.png" id="5_flecha"]
-[ext_resource type="Texture2D" path="res://assets_externos/ui/iconos/x2/icono_triangulo_derecha.png" id="6_skip"]
+[ext_resource type="Texture2D" path="res://assets/ui/marcos_retrato/x2/marco_retrato_dorado.png" id="4_marco"]
+[ext_resource type="Texture2D" path="res://assets/ui/iconos/x2/flecha_continuar.png" id="5_flecha"]
+[ext_resource type="Texture2D" path="res://assets/ui/iconos/x2/icono_triangulo_derecha.png" id="6_skip"]
 [ext_resource type="AudioStream" uid="uid://chtbqqnaiw5u3" path="res://sistemas/dialogue_system/sounds/undertale_voice.wav" id="2_voice"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_slot1"]

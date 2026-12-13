@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/bosque/arbol_gigante.png" id="1_i11cs"]
+[ext_resource type="Texture2D" path="res://assets/cap1/bosque/arbol_gigante.png" id="1_i11cs"]
 
 [node name="ArbolGigante" type="Node2D" unique_id=843636443]
 texture_filter = 1

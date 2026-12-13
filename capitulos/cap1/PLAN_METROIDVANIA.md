@@ -348,8 +348,8 @@ func revivir(pos: Vector2) -> void:
 | sistemas/estado_juego/atajos_teclado.gd | `_asegurar("mapa", [_tecla(KEY_M), _tecla(KEY_TAB)])` | TB |
 | sistemas/scene_transition/scene_manager.gd | 2.2 | T0 |
 | sistemas/capitulos/director_escena.gd | 2.6 | T0 |
-| personajes_scenes/personaje_BASE/personaje_base.gd | `revivir()` (2.9), solo añadido | TA |
-| UI_interfaces/.../entrada.gd:9 | valor por defecto → `res://UI_interfaces/scenas_inicio_juego/menu_principal/menu_principal.tscn` (entrada.tscn no lo sobrescribe, comprobado) | TA |
+| personajes/base/personaje_base.gd | `revivir()` (2.9), solo añadido | TA |
+| ui/inicio_juego/.../entrada.gd:9 | valor por defecto → `res://ui/inicio_juego/menu_principal/menu_principal.tscn` (entrada.tscn no lo sobrescribe, comprobado) | TA |
 | capitulos/cap1/escenas/fin_capitulo.gd:13 | tras `_guardar_progreso()`: `Partida.al_completar_capitulo(1)` | TA |
 | sistemas/hud/hud.gd | en `_construir()`, tras `_construir_zona_superior()`: `_construir_mapa()` (minimapa + botón «Mapa» + `PantallaMapa` como hijo de `_raiz` fuera de `_contenido`). `mostrar_jefe` oculta el minimapa y `ocultar_jefe` lo vuelve a mostrar | TB |
 | sistemas/recoleccion/ingrediente_pickup.gd | persistencia (5.C2) | TC |
@@ -376,7 +376,7 @@ Verificación: `godot --headless --path /home/cachy/aetheria res://capitulos/cap
 **Hasta que TC aplique los cambios de los directores, la primera pasada no cambia** (la puerta de vuelta existe pero está bloqueada; `_habilidades_efectivas` da lo mismo de antes).
 
 ### TA — Guardado, checkpoints y menú (después de T0)
-Archivos propios: `sistemas/partida/partida.gd` (completo), `sistemas/partida/punto_guardado.gd/.tscn`, `UI_interfaces/scenas_inicio_juego/menu_principal/menu_principal.gd/.tscn`, `entrada.gd:9`, `personaje_base.gd` (solo `revivir`), `fin_capitulo.gd:13`, `capitulos/cap1/pruebas/prueba_guardado.tscn/.gd`, `capitulos/cap1/pruebas/captura_menu.tscn/.gd`.
+Archivos propios: `sistemas/partida/partida.gd` (completo), `sistemas/partida/punto_guardado.gd/.tscn`, `ui/inicio_juego/menu_principal/menu_principal.gd/.tscn`, `entrada.gd:9`, `personaje_base.gd` (solo `revivir`), `fin_capitulo.gd:13`, `capitulos/cap1/pruebas/prueba_guardado.tscn/.gd`, `capitulos/cap1/pruebas/captura_menu.tscn/.gd`.
 Pasos:
 1. Partida completa según 2.7 (formato, escritura atómica, .bak, .corrupto, migración, notificaciones, `reaparecer`).
 2. PuntoGuardado según 2.8. La `.tscn` es mínima (raíz Area2D + script); el resto se construye en `_ready`.

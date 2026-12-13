@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://1sg44aybigtg"
-path="res://.godot/imported/avergonzada.png-014aff99366b17f7926fbd8fbeb31466.ctex"
+path="res://.godot/imported/avergonzada.png-0a7f06c923ea7dae50511fd4a958eb64.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sistemas/dialogue_system/portraits/Kaelen/avergonzada.png"
-dest_files=["res://.godot/imported/avergonzada.png-014aff99366b17f7926fbd8fbeb31466.ctex"]
+source_file="res://sistemas/dialogue_system/portraits/kaelen/avergonzada.png"
+dest_files=["res://.godot/imported/avergonzada.png-0a7f06c923ea7dae50511fd4a958eb64.ctex"]
 
 [params]
 

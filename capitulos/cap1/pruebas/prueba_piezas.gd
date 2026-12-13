@@ -25,7 +25,7 @@ func _ready() -> void:
 	add_child(it)
 
 	var ol := OleadaEnemigos.new()
-	ol.escenas = [load("res://personajes_scenes/POR REINOS/Sylvaneth/enemigos/goblin/goblin.tscn")]
+	ol.escenas = [load("res://personajes/reinos/sylvaneth/enemigos/goblin/goblin.tscn")]
 	var m := Marker2D.new()
 	m.position = Vector2(400, 0)
 	ol.add_child(m)

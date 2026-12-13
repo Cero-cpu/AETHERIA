@@ -161,12 +161,21 @@ func _auto() -> void:
 	_chk(EstadoJuego.habilidades.has("habilidad_definitiva"), "habilidad_definitiva habilitada")
 	jugador.global_position = Vector2(-20, -30)
 	await _cap("f3_barrera_completa")
-	jugador.accion_ejecutada.emit("habilidad_definitiva")
+	# ultimate real con la entrada del jugador (así se prueba la levitación posterior)
+	var lista := false
+	jefe.convergencia_lista.connect(func(): lista = true)
+	jugador.entrada_bloqueada = false
+	Input.action_press("habilidad_definitiva")
+	await get_tree().create_timer(0.15).timeout
+	Input.action_release("habilidad_definitiva")
 	var ant := _derrotado
-	await jefe.convergencia_lista
+	if not lista:
+		await jefe.convergencia_lista
 	await _esperar(1.0)
 	_chk(not _derrotado and not ant, "espera continuar_final antes de la secuencia final")
 	await _cap("f3_dialogo")
+	_chk(jugador.levitando, "Vespera levita tras la ultimate")
+	_chk(jugador.global_position.y < -40.0, "Vespera está en el aire (y=%.0f)" % jugador.global_position.y)
 	jefe.continuar_final()
 	await _esperar(1.1)
 	await _cap("final_sello")

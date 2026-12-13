@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/cabana/barril.png" id="1_j471q"]
+[ext_resource type="Texture2D" path="res://assets/cap1/cabana/barril.png" id="1_j471q"]
 
 [node name="Barril" type="Node2D" unique_id=959671560]
 texture_filter = 1

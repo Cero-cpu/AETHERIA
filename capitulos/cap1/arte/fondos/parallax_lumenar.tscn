@@ -1,12 +1,12 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/lumenar/parallax_lumenar_1.png" id="1_5nplj"]
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/lumenar/nubes.png" id="2_g7iky"]
+[ext_resource type="Texture2D" path="res://assets/cap1/lumenar/parallax_lumenar_1.png" id="1_5nplj"]
+[ext_resource type="Texture2D" path="res://assets/cap1/lumenar/nubes.png" id="2_g7iky"]
 [ext_resource type="Texture2D" path="res://capitulos/cap1/arte/texturas/skyline_lumenar.png" id="3_k2ykx"]
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_dorado_64.png" id="4_hc0k2"]
+[ext_resource type="Texture2D" path="res://assets/cap1/efectos/halo_dorado_64.png" id="4_hc0k2"]
 [ext_resource type="Script" path="res://capitulos/cap1/arte/props/luz_pulso.gd" id="5_fkck0"]
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/efectos/halo_dorado_128.png" id="6_h586n"]
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/lumenar/parallax_lumenar_2.png" id="7_vpbf3"]
+[ext_resource type="Texture2D" path="res://assets/cap1/efectos/halo_dorado_128.png" id="6_h586n"]
+[ext_resource type="Texture2D" path="res://assets/cap1/lumenar/parallax_lumenar_2.png" id="7_vpbf3"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_crfle"]
 blend_mode = 1

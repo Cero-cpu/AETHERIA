@@ -1,8 +1,8 @@
 class_name Civil
 extends Node2D
-## NPC civil sin daño con animaciones idle/correr construidas desde las hojas de assets_externos/cap1/personajes.
+## NPC civil sin daño con animaciones idle/correr construidas desde las hojas de assets/cap1/personajes.
 
-const RUTA := "res://assets_externos/cap1/personajes/"
+const RUTA := "res://assets/cap1/personajes/"
 ## tipo: [prefijo, frames_idle, frames_correr, ancho, alto]
 const TIPOS := {
 	"aldeana": ["aldeana", 7, 6, 111, 138],

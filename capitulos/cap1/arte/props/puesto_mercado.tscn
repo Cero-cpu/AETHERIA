@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets_externos/cap1/lumenar/puesto_mercado.png" id="1_wbsne"]
+[ext_resource type="Texture2D" path="res://assets/cap1/lumenar/puesto_mercado.png" id="1_wbsne"]
 
 [node name="PuestoMercado" type="Node2D" unique_id=435202346]
 scale = Vector2(0.8, 0.8)

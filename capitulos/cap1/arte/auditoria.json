@@ -85,7 +85,7 @@
 					0.0
 				],
 				"ruta": "C1E1Cabana/sprites/FondoCabana/Viga",
-				"textura": "res://assets_externos/cap1/cabana/viga_0.png",
+				"textura": "res://assets/cap1/cabana/viga_0.png",
 				"tipo": "Sprite2D",
 				"z_eff": -5,
 				"z_local": 0,
@@ -130,7 +130,7 @@
 					0.0
 				],
 				"ruta": "C1E1Cabana/sprites/FondoCabana/@Sprite2D@2",
-				"textura": "res://assets_externos/cap1/cabana/viga_0.png",
+				"textura": "res://assets/cap1/cabana/viga_0.png",
 				"tipo": "Sprite2D",
 				"z_eff": -5,
 				"z_local": 0,
@@ -175,7 +175,7 @@
 					0.0
 				],
 				"ruta": "C1E1Cabana/sprites/FondoCabana/@Sprite2D@3",
-				"textura": "res://assets_externos/cap1/cabana/viga_0.png",
+				"textura": "res://assets/cap1/cabana/viga_0.png",
 				"tipo": "Sprite2D",
 				"z_eff": -5,
 				"z_local": 0,
@@ -221,7 +221,7 @@
 					-128.7
 				],
 				"ruta": "C1E1Cabana/sprites/Troncos/CortezaIzq0",
-				"textura": "res://assets_externos/cap1/bosque/tileset_tronco_gigante.png",
+				"textura": "res://assets/cap1/bosque/tileset_tronco_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -267,7 +267,7 @@
 					-81.3
 				],
 				"ruta": "C1E1Cabana/sprites/Troncos/CortezaIzq1",
-				"textura": "res://assets_externos/cap1/bosque/tileset_tronco_gigante.png",
+				"textura": "res://assets/cap1/bosque/tileset_tronco_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -313,7 +313,7 @@
 					-33.9
 				],
 				"ruta": "C1E1Cabana/sprites/Troncos/CortezaIzq2",
-				"textura": "res://assets_externos/cap1/bosque/tileset_tronco_gigante.png",
+				"textura": "res://assets/cap1/bosque/tileset_tronco_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -359,7 +359,7 @@
 					13.5
 				],
 				"ruta": "C1E1Cabana/sprites/Troncos/CortezaIzq3",
-				"textura": "res://assets_externos/cap1/bosque/tileset_tronco_gigante.png",
+				"textura": "res://assets/cap1/bosque/tileset_tronco_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -405,7 +405,7 @@
 					-128.7
 				],
 				"ruta": "C1E1Cabana/sprites/Troncos/CortezaDer0",
-				"textura": "res://assets_externos/cap1/bosque/tileset_tronco_gigante.png",
+				"textura": "res://assets/cap1/bosque/tileset_tronco_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -451,7 +451,7 @@
 					-81.3
 				],
 				"ruta": "C1E1Cabana/sprites/Troncos/CortezaDer1",
-				"textura": "res://assets_externos/cap1/bosque/tileset_tronco_gigante.png",
+				"textura": "res://assets/cap1/bosque/tileset_tronco_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -497,7 +497,7 @@
 					-33.9
 				],
 				"ruta": "C1E1Cabana/sprites/Troncos/CortezaDer2",
-				"textura": "res://assets_externos/cap1/bosque/tileset_tronco_gigante.png",
+				"textura": "res://assets/cap1/bosque/tileset_tronco_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -543,7 +543,7 @@
 					13.5
 				],
 				"ruta": "C1E1Cabana/sprites/Troncos/CortezaDer3",
-				"textura": "res://assets_externos/cap1/bosque/tileset_tronco_gigante.png",
+				"textura": "res://assets/cap1/bosque/tileset_tronco_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -589,7 +589,7 @@
 					1.0
 				],
 				"ruta": "C1E1Cabana/sprites/Troncos/RaizIzq",
-				"textura": "res://assets_externos/cap1/bosque/raices.png",
+				"textura": "res://assets/cap1/bosque/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -635,7 +635,7 @@
 					1.0
 				],
 				"ruta": "C1E1Cabana/sprites/Troncos/RaizDer",
-				"textura": "res://assets_externos/cap1/bosque/raices.png",
+				"textura": "res://assets/cap1/bosque/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -680,7 +680,7 @@
 					-128.0
 				],
 				"ruta": "C1E1Cabana/sprites/Troncos/RaizTecho1",
-				"textura": "res://assets_externos/cap1/bosque/raices.png",
+				"textura": "res://assets/cap1/bosque/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -725,7 +725,7 @@
 					-128.0
 				],
 				"ruta": "C1E1Cabana/sprites/Troncos/RaizTecho2",
-				"textura": "res://assets_externos/cap1/bosque/raices.png",
+				"textura": "res://assets/cap1/bosque/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -771,7 +771,7 @@
 					0.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos1/Sprite2D",
-				"textura": "res://assets_externos/cap1/cabana/estanteria.png",
+				"textura": "res://assets/cap1/cabana/estanteria.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -817,7 +817,7 @@
 					-47.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos1/Pocion1",
-				"textura": "res://assets_externos/cap1/cabana/pocion_teal.png",
+				"textura": "res://assets/cap1/cabana/pocion_teal.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -862,7 +862,7 @@
 					-50.2
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos1/HaloPocion1",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -908,7 +908,7 @@
 					-47.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos1/Pocion2",
-				"textura": "res://assets_externos/cap1/cabana/pocion_magenta.png",
+				"textura": "res://assets/cap1/cabana/pocion_magenta.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -953,7 +953,7 @@
 					-50.2
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos1/HaloPocion2",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -999,7 +999,7 @@
 					-47.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos1/Pocion3",
-				"textura": "res://assets_externos/cap1/cabana/pocion_dorada.png",
+				"textura": "res://assets/cap1/cabana/pocion_dorada.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -1044,7 +1044,7 @@
 					-50.2
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos1/HaloPocion3",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_64.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -1090,7 +1090,7 @@
 					-33.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos1/Pocion4",
-				"textura": "res://assets_externos/cap1/cabana/pocion_magenta.png",
+				"textura": "res://assets/cap1/cabana/pocion_magenta.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -1135,7 +1135,7 @@
 					-36.2
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos1/HaloPocion4",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -1181,7 +1181,7 @@
 					-33.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos1/Pocion5",
-				"textura": "res://assets_externos/cap1/cabana/pocion_teal.png",
+				"textura": "res://assets/cap1/cabana/pocion_teal.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -1227,7 +1227,7 @@
 					-33.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos1/Pocion6",
-				"textura": "res://assets_externos/cap1/cabana/pocion_dorada.png",
+				"textura": "res://assets/cap1/cabana/pocion_dorada.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -1272,7 +1272,7 @@
 					-36.2
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos1/HaloPocion6",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_64.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -1318,7 +1318,7 @@
 					-19.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos1/Pocion7",
-				"textura": "res://assets_externos/cap1/cabana/pocion_teal.png",
+				"textura": "res://assets/cap1/cabana/pocion_teal.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -1363,7 +1363,7 @@
 					-22.2
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos1/HaloPocion7",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -1409,7 +1409,7 @@
 					-19.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos1/Pocion8",
-				"textura": "res://assets_externos/cap1/cabana/pocion_dorada.png",
+				"textura": "res://assets/cap1/cabana/pocion_dorada.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -1454,7 +1454,7 @@
 					-22.2
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos1/HaloPocion8",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_64.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -1500,7 +1500,7 @@
 					-19.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos1/Pocion9",
-				"textura": "res://assets_externos/cap1/cabana/pocion_magenta.png",
+				"textura": "res://assets/cap1/cabana/pocion_magenta.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -1545,7 +1545,7 @@
 					-22.2
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos1/HaloPocion9",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -1591,7 +1591,7 @@
 					0.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos2/Sprite2D",
-				"textura": "res://assets_externos/cap1/cabana/estanteria.png",
+				"textura": "res://assets/cap1/cabana/estanteria.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -1637,7 +1637,7 @@
 					-47.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos2/Pocion1",
-				"textura": "res://assets_externos/cap1/cabana/pocion_teal.png",
+				"textura": "res://assets/cap1/cabana/pocion_teal.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -1682,7 +1682,7 @@
 					-50.2
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos2/HaloPocion1",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -1728,7 +1728,7 @@
 					-47.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos2/Pocion2",
-				"textura": "res://assets_externos/cap1/cabana/pocion_magenta.png",
+				"textura": "res://assets/cap1/cabana/pocion_magenta.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -1773,7 +1773,7 @@
 					-50.2
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos2/HaloPocion2",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -1819,7 +1819,7 @@
 					-47.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos2/Pocion3",
-				"textura": "res://assets_externos/cap1/cabana/pocion_dorada.png",
+				"textura": "res://assets/cap1/cabana/pocion_dorada.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -1864,7 +1864,7 @@
 					-50.2
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos2/HaloPocion3",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_64.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -1910,7 +1910,7 @@
 					-33.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos2/Pocion4",
-				"textura": "res://assets_externos/cap1/cabana/pocion_magenta.png",
+				"textura": "res://assets/cap1/cabana/pocion_magenta.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -1955,7 +1955,7 @@
 					-36.2
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos2/HaloPocion4",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -2001,7 +2001,7 @@
 					-33.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos2/Pocion5",
-				"textura": "res://assets_externos/cap1/cabana/pocion_teal.png",
+				"textura": "res://assets/cap1/cabana/pocion_teal.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -2047,7 +2047,7 @@
 					-33.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos2/Pocion6",
-				"textura": "res://assets_externos/cap1/cabana/pocion_dorada.png",
+				"textura": "res://assets/cap1/cabana/pocion_dorada.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -2092,7 +2092,7 @@
 					-36.2
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos2/HaloPocion6",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_64.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -2138,7 +2138,7 @@
 					-19.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos2/Pocion7",
-				"textura": "res://assets_externos/cap1/cabana/pocion_teal.png",
+				"textura": "res://assets/cap1/cabana/pocion_teal.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -2183,7 +2183,7 @@
 					-22.2
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos2/HaloPocion7",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -2229,7 +2229,7 @@
 					-19.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos2/Pocion8",
-				"textura": "res://assets_externos/cap1/cabana/pocion_dorada.png",
+				"textura": "res://assets/cap1/cabana/pocion_dorada.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -2274,7 +2274,7 @@
 					-22.2
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos2/HaloPocion8",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_64.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -2320,7 +2320,7 @@
 					-19.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos2/Pocion9",
-				"textura": "res://assets_externos/cap1/cabana/pocion_magenta.png",
+				"textura": "res://assets/cap1/cabana/pocion_magenta.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -2365,7 +2365,7 @@
 					-22.2
 				],
 				"ruta": "C1E1Cabana/sprites/Props/EstanteriaFrascos2/HaloPocion9",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -2411,7 +2411,7 @@
 					0.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/Caldero/Sprite2D",
-				"textura": "res://assets_externos/cap1/cabana/caldero.png",
+				"textura": "res://assets/cap1/cabana/caldero.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -2456,7 +2456,7 @@
 					-9.6
 				],
 				"ruta": "C1E1Cabana/sprites/Props/Caldero/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -2502,7 +2502,7 @@
 					0.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/Mesa/Sprite2D",
-				"textura": "res://assets_externos/cap1/cabana/mesa.png",
+				"textura": "res://assets/cap1/cabana/mesa.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -2548,7 +2548,7 @@
 					0.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/Silla/Sprite2D",
-				"textura": "res://assets_externos/cap1/cabana/silla.png",
+				"textura": "res://assets/cap1/cabana/silla.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -2594,7 +2594,7 @@
 					0.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/Barril/Sprite2D",
-				"textura": "res://assets_externos/cap1/cabana/barril.png",
+				"textura": "res://assets/cap1/cabana/barril.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -2640,7 +2640,7 @@
 					0.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/Cajas/CajaGrande",
-				"textura": "res://assets_externos/cap1/cabana/caja_madera.png",
+				"textura": "res://assets/cap1/cabana/caja_madera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -2686,7 +2686,7 @@
 					0.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/Cajas/CajaChica",
-				"textura": "res://assets_externos/cap1/cabana/caja.png",
+				"textura": "res://assets/cap1/cabana/caja.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -2732,7 +2732,7 @@
 					-30.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/Cajas/CajaApilada",
-				"textura": "res://assets_externos/cap1/cabana/caja.png",
+				"textura": "res://assets/cap1/cabana/caja.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -2778,7 +2778,7 @@
 					-20.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/SobreMesa/Pergamino",
-				"textura": "res://assets_externos/cap1/cabana/pergamino.png",
+				"textura": "res://assets/cap1/cabana/pergamino.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -2824,7 +2824,7 @@
 					-20.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/SobreMesa/Libro",
-				"textura": "res://assets_externos/cap1/cabana/libro.png",
+				"textura": "res://assets/cap1/cabana/libro.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -2870,7 +2870,7 @@
 					-20.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/SobreMesa/Taza",
-				"textura": "res://assets_externos/cap1/cabana/taza.png",
+				"textura": "res://assets/cap1/cabana/taza.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -2916,7 +2916,7 @@
 					-20.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/SobreMesa/Tintero",
-				"textura": "res://assets_externos/cap1/cabana/tintero.png",
+				"textura": "res://assets/cap1/cabana/tintero.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -2962,7 +2962,7 @@
 					-30.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/JarronFlores",
-				"textura": "res://assets_externos/cap1/cabana/jarron_flores.png",
+				"textura": "res://assets/cap1/cabana/jarron_flores.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -3008,7 +3008,7 @@
 					-34.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/Frascos",
-				"textura": "res://assets_externos/cap1/cabana/frascos.png",
+				"textura": "res://assets/cap1/cabana/frascos.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -3054,7 +3054,7 @@
 					-1.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/Puerta",
-				"textura": "res://assets_externos/cap1/cabana/puerta.png",
+				"textura": "res://assets/cap1/cabana/puerta.png",
 				"tipo": "Sprite2D",
 				"z_eff": -1,
 				"z_local": -1,
@@ -3100,7 +3100,7 @@
 					0.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/VelaSuelo",
-				"textura": "res://assets_externos/cap1/cabana/vela.png",
+				"textura": "res://assets/cap1/cabana/vela.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -3146,7 +3146,7 @@
 					-21.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/VelaMesa",
-				"textura": "res://assets_externos/cap1/cabana/vela.png",
+				"textura": "res://assets/cap1/cabana/vela.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -3192,7 +3192,7 @@
 					0.0
 				],
 				"ruta": "C1E1Cabana/sprites/Props/VelaCaldero",
-				"textura": "res://assets_externos/cap1/cabana/vela.png",
+				"textura": "res://assets/cap1/cabana/vela.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -3237,7 +3237,7 @@
 					-56.8
 				],
 				"ruta": "C1E1Cabana/sprites/Luces/HaloVentana200",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 3,
 				"z_local": 0,
@@ -3282,7 +3282,7 @@
 					-56.8
 				],
 				"ruta": "C1E1Cabana/sprites/Luces/HaloVentana345",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 3,
 				"z_local": 0,
@@ -3327,7 +3327,7 @@
 					-24.5
 				],
 				"ruta": "C1E1Cabana/sprites/Luces/HaloVelaSuelo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_64.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 3,
 				"z_local": 0,
@@ -3372,7 +3372,7 @@
 					-45.5
 				],
 				"ruta": "C1E1Cabana/sprites/Luces/HaloVelaMesa",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_64.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 3,
 				"z_local": 0,
@@ -3417,7 +3417,7 @@
 					-24.5
 				],
 				"ruta": "C1E1Cabana/sprites/Luces/HaloVelaCaldero",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_64.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 3,
 				"z_local": 0,
@@ -3462,7 +3462,7 @@
 					-36.0
 				],
 				"ruta": "C1E1Cabana/sprites/Ventanas/Ventana200",
-				"textura": "res://assets_externos/cap1/cabana/ventana.png",
+				"textura": "res://assets/cap1/cabana/ventana.png",
 				"tipo": "Sprite2D",
 				"z_eff": -4,
 				"z_local": 0,
@@ -3507,7 +3507,7 @@
 					-36.0
 				],
 				"ruta": "C1E1Cabana/sprites/Ventanas/Ventana345",
-				"textura": "res://assets_externos/cap1/cabana/ventana.png",
+				"textura": "res://assets/cap1/cabana/ventana.png",
 				"tipo": "Sprite2D",
 				"z_eff": -4,
 				"z_local": 0,
@@ -3552,7 +3552,7 @@
 					-97.0
 				],
 				"ruta": "C1E1Cabana/sprites/PlantasColgantes/Colgante1",
-				"textura": "res://assets_externos/cap1/bosque/enredadera.png",
+				"textura": "res://assets/cap1/bosque/enredadera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -3597,7 +3597,7 @@
 					-104.0
 				],
 				"ruta": "C1E1Cabana/sprites/PlantasColgantes/Colgante2",
-				"textura": "res://assets_externos/cap1/bosque/planta.png",
+				"textura": "res://assets/cap1/bosque/planta.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -3642,7 +3642,7 @@
 					-97.0
 				],
 				"ruta": "C1E1Cabana/sprites/PlantasColgantes/Colgante3",
-				"textura": "res://assets_externos/cap1/bosque/enredadera.png",
+				"textura": "res://assets/cap1/bosque/enredadera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -3687,7 +3687,7 @@
 					-104.0
 				],
 				"ruta": "C1E1Cabana/sprites/PlantasColgantes/Colgante4",
-				"textura": "res://assets_externos/cap1/bosque/planta.png",
+				"textura": "res://assets/cap1/bosque/planta.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -3732,7 +3732,7 @@
 					-97.0
 				],
 				"ruta": "C1E1Cabana/sprites/PlantasColgantes/Colgante5",
-				"textura": "res://assets_externos/cap1/bosque/enredadera.png",
+				"textura": "res://assets/cap1/bosque/enredadera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -3777,7 +3777,7 @@
 					-104.0
 				],
 				"ruta": "C1E1Cabana/sprites/PlantasColgantes/Colgante6",
-				"textura": "res://assets_externos/cap1/bosque/planta.png",
+				"textura": "res://assets/cap1/bosque/planta.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -3822,7 +3822,7 @@
 					-97.0
 				],
 				"ruta": "C1E1Cabana/sprites/PlantasColgantes/Colgante7",
-				"textura": "res://assets_externos/cap1/bosque/enredadera.png",
+				"textura": "res://assets/cap1/bosque/enredadera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -3980,7 +3980,7 @@
 					4.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/ArbolGigante150/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/arbol_gigante.png",
+				"textura": "res://assets/cap1/bosque/arbol_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -4026,7 +4026,7 @@
 					4.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/ArbolGigante520/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/arbol_gigante.png",
+				"textura": "res://assets/cap1/bosque/arbol_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -4072,7 +4072,7 @@
 					-12.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/ArbolGigante880/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/arbol_gigante.png",
+				"textura": "res://assets/cap1/bosque/arbol_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -4118,7 +4118,7 @@
 					4.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/ArbolGigante1300/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/arbol_gigante.png",
+				"textura": "res://assets/cap1/bosque/arbol_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -4164,7 +4164,7 @@
 					4.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/ArbolGigante1760/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/arbol_gigante.png",
+				"textura": "res://assets/cap1/bosque/arbol_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -4210,7 +4210,7 @@
 					-12.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/ArbolGigante2150/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/arbol_gigante.png",
+				"textura": "res://assets/cap1/bosque/arbol_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -4256,7 +4256,7 @@
 					4.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/ArbolGigante2430/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/arbol_gigante.png",
+				"textura": "res://assets/cap1/bosque/arbol_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -4302,7 +4302,7 @@
 					1.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo0/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -4347,7 +4347,7 @@
 					-6.4
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo0/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -4393,7 +4393,7 @@
 					1.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo1/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -4438,7 +4438,7 @@
 					-10.9
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo1/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -4484,7 +4484,7 @@
 					-15.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo2/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -4529,7 +4529,7 @@
 					-26.8
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo2/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -4575,7 +4575,7 @@
 					1.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo3/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -4620,7 +4620,7 @@
 					-12.3
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo3/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -4666,7 +4666,7 @@
 					1.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo4/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -4711,7 +4711,7 @@
 					-11.5
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo4/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -4757,7 +4757,7 @@
 					1.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo5/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -4802,7 +4802,7 @@
 					-10.5
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo5/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -4848,7 +4848,7 @@
 					1.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo6/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -4893,7 +4893,7 @@
 					-7.3
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo6/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -4939,7 +4939,7 @@
 					1.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo7/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -4984,7 +4984,7 @@
 					-8.3
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo7/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5030,7 +5030,7 @@
 					-15.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo8/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5075,7 +5075,7 @@
 					-23.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo8/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5121,7 +5121,7 @@
 					1.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo9/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5166,7 +5166,7 @@
 					-11.1
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo9/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5212,7 +5212,7 @@
 					1.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo10/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5257,7 +5257,7 @@
 					-8.7
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo10/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5303,7 +5303,7 @@
 					1.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo11/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5348,7 +5348,7 @@
 					-9.3
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo11/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5394,7 +5394,7 @@
 					1.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo12/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5439,7 +5439,7 @@
 					-9.6
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo12/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5485,7 +5485,7 @@
 					1.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo13/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5530,7 +5530,7 @@
 					-11.1
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo13/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5576,7 +5576,7 @@
 					1.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo14/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5621,7 +5621,7 @@
 					-11.7
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo14/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5667,7 +5667,7 @@
 					1.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo15/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5712,7 +5712,7 @@
 					-9.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo15/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5758,7 +5758,7 @@
 					-15.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo16/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5803,7 +5803,7 @@
 					-27.8
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo16/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5849,7 +5849,7 @@
 					-15.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo17/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5894,7 +5894,7 @@
 					-22.5
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo17/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5940,7 +5940,7 @@
 					1.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo18/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -5985,7 +5985,7 @@
 					-8.8
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo18/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -6031,7 +6031,7 @@
 					1.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo19/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -6076,7 +6076,7 @@
 					-9.1
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo19/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -6122,7 +6122,7 @@
 					1.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo20/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -6167,7 +6167,7 @@
 					-6.4
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo20/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -6213,7 +6213,7 @@
 					1.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo21/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -6258,7 +6258,7 @@
 					-11.6
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo21/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -6304,7 +6304,7 @@
 					1.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo22/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -6349,7 +6349,7 @@
 					-12.4
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo22/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -6395,7 +6395,7 @@
 					-15.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo23/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -6440,7 +6440,7 @@
 					-22.7
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo23/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -6486,7 +6486,7 @@
 					-31.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo24/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -6531,7 +6531,7 @@
 					-40.5
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo24/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -6577,7 +6577,7 @@
 					1.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo25/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -6622,7 +6622,7 @@
 					-7.2
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Hongo25/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -6668,7 +6668,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Planta0",
-				"textura": "res://assets_externos/cap1/bosque/planta.png",
+				"textura": "res://assets/cap1/bosque/planta.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -6714,7 +6714,7 @@
 					-14.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Raices1",
-				"textura": "res://assets_externos/cap1/bosque/raices.png",
+				"textura": "res://assets/cap1/bosque/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -6760,7 +6760,7 @@
 					-14.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/HongoA2",
-				"textura": "res://assets_externos/cap1/bosque/hongo_a.png",
+				"textura": "res://assets/cap1/bosque/hongo_a.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -6805,7 +6805,7 @@
 					-14.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Enredadera3",
-				"textura": "res://assets_externos/cap1/bosque/enredadera.png",
+				"textura": "res://assets/cap1/bosque/enredadera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -6850,7 +6850,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Enredadera4",
-				"textura": "res://assets_externos/cap1/bosque/enredadera.png",
+				"textura": "res://assets/cap1/bosque/enredadera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -6896,7 +6896,7 @@
 					-14.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Arbusto5",
-				"textura": "res://assets_externos/cap1/bosque/arbusto.png",
+				"textura": "res://assets/cap1/bosque/arbusto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -6942,7 +6942,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Roca6",
-				"textura": "res://assets_externos/cap1/bosque/roca.png",
+				"textura": "res://assets/cap1/bosque/roca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -6988,7 +6988,7 @@
 					-14.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/HongoA7",
-				"textura": "res://assets_externos/cap1/bosque/hongo_a.png",
+				"textura": "res://assets/cap1/bosque/hongo_a.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7033,7 +7033,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Enredadera8",
-				"textura": "res://assets_externos/cap1/bosque/enredadera.png",
+				"textura": "res://assets/cap1/bosque/enredadera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7079,7 +7079,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/RamaSeca9",
-				"textura": "res://assets_externos/cap1/bosque/rama_seca.png",
+				"textura": "res://assets/cap1/bosque/rama_seca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7125,7 +7125,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/RamaSeca10",
-				"textura": "res://assets_externos/cap1/bosque/rama_seca.png",
+				"textura": "res://assets/cap1/bosque/rama_seca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7171,7 +7171,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/HongoA11",
-				"textura": "res://assets_externos/cap1/bosque/hongo_a.png",
+				"textura": "res://assets/cap1/bosque/hongo_a.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7217,7 +7217,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/HongoA12",
-				"textura": "res://assets_externos/cap1/bosque/hongo_a.png",
+				"textura": "res://assets/cap1/bosque/hongo_a.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7263,7 +7263,7 @@
 					-14.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Raices13",
-				"textura": "res://assets_externos/cap1/bosque/raices.png",
+				"textura": "res://assets/cap1/bosque/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7309,7 +7309,7 @@
 					-14.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Raices14",
-				"textura": "res://assets_externos/cap1/bosque/raices.png",
+				"textura": "res://assets/cap1/bosque/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7355,7 +7355,7 @@
 					-14.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Roca15",
-				"textura": "res://assets_externos/cap1/bosque/roca.png",
+				"textura": "res://assets/cap1/bosque/roca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7401,7 +7401,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Planta16",
-				"textura": "res://assets_externos/cap1/bosque/planta.png",
+				"textura": "res://assets/cap1/bosque/planta.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7447,7 +7447,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/RamaSeca17",
-				"textura": "res://assets_externos/cap1/bosque/rama_seca.png",
+				"textura": "res://assets/cap1/bosque/rama_seca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7493,7 +7493,7 @@
 					-14.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Arbusto18",
-				"textura": "res://assets_externos/cap1/bosque/arbusto.png",
+				"textura": "res://assets/cap1/bosque/arbusto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7539,7 +7539,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Arbusto19",
-				"textura": "res://assets_externos/cap1/bosque/arbusto.png",
+				"textura": "res://assets/cap1/bosque/arbusto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7585,7 +7585,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Arbusto20",
-				"textura": "res://assets_externos/cap1/bosque/arbusto.png",
+				"textura": "res://assets/cap1/bosque/arbusto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7631,7 +7631,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Raices21",
-				"textura": "res://assets_externos/cap1/bosque/raices.png",
+				"textura": "res://assets/cap1/bosque/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7677,7 +7677,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Raices22",
-				"textura": "res://assets_externos/cap1/bosque/raices.png",
+				"textura": "res://assets/cap1/bosque/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7723,7 +7723,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Raices23",
-				"textura": "res://assets_externos/cap1/bosque/raices.png",
+				"textura": "res://assets/cap1/bosque/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7769,7 +7769,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Raices24",
-				"textura": "res://assets_externos/cap1/bosque/raices.png",
+				"textura": "res://assets/cap1/bosque/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7815,7 +7815,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Roca25",
-				"textura": "res://assets_externos/cap1/bosque/roca.png",
+				"textura": "res://assets/cap1/bosque/roca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7860,7 +7860,7 @@
 					-30.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Enredadera26",
-				"textura": "res://assets_externos/cap1/bosque/enredadera.png",
+				"textura": "res://assets/cap1/bosque/enredadera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7906,7 +7906,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/HongoA27",
-				"textura": "res://assets_externos/cap1/bosque/hongo_a.png",
+				"textura": "res://assets/cap1/bosque/hongo_a.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7952,7 +7952,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/HongoA28",
-				"textura": "res://assets_externos/cap1/bosque/hongo_a.png",
+				"textura": "res://assets/cap1/bosque/hongo_a.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -7998,7 +7998,7 @@
 					-14.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Planta29",
-				"textura": "res://assets_externos/cap1/bosque/planta.png",
+				"textura": "res://assets/cap1/bosque/planta.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -8044,7 +8044,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/RamaSeca30",
-				"textura": "res://assets_externos/cap1/bosque/rama_seca.png",
+				"textura": "res://assets/cap1/bosque/rama_seca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -8090,7 +8090,7 @@
 					-14.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/HongoA31",
-				"textura": "res://assets_externos/cap1/bosque/hongo_a.png",
+				"textura": "res://assets/cap1/bosque/hongo_a.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -8136,7 +8136,7 @@
 					-14.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Raices32",
-				"textura": "res://assets_externos/cap1/bosque/raices.png",
+				"textura": "res://assets/cap1/bosque/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -8182,7 +8182,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/Roca33",
-				"textura": "res://assets_externos/cap1/bosque/roca.png",
+				"textura": "res://assets/cap1/bosque/roca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -8228,7 +8228,7 @@
 					3.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/TroncoCaido/Sprite",
-				"textura": "res://assets_externos/cap1/bosque/rama_seca.png",
+				"textura": "res://assets/cap1/bosque/rama_seca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -8274,7 +8274,7 @@
 					0.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/CartelSendero",
-				"textura": "res://assets_externos/cap1/bosque/cartel.png",
+				"textura": "res://assets/cap1/bosque/cartel.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -8320,7 +8320,7 @@
 					2.0
 				],
 				"ruta": "C1E2Sendero/sprites/Decoracion/ArbustoCriatura",
-				"textura": "res://assets_externos/cap1/bosque/arbusto.png",
+				"textura": "res://assets/cap1/bosque/arbusto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 6,
 				"z_local": 6,
@@ -8516,7 +8516,7 @@
 					4.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Arbol130/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/arbol_gigante.png",
+				"textura": "res://assets/cap1/bosque/arbol_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -8562,7 +8562,7 @@
 					4.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Arbol420/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/arbol_gigante.png",
+				"textura": "res://assets/cap1/bosque/arbol_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -8608,7 +8608,7 @@
 					-12.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Arbol980/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque_marchito/arbol_gigante.png",
+				"textura": "res://assets/cap1/bosque_marchito/arbol_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -8654,7 +8654,7 @@
 					4.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Arbol1330/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque_marchito/arbol_gigante.png",
+				"textura": "res://assets/cap1/bosque_marchito/arbol_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -8700,7 +8700,7 @@
 					-12.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Arbol1700/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque_marchito/arbol_gigante.png",
+				"textura": "res://assets/cap1/bosque_marchito/arbol_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -8746,7 +8746,7 @@
 					4.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Arbol2000/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque_marchito/arbol_gigante.png",
+				"textura": "res://assets/cap1/bosque_marchito/arbol_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -8792,7 +8792,7 @@
 					4.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Arbol2420/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque_marchito/arbol_gigante.png",
+				"textura": "res://assets/cap1/bosque_marchito/arbol_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -8838,7 +8838,7 @@
 					1.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo0/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -8883,7 +8883,7 @@
 					-9.7
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo0/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -8929,7 +8929,7 @@
 					1.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo1/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -8974,7 +8974,7 @@
 					-11.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo1/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9020,7 +9020,7 @@
 					1.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo2/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9065,7 +9065,7 @@
 					-9.8
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo2/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9111,7 +9111,7 @@
 					1.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo3/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9156,7 +9156,7 @@
 					-7.9
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo3/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9202,7 +9202,7 @@
 					1.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo4/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9247,7 +9247,7 @@
 					-7.4
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo4/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9293,7 +9293,7 @@
 					1.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo5/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9338,7 +9338,7 @@
 					-12.4
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo5/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9384,7 +9384,7 @@
 					1.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo6/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9429,7 +9429,7 @@
 					-11.3
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo6/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9475,7 +9475,7 @@
 					1.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo7/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9520,7 +9520,7 @@
 					-11.3
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo7/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9566,7 +9566,7 @@
 					1.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo8/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9611,7 +9611,7 @@
 					-11.6
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo8/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9657,7 +9657,7 @@
 					1.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo9/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9702,7 +9702,7 @@
 					-11.2
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo9/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9748,7 +9748,7 @@
 					1.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo10/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9793,7 +9793,7 @@
 					-9.2
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo10/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9839,7 +9839,7 @@
 					1.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo11/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9884,7 +9884,7 @@
 					-12.3
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Hongo11/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9930,7 +9930,7 @@
 					-15.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/HongoTenue0/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -9975,7 +9975,7 @@
 					-23.1
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/HongoTenue0/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -10021,7 +10021,7 @@
 					-31.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/HongoTenue1/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -10066,7 +10066,7 @@
 					-39.2
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/HongoTenue1/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -10112,7 +10112,7 @@
 					-15.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/HongoTenue2/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -10157,7 +10157,7 @@
 					-22.8
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/HongoTenue2/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -10203,7 +10203,7 @@
 					-15.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/HongoTenue3/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/hongo_luminoso.png",
+				"textura": "res://assets/cap1/bosque/hongo_luminoso.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -10248,7 +10248,7 @@
 					-23.8
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/HongoTenue3/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_64.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -10294,7 +10294,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Arbusto0",
-				"textura": "res://assets_externos/cap1/bosque/arbusto.png",
+				"textura": "res://assets/cap1/bosque/arbusto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -10340,7 +10340,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Arbusto1",
-				"textura": "res://assets_externos/cap1/bosque/arbusto.png",
+				"textura": "res://assets/cap1/bosque/arbusto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -10386,7 +10386,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Roca2",
-				"textura": "res://assets_externos/cap1/bosque/roca.png",
+				"textura": "res://assets/cap1/bosque/roca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -10432,7 +10432,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Planta3",
-				"textura": "res://assets_externos/cap1/bosque/planta.png",
+				"textura": "res://assets/cap1/bosque/planta.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -10478,7 +10478,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Arbusto4",
-				"textura": "res://assets_externos/cap1/bosque/arbusto.png",
+				"textura": "res://assets/cap1/bosque/arbusto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -10523,7 +10523,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Enredadera5",
-				"textura": "res://assets_externos/cap1/bosque/enredadera.png",
+				"textura": "res://assets/cap1/bosque/enredadera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -10569,7 +10569,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RamaSeca6",
-				"textura": "res://assets_externos/cap1/bosque/rama_seca.png",
+				"textura": "res://assets/cap1/bosque/rama_seca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -10615,7 +10615,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RamaSeca7",
-				"textura": "res://assets_externos/cap1/bosque/rama_seca.png",
+				"textura": "res://assets/cap1/bosque/rama_seca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -10660,7 +10660,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Enredadera8",
-				"textura": "res://assets_externos/cap1/bosque/enredadera.png",
+				"textura": "res://assets/cap1/bosque/enredadera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -10706,7 +10706,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/HongoA9",
-				"textura": "res://assets_externos/cap1/bosque/hongo_a.png",
+				"textura": "res://assets/cap1/bosque/hongo_a.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -10752,7 +10752,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RamaSeca10",
-				"textura": "res://assets_externos/cap1/bosque/rama_seca.png",
+				"textura": "res://assets/cap1/bosque/rama_seca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -10798,7 +10798,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/Raices11",
-				"textura": "res://assets_externos/cap1/bosque/raices.png",
+				"textura": "res://assets/cap1/bosque/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -10844,7 +10844,7 @@
 					-14.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/PlantaM0",
-				"textura": "res://assets_externos/cap1/bosque_marchito/planta.png",
+				"textura": "res://assets/cap1/bosque_marchito/planta.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -10890,7 +10890,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/HongoAM1",
-				"textura": "res://assets_externos/cap1/bosque_marchito/hongo_a.png",
+				"textura": "res://assets/cap1/bosque_marchito/hongo_a.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -10935,7 +10935,7 @@
 					-14.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/EnredaderaM2",
-				"textura": "res://assets_externos/cap1/bosque_marchito/enredadera.png",
+				"textura": "res://assets/cap1/bosque_marchito/enredadera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -10981,7 +10981,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/HongoAM3",
-				"textura": "res://assets_externos/cap1/bosque_marchito/hongo_a.png",
+				"textura": "res://assets/cap1/bosque_marchito/hongo_a.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11026,7 +11026,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/EnredaderaM4",
-				"textura": "res://assets_externos/cap1/bosque_marchito/enredadera.png",
+				"textura": "res://assets/cap1/bosque_marchito/enredadera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11072,7 +11072,7 @@
 					-14.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/PlantaM5",
-				"textura": "res://assets_externos/cap1/bosque_marchito/planta.png",
+				"textura": "res://assets/cap1/bosque_marchito/planta.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11118,7 +11118,7 @@
 					-30.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RaicesM6",
-				"textura": "res://assets_externos/cap1/bosque_marchito/raices.png",
+				"textura": "res://assets/cap1/bosque_marchito/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11164,7 +11164,7 @@
 					-30.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/ArbustoM7",
-				"textura": "res://assets_externos/cap1/bosque_marchito/arbusto.png",
+				"textura": "res://assets/cap1/bosque_marchito/arbusto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11210,7 +11210,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/ArbustoM8",
-				"textura": "res://assets_externos/cap1/bosque_marchito/arbusto.png",
+				"textura": "res://assets/cap1/bosque_marchito/arbusto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11256,7 +11256,7 @@
 					-14.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/ArbustoM9",
-				"textura": "res://assets_externos/cap1/bosque_marchito/arbusto.png",
+				"textura": "res://assets/cap1/bosque_marchito/arbusto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11302,7 +11302,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/HongoAM10",
-				"textura": "res://assets_externos/cap1/bosque_marchito/hongo_a.png",
+				"textura": "res://assets/cap1/bosque_marchito/hongo_a.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11348,7 +11348,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RaicesM11",
-				"textura": "res://assets_externos/cap1/bosque_marchito/raices.png",
+				"textura": "res://assets/cap1/bosque_marchito/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11394,7 +11394,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/ArbustoM12",
-				"textura": "res://assets_externos/cap1/bosque_marchito/arbusto.png",
+				"textura": "res://assets/cap1/bosque_marchito/arbusto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11440,7 +11440,7 @@
 					-14.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RocaM13",
-				"textura": "res://assets_externos/cap1/bosque_marchito/roca.png",
+				"textura": "res://assets/cap1/bosque_marchito/roca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11485,7 +11485,7 @@
 					-30.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/EnredaderaM14",
-				"textura": "res://assets_externos/cap1/bosque_marchito/enredadera.png",
+				"textura": "res://assets/cap1/bosque_marchito/enredadera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11531,7 +11531,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RamaSecaM15",
-				"textura": "res://assets_externos/cap1/bosque_marchito/rama_seca.png",
+				"textura": "res://assets/cap1/bosque_marchito/rama_seca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11576,7 +11576,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/EnredaderaM16",
-				"textura": "res://assets_externos/cap1/bosque_marchito/enredadera.png",
+				"textura": "res://assets/cap1/bosque_marchito/enredadera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11622,7 +11622,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RocaM17",
-				"textura": "res://assets_externos/cap1/bosque_marchito/roca.png",
+				"textura": "res://assets/cap1/bosque_marchito/roca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11668,7 +11668,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RamaSecaM18",
-				"textura": "res://assets_externos/cap1/bosque_marchito/rama_seca.png",
+				"textura": "res://assets/cap1/bosque_marchito/rama_seca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11714,7 +11714,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/PlantaM19",
-				"textura": "res://assets_externos/cap1/bosque_marchito/planta.png",
+				"textura": "res://assets/cap1/bosque_marchito/planta.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11760,7 +11760,7 @@
 					-30.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RaicesM20",
-				"textura": "res://assets_externos/cap1/bosque_marchito/raices.png",
+				"textura": "res://assets/cap1/bosque_marchito/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11806,7 +11806,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RocaM21",
-				"textura": "res://assets_externos/cap1/bosque_marchito/roca.png",
+				"textura": "res://assets/cap1/bosque_marchito/roca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11852,7 +11852,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/ArbustoM22",
-				"textura": "res://assets_externos/cap1/bosque_marchito/arbusto.png",
+				"textura": "res://assets/cap1/bosque_marchito/arbusto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11898,7 +11898,7 @@
 					-14.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RocaM23",
-				"textura": "res://assets_externos/cap1/bosque_marchito/roca.png",
+				"textura": "res://assets/cap1/bosque_marchito/roca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11944,7 +11944,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/PlantaM24",
-				"textura": "res://assets_externos/cap1/bosque_marchito/planta.png",
+				"textura": "res://assets/cap1/bosque_marchito/planta.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -11990,7 +11990,7 @@
 					-14.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/ArbustoM25",
-				"textura": "res://assets_externos/cap1/bosque_marchito/arbusto.png",
+				"textura": "res://assets/cap1/bosque_marchito/arbusto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -12036,7 +12036,7 @@
 					-14.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/ArbustoM26",
-				"textura": "res://assets_externos/cap1/bosque_marchito/arbusto.png",
+				"textura": "res://assets/cap1/bosque_marchito/arbusto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -12082,7 +12082,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RocaM27",
-				"textura": "res://assets_externos/cap1/bosque_marchito/roca.png",
+				"textura": "res://assets/cap1/bosque_marchito/roca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -12127,7 +12127,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/EnredaderaM28",
-				"textura": "res://assets_externos/cap1/bosque_marchito/enredadera.png",
+				"textura": "res://assets/cap1/bosque_marchito/enredadera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -12173,7 +12173,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/HongoAM29",
-				"textura": "res://assets_externos/cap1/bosque_marchito/hongo_a.png",
+				"textura": "res://assets/cap1/bosque_marchito/hongo_a.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -12219,7 +12219,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/PlantaM30",
-				"textura": "res://assets_externos/cap1/bosque_marchito/planta.png",
+				"textura": "res://assets/cap1/bosque_marchito/planta.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -12264,7 +12264,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/EnredaderaM31",
-				"textura": "res://assets_externos/cap1/bosque_marchito/enredadera.png",
+				"textura": "res://assets/cap1/bosque_marchito/enredadera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -12310,7 +12310,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RaicesM32",
-				"textura": "res://assets_externos/cap1/bosque_marchito/raices.png",
+				"textura": "res://assets/cap1/bosque_marchito/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -12356,7 +12356,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/ArbustoM33",
-				"textura": "res://assets_externos/cap1/bosque_marchito/arbusto.png",
+				"textura": "res://assets/cap1/bosque_marchito/arbusto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -12402,7 +12402,7 @@
 					-14.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RocaM34",
-				"textura": "res://assets_externos/cap1/bosque_marchito/roca.png",
+				"textura": "res://assets/cap1/bosque_marchito/roca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -12448,7 +12448,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RamaSecaM35",
-				"textura": "res://assets_externos/cap1/bosque_marchito/rama_seca.png",
+				"textura": "res://assets/cap1/bosque_marchito/rama_seca.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 1,
@@ -12494,7 +12494,7 @@
 					-14.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RaizMarcada0/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque_marchito/raices.png",
+				"textura": "res://assets/cap1/bosque_marchito/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -12539,7 +12539,7 @@
 					-29.7
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RaizMarcada0/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_128.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -12585,7 +12585,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RaizMarcada1/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque_marchito/raices.png",
+				"textura": "res://assets/cap1/bosque_marchito/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -12630,7 +12630,7 @@
 					-13.5
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RaizMarcada1/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_128.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -12676,7 +12676,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RaizMarcada2/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque_marchito/raices.png",
+				"textura": "res://assets/cap1/bosque_marchito/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -12721,7 +12721,7 @@
 					-10.9
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RaizMarcada2/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_128.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -12767,7 +12767,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RaizMarcada3/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque_marchito/raices.png",
+				"textura": "res://assets/cap1/bosque_marchito/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -12812,7 +12812,7 @@
 					-10.6
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RaizMarcada3/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_128.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -12858,7 +12858,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RaizMarcada4/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque_marchito/raices.png",
+				"textura": "res://assets/cap1/bosque_marchito/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -12903,7 +12903,7 @@
 					-8.7
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RaizMarcada4/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_128.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -12949,7 +12949,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RaizMarcada5/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque_marchito/raices.png",
+				"textura": "res://assets/cap1/bosque_marchito/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -12994,7 +12994,7 @@
 					-11.8
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RaizMarcada5/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_128.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -13040,7 +13040,7 @@
 					4.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/ArbolEnergia/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque_marchito/arbol_gigante.png",
+				"textura": "res://assets/cap1/bosque_marchito/arbol_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -1,
 				"z_local": 0,
@@ -13086,7 +13086,7 @@
 					2.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RaizEnergia/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque_marchito/raices.png",
+				"textura": "res://assets/cap1/bosque_marchito/raices.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -13131,7 +13131,7 @@
 					-12.0
 				],
 				"ruta": "C1E3BosqueMarchito/sprites/Decoracion/RaizEnergia/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_128.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 1,
 				"z_local": 0,
@@ -13464,7 +13464,7 @@
 					-48.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Bosque/ArbolA/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/arbol_gigante.png",
+				"textura": "res://assets/cap1/bosque/arbol_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -3,
 				"z_local": 0,
@@ -13510,7 +13510,7 @@
 					-48.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Bosque/ArbolB/Sprite2D",
-				"textura": "res://assets_externos/cap1/bosque/arbol_gigante.png",
+				"textura": "res://assets/cap1/bosque/arbol_gigante.png",
 				"tipo": "Sprite2D",
 				"z_eff": -3,
 				"z_local": 0,
@@ -13556,7 +13556,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Casas/CasaB1",
-				"textura": "res://assets_externos/cap1/lumenar/casa_b.png",
+				"textura": "res://assets/cap1/lumenar/casa_b.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -13602,7 +13602,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Casas/CasaA1",
-				"textura": "res://assets_externos/cap1/lumenar/casa_a.png",
+				"textura": "res://assets/cap1/lumenar/casa_a.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -13648,7 +13648,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Casas/CasaC1",
-				"textura": "res://assets_externos/cap1/lumenar/casa_c.png",
+				"textura": "res://assets/cap1/lumenar/casa_c.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -13694,7 +13694,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Casas/CasaA2",
-				"textura": "res://assets_externos/cap1/lumenar/casa_a.png",
+				"textura": "res://assets/cap1/lumenar/casa_a.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -13740,7 +13740,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Casas/CasaB2",
-				"textura": "res://assets_externos/cap1/lumenar/casa_b.png",
+				"textura": "res://assets/cap1/lumenar/casa_b.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": 0,
@@ -13785,7 +13785,7 @@
 					-11.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Toldos/ToldoA",
-				"textura": "res://assets_externos/cap1/lumenar/toldo_a.png",
+				"textura": "res://assets/cap1/lumenar/toldo_a.png",
 				"tipo": "Sprite2D",
 				"z_eff": -1,
 				"z_local": 0,
@@ -13830,7 +13830,7 @@
 					-13.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Toldos/ToldoC",
-				"textura": "res://assets_externos/cap1/lumenar/toldo_b.png",
+				"textura": "res://assets/cap1/lumenar/toldo_b.png",
 				"tipo": "Sprite2D",
 				"z_eff": -1,
 				"z_local": 0,
@@ -13875,7 +13875,7 @@
 					-20.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Toldos/ToldoB",
-				"textura": "res://assets_externos/cap1/lumenar/toldo_c.png",
+				"textura": "res://assets/cap1/lumenar/toldo_c.png",
 				"tipo": "Sprite2D",
 				"z_eff": -1,
 				"z_local": 0,
@@ -13921,7 +13921,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/FarolAltoEntrada1/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/farol_alto.png",
+				"textura": "res://assets/cap1/lumenar/farol_alto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -13966,7 +13966,7 @@
 					-104.4
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/FarolAltoEntrada1/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14012,7 +14012,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/FarolAltoEntrada2/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/farol_alto.png",
+				"textura": "res://assets/cap1/lumenar/farol_alto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14057,7 +14057,7 @@
 					-104.4
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/FarolAltoEntrada2/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14103,7 +14103,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Farol1/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/farol.png",
+				"textura": "res://assets/cap1/lumenar/farol.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14148,7 +14148,7 @@
 					-82.3
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Farol1/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14193,7 +14193,7 @@
 					-82.3
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Farol1/Halo1",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14238,7 +14238,7 @@
 					-82.3
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Farol1/Halo2",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14284,7 +14284,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Barril1/Sprite2D",
-				"textura": "res://assets_externos/cap1/cabana/barril.png",
+				"textura": "res://assets/cap1/cabana/barril.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14330,7 +14330,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Cajas1/CajaGrande",
-				"textura": "res://assets_externos/cap1/cabana/caja_madera.png",
+				"textura": "res://assets/cap1/cabana/caja_madera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14376,7 +14376,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Cajas1/CajaChica",
-				"textura": "res://assets_externos/cap1/cabana/caja.png",
+				"textura": "res://assets/cap1/cabana/caja.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14422,7 +14422,7 @@
 					-30.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Cajas1/CajaApilada",
-				"textura": "res://assets_externos/cap1/cabana/caja.png",
+				"textura": "res://assets/cap1/cabana/caja.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14468,7 +14468,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/FarolAlto2/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/farol_alto.png",
+				"textura": "res://assets/cap1/lumenar/farol_alto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14513,7 +14513,7 @@
 					-104.4
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/FarolAlto2/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14559,7 +14559,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Farol2/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/farol.png",
+				"textura": "res://assets/cap1/lumenar/farol.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14604,7 +14604,7 @@
 					-82.3
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Farol2/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14649,7 +14649,7 @@
 					-82.3
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Farol2/Halo1",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14694,7 +14694,7 @@
 					-82.3
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Farol2/Halo2",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14740,7 +14740,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Fuente/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/fuente.png",
+				"textura": "res://assets/cap1/lumenar/fuente.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14785,7 +14785,7 @@
 					-73.4
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Fuente/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_128.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14830,7 +14830,7 @@
 					-46.2
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Fuente/Halo1",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_128.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14876,7 +14876,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Farol3/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/farol.png",
+				"textura": "res://assets/cap1/lumenar/farol.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14921,7 +14921,7 @@
 					-82.3
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Farol3/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -14966,7 +14966,7 @@
 					-82.3
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Farol3/Halo1",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -15011,7 +15011,7 @@
 					-82.3
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Farol3/Halo2",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -15057,7 +15057,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Barril2/Sprite2D",
-				"textura": "res://assets_externos/cap1/cabana/barril.png",
+				"textura": "res://assets/cap1/cabana/barril.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -15103,7 +15103,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/FarolMercado/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/farol.png",
+				"textura": "res://assets/cap1/lumenar/farol.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -15148,7 +15148,7 @@
 					-82.3
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/FarolMercado/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -15193,7 +15193,7 @@
 					-82.3
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/FarolMercado/Halo1",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -15238,7 +15238,7 @@
 					-82.3
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/FarolMercado/Halo2",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -15284,7 +15284,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Barril3/Sprite2D",
-				"textura": "res://assets_externos/cap1/cabana/barril.png",
+				"textura": "res://assets/cap1/cabana/barril.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -15330,7 +15330,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Cajas2/CajaGrande",
-				"textura": "res://assets_externos/cap1/cabana/caja_madera.png",
+				"textura": "res://assets/cap1/cabana/caja_madera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -15376,7 +15376,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Cajas2/CajaChica",
-				"textura": "res://assets_externos/cap1/cabana/caja.png",
+				"textura": "res://assets/cap1/cabana/caja.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -15422,7 +15422,7 @@
 					-30.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Cajas2/CajaApilada",
-				"textura": "res://assets_externos/cap1/cabana/caja.png",
+				"textura": "res://assets/cap1/cabana/caja.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -15468,7 +15468,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Cajas3/CajaGrande",
-				"textura": "res://assets_externos/cap1/cabana/caja_madera.png",
+				"textura": "res://assets/cap1/cabana/caja_madera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -15514,7 +15514,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Cajas3/CajaChica",
-				"textura": "res://assets_externos/cap1/cabana/caja.png",
+				"textura": "res://assets/cap1/cabana/caja.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -15560,7 +15560,7 @@
 					-30.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Cajas3/CajaApilada",
-				"textura": "res://assets_externos/cap1/cabana/caja.png",
+				"textura": "res://assets/cap1/cabana/caja.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -15606,7 +15606,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/SetoA",
-				"textura": "res://assets_externos/cap1/lumenar/seto_topiario.png",
+				"textura": "res://assets/cap1/lumenar/seto_topiario.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -15652,7 +15652,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/SetoB",
-				"textura": "res://assets_externos/cap1/lumenar/seto_topiario.png",
+				"textura": "res://assets/cap1/lumenar/seto_topiario.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -15698,7 +15698,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/PilaCajas",
-				"textura": "res://assets_externos/cap1/lumenar/pila_cajas.png",
+				"textura": "res://assets/cap1/lumenar/pila_cajas.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -15744,7 +15744,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Mobiliario/Carreta",
-				"textura": "res://assets_externos/cap1/lumenar/carreta.png",
+				"textura": "res://assets/cap1/lumenar/carreta.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -15789,7 +15789,7 @@
 					-88.4
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Ventanas/Ventana1/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": -1,
 				"z_local": 0,
@@ -15834,7 +15834,7 @@
 					-88.4
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Ventanas/Ventana2/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": -1,
 				"z_local": 0,
@@ -15879,7 +15879,7 @@
 					-168.4
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Ventanas/Ventana3/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": -1,
 				"z_local": 0,
@@ -15924,7 +15924,7 @@
 					-90.4
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Ventanas/Ventana4/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": -1,
 				"z_local": 0,
@@ -15969,7 +15969,7 @@
 					-90.4
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Ventanas/Ventana5/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": -1,
 				"z_local": 0,
@@ -16014,7 +16014,7 @@
 					-90.4
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Ventanas/Ventana6/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": -1,
 				"z_local": 0,
@@ -16059,7 +16059,7 @@
 					-90.4
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Ventanas/Ventana7/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": -1,
 				"z_local": 0,
@@ -16104,7 +16104,7 @@
 					-90.4
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Ventanas/Ventana8/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": -1,
 				"z_local": 0,
@@ -16149,7 +16149,7 @@
 					-90.4
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Ventanas/Ventana9/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": -1,
 				"z_local": 0,
@@ -16194,7 +16194,7 @@
 					-90.4
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Ventanas/Ventana10/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": -1,
 				"z_local": 0,
@@ -16239,7 +16239,7 @@
 					-90.4
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Ventanas/Ventana11/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": -1,
 				"z_local": 0,
@@ -16284,7 +16284,7 @@
 					-178.4
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Ventanas/Ventana12/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": -1,
 				"z_local": 0,
@@ -16329,7 +16329,7 @@
 					-104.5
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Runas/RunaEntrada/Flota/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -16374,7 +16374,7 @@
 					-98.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Runas/RunaEntrada/Flota/Sprite2D",
-				"textura": "res://assets_externos/cap1/efectos/runas/runa_1.png",
+				"textura": "res://assets/cap1/efectos/runas/runa_1.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -16419,7 +16419,7 @@
 					-66.5
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Runas/RunaPuertaB1/Flota/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -16464,7 +16464,7 @@
 					-60.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Runas/RunaPuertaB1/Flota/Sprite2D",
-				"textura": "res://assets_externos/cap1/efectos/runas/runa_1.png",
+				"textura": "res://assets/cap1/efectos/runas/runa_1.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -16509,7 +16509,7 @@
 					-58.5
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Runas/RunaPuertaA1/Flota/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -16554,7 +16554,7 @@
 					-52.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Runas/RunaPuertaA1/Flota/Sprite2D",
-				"textura": "res://assets_externos/cap1/efectos/runas/runa_1.png",
+				"textura": "res://assets/cap1/efectos/runas/runa_1.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -16599,7 +16599,7 @@
 					-58.5
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Runas/RunaPuertaC1/Flota/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -16644,7 +16644,7 @@
 					-52.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Runas/RunaPuertaC1/Flota/Sprite2D",
-				"textura": "res://assets_externos/cap1/efectos/runas/runa_1.png",
+				"textura": "res://assets/cap1/efectos/runas/runa_1.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -16689,7 +16689,7 @@
 					-58.5
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Runas/RunaPuertaA2/Flota/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -16734,7 +16734,7 @@
 					-52.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Runas/RunaPuertaA2/Flota/Sprite2D",
-				"textura": "res://assets_externos/cap1/efectos/runas/runa_1.png",
+				"textura": "res://assets/cap1/efectos/runas/runa_1.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -16779,7 +16779,7 @@
 					-66.5
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Runas/RunaPuertaB2/Flota/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -16824,7 +16824,7 @@
 					-60.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Runas/RunaPuertaB2/Flota/Sprite2D",
-				"textura": "res://assets_externos/cap1/efectos/runas/runa_1.png",
+				"textura": "res://assets/cap1/efectos/runas/runa_1.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -16869,7 +16869,7 @@
 					-92.5
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Runas/RunaTienda/Flota/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -16914,7 +16914,7 @@
 					-86.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Runas/RunaTienda/Flota/Sprite2D",
-				"textura": "res://assets_externos/cap1/efectos/runas/runa_1.png",
+				"textura": "res://assets/cap1/efectos/runas/runa_1.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -16959,7 +16959,7 @@
 					-116.5
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Runas/RunaFuente/Flota/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -17004,7 +17004,7 @@
 					-110.0
 				],
 				"ruta": "C1E4Lumenar/Ciudad/Runas/RunaFuente/Flota/Sprite2D",
-				"textura": "res://assets_externos/cap1/efectos/runas/runa_1.png",
+				"textura": "res://assets/cap1/efectos/runas/runa_1.png",
 				"tipo": "Sprite2D",
 				"z_eff": 2,
 				"z_local": 0,
@@ -17050,7 +17050,7 @@
 					0.0
 				],
 				"ruta": "C1E4Lumenar/Tienda/PuestoMercado/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/puesto_mercado.png",
+				"textura": "res://assets/cap1/lumenar/puesto_mercado.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -17095,7 +17095,7 @@
 					-76.5
 				],
 				"ruta": "C1E4Lumenar/Tienda/CartelColgante",
-				"textura": "res://assets_externos/cap1/lumenar/cartel_colgante.png",
+				"textura": "res://assets/cap1/lumenar/cartel_colgante.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -17140,7 +17140,7 @@
 					-7.2
 				],
 				"ruta": "C1E4Lumenar/Automatas/AutomataA/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_64.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 4,
 				"z_local": 0,
@@ -17185,7 +17185,7 @@
 					-7.2
 				],
 				"ruta": "C1E4Lumenar/Automatas/AutomataB/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_64.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 4,
 				"z_local": 0,
@@ -17428,7 +17428,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Casa_casa_b_60",
-				"textura": "res://assets_externos/cap1/lumenar/casa_b.png",
+				"textura": "res://assets/cap1/lumenar/casa_b.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": -2,
@@ -17474,7 +17474,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Casa_casa_c_400",
-				"textura": "res://assets_externos/cap1/lumenar/casa_c.png",
+				"textura": "res://assets/cap1/lumenar/casa_c.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": -2,
@@ -17520,7 +17520,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Casa_casa_a_760",
-				"textura": "res://assets_externos/cap1/lumenar/casa_a.png",
+				"textura": "res://assets/cap1/lumenar/casa_a.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": -2,
@@ -17566,7 +17566,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Casa_casa_a_1470",
-				"textura": "res://assets_externos/cap1/lumenar/casa_a.png",
+				"textura": "res://assets/cap1/lumenar/casa_a.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": -2,
@@ -17612,7 +17612,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Casa_casa_b_1720",
-				"textura": "res://assets_externos/cap1/lumenar/casa_b.png",
+				"textura": "res://assets/cap1/lumenar/casa_b.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": -2,
@@ -17658,7 +17658,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Casa_casa_c_1930",
-				"textura": "res://assets_externos/cap1/lumenar/casa_c.png",
+				"textura": "res://assets/cap1/lumenar/casa_c.png",
 				"tipo": "Sprite2D",
 				"z_eff": -2,
 				"z_local": -2,
@@ -17704,7 +17704,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_200/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/farol.png",
+				"textura": "res://assets/cap1/lumenar/farol.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -17749,7 +17749,7 @@
 					-82.3
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_200/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -17794,7 +17794,7 @@
 					-82.3
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_200/Halo1",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -17839,7 +17839,7 @@
 					-82.3
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_200/Halo2",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -17885,7 +17885,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_430/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/farol.png",
+				"textura": "res://assets/cap1/lumenar/farol.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -17930,7 +17930,7 @@
 					-82.3
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_430/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -17975,7 +17975,7 @@
 					-82.3
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_430/Halo1",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18020,7 +18020,7 @@
 					-82.3
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_430/Halo2",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18066,7 +18066,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_700/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/farol.png",
+				"textura": "res://assets/cap1/lumenar/farol.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18111,7 +18111,7 @@
 					-82.3
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_700/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18156,7 +18156,7 @@
 					-82.3
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_700/Halo1",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18201,7 +18201,7 @@
 					-82.3
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_700/Halo2",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18247,7 +18247,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_1060/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/farol.png",
+				"textura": "res://assets/cap1/lumenar/farol.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18292,7 +18292,7 @@
 					-82.3
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_1060/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18337,7 +18337,7 @@
 					-82.3
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_1060/Halo1",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18382,7 +18382,7 @@
 					-82.3
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_1060/Halo2",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18428,7 +18428,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_1520/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/farol.png",
+				"textura": "res://assets/cap1/lumenar/farol.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18473,7 +18473,7 @@
 					-82.3
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_1520/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18518,7 +18518,7 @@
 					-82.3
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_1520/Halo1",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18563,7 +18563,7 @@
 					-82.3
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_1520/Halo2",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18609,7 +18609,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_1790/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/farol.png",
+				"textura": "res://assets/cap1/lumenar/farol.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18654,7 +18654,7 @@
 					-82.3
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_1790/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18699,7 +18699,7 @@
 					-82.3
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_1790/Halo1",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18744,7 +18744,7 @@
 					-82.3
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Farol_1790/Halo2",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18790,7 +18790,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/FarolAlto_330/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/farol_alto.png",
+				"textura": "res://assets/cap1/lumenar/farol_alto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18835,7 +18835,7 @@
 					-104.4
 				],
 				"ruta": "C1E5Plaza/sprites/Props/FarolAlto_330/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18881,7 +18881,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/FarolAlto_1220/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/farol_alto.png",
+				"textura": "res://assets/cap1/lumenar/farol_alto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18926,7 +18926,7 @@
 					-104.4
 				],
 				"ruta": "C1E5Plaza/sprites/Props/FarolAlto_1220/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -18972,7 +18972,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/FarolAlto_1660/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/farol_alto.png",
+				"textura": "res://assets/cap1/lumenar/farol_alto.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19017,7 +19017,7 @@
 					-104.4
 				],
 				"ruta": "C1E5Plaza/sprites/Props/FarolAlto_1660/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19063,7 +19063,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Puesto_250/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/puesto_mercado.png",
+				"textura": "res://assets/cap1/lumenar/puesto_mercado.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19109,7 +19109,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Puesto_520/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/puesto_mercado.png",
+				"textura": "res://assets/cap1/lumenar/puesto_mercado.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19155,7 +19155,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Puesto_1580/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/puesto_mercado.png",
+				"textura": "res://assets/cap1/lumenar/puesto_mercado.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19201,7 +19201,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Puesto_1830/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/puesto_mercado.png",
+				"textura": "res://assets/cap1/lumenar/puesto_mercado.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19247,7 +19247,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Fuente_900/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/fuente.png",
+				"textura": "res://assets/cap1/lumenar/fuente.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19292,7 +19292,7 @@
 					-73.4
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Fuente_900/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_128.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19337,7 +19337,7 @@
 					-46.2
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Fuente_900/Halo1",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_128.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19383,7 +19383,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Fuente_1340/Sprite2D",
-				"textura": "res://assets_externos/cap1/lumenar/fuente.png",
+				"textura": "res://assets/cap1/lumenar/fuente.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19428,7 +19428,7 @@
 					-73.4
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Fuente_1340/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_128.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19473,7 +19473,7 @@
 					-46.2
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Fuente_1340/Halo1",
-				"textura": "res://assets_externos/cap1/efectos/halo_teal_128.png",
+				"textura": "res://assets/cap1/efectos/halo_teal_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19519,7 +19519,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Barril_290/Sprite2D",
-				"textura": "res://assets_externos/cap1/cabana/barril.png",
+				"textura": "res://assets/cap1/cabana/barril.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19565,7 +19565,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Barril_1560/Sprite2D",
-				"textura": "res://assets_externos/cap1/cabana/barril.png",
+				"textura": "res://assets/cap1/cabana/barril.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19611,7 +19611,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Cajas_310/CajaGrande",
-				"textura": "res://assets_externos/cap1/cabana/caja_madera.png",
+				"textura": "res://assets/cap1/cabana/caja_madera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19657,7 +19657,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Cajas_310/CajaChica",
-				"textura": "res://assets_externos/cap1/cabana/caja.png",
+				"textura": "res://assets/cap1/cabana/caja.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19703,7 +19703,7 @@
 					-30.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Cajas_310/CajaApilada",
-				"textura": "res://assets_externos/cap1/cabana/caja.png",
+				"textura": "res://assets/cap1/cabana/caja.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19749,7 +19749,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Cajas_560/CajaGrande",
-				"textura": "res://assets_externos/cap1/cabana/caja_madera.png",
+				"textura": "res://assets/cap1/cabana/caja_madera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19795,7 +19795,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Cajas_560/CajaChica",
-				"textura": "res://assets_externos/cap1/cabana/caja.png",
+				"textura": "res://assets/cap1/cabana/caja.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19841,7 +19841,7 @@
 					-30.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Cajas_560/CajaApilada",
-				"textura": "res://assets_externos/cap1/cabana/caja.png",
+				"textura": "res://assets/cap1/cabana/caja.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19887,7 +19887,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Cajas_1610/CajaGrande",
-				"textura": "res://assets_externos/cap1/cabana/caja_madera.png",
+				"textura": "res://assets/cap1/cabana/caja_madera.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19933,7 +19933,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Cajas_1610/CajaChica",
-				"textura": "res://assets_externos/cap1/cabana/caja.png",
+				"textura": "res://assets/cap1/cabana/caja.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -19979,7 +19979,7 @@
 					-30.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Cajas_1610/CajaApilada",
-				"textura": "res://assets_externos/cap1/cabana/caja.png",
+				"textura": "res://assets/cap1/cabana/caja.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -20024,7 +20024,7 @@
 					-48.4
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Ventana_545/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -20069,7 +20069,7 @@
 					-48.4
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Ventana_1795/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_dorado_128.png",
+				"textura": "res://assets/cap1/efectos/halo_dorado_128.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -20115,7 +20115,7 @@
 					0.0
 				],
 				"ruta": "C1E5Plaza/sprites/Props/Carreta",
-				"textura": "res://assets_externos/cap1/lumenar/carreta.png",
+				"textura": "res://assets/cap1/lumenar/carreta.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -20160,7 +20160,7 @@
 					-66.5
 				],
 				"ruta": "C1E5Plaza/sprites/Runas/Runa_0/Flota/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -20205,7 +20205,7 @@
 					-60.0
 				],
 				"ruta": "C1E5Plaza/sprites/Runas/Runa_0/Flota/Sprite2D",
-				"textura": "res://assets_externos/cap1/efectos/runas/runa_1.png",
+				"textura": "res://assets/cap1/efectos/runas/runa_1.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -20250,7 +20250,7 @@
 					-94.5
 				],
 				"ruta": "C1E5Plaza/sprites/Runas/Runa_1/Flota/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -20295,7 +20295,7 @@
 					-88.0
 				],
 				"ruta": "C1E5Plaza/sprites/Runas/Runa_1/Flota/Sprite2D",
-				"textura": "res://assets_externos/cap1/efectos/runas/runa_1.png",
+				"textura": "res://assets/cap1/efectos/runas/runa_1.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -20340,7 +20340,7 @@
 					-122.5
 				],
 				"ruta": "C1E5Plaza/sprites/Runas/Runa_2/Flota/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -20385,7 +20385,7 @@
 					-116.0
 				],
 				"ruta": "C1E5Plaza/sprites/Runas/Runa_2/Flota/Sprite2D",
-				"textura": "res://assets_externos/cap1/efectos/runas/runa_1.png",
+				"textura": "res://assets/cap1/efectos/runas/runa_1.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -20430,7 +20430,7 @@
 					-66.5
 				],
 				"ruta": "C1E5Plaza/sprites/Runas/Runa_3/Flota/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -20475,7 +20475,7 @@
 					-60.0
 				],
 				"ruta": "C1E5Plaza/sprites/Runas/Runa_3/Flota/Sprite2D",
-				"textura": "res://assets_externos/cap1/efectos/runas/runa_1.png",
+				"textura": "res://assets/cap1/efectos/runas/runa_1.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -20520,7 +20520,7 @@
 					-94.5
 				],
 				"ruta": "C1E5Plaza/sprites/Runas/Runa_4/Flota/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -20565,7 +20565,7 @@
 					-88.0
 				],
 				"ruta": "C1E5Plaza/sprites/Runas/Runa_4/Flota/Sprite2D",
-				"textura": "res://assets_externos/cap1/efectos/runas/runa_1.png",
+				"textura": "res://assets/cap1/efectos/runas/runa_1.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -20610,7 +20610,7 @@
 					-122.5
 				],
 				"ruta": "C1E5Plaza/sprites/Runas/Runa_5/Flota/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -20655,7 +20655,7 @@
 					-116.0
 				],
 				"ruta": "C1E5Plaza/sprites/Runas/Runa_5/Flota/Sprite2D",
-				"textura": "res://assets_externos/cap1/efectos/runas/runa_1.png",
+				"textura": "res://assets/cap1/efectos/runas/runa_1.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -20700,7 +20700,7 @@
 					-66.5
 				],
 				"ruta": "C1E5Plaza/sprites/Runas/Runa_6/Flota/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -20745,7 +20745,7 @@
 					-60.0
 				],
 				"ruta": "C1E5Plaza/sprites/Runas/Runa_6/Flota/Sprite2D",
-				"textura": "res://assets_externos/cap1/efectos/runas/runa_1.png",
+				"textura": "res://assets/cap1/efectos/runas/runa_1.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -20790,7 +20790,7 @@
 					-94.5
 				],
 				"ruta": "C1E5Plaza/sprites/Runas/Runa_7/Flota/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -20835,7 +20835,7 @@
 					-88.0
 				],
 				"ruta": "C1E5Plaza/sprites/Runas/Runa_7/Flota/Sprite2D",
-				"textura": "res://assets_externos/cap1/efectos/runas/runa_1.png",
+				"textura": "res://assets/cap1/efectos/runas/runa_1.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -20880,7 +20880,7 @@
 					-122.5
 				],
 				"ruta": "C1E5Plaza/sprites/Runas/Runa_8/Flota/Halo",
-				"textura": "res://assets_externos/cap1/efectos/halo_violeta_64.png",
+				"textura": "res://assets/cap1/efectos/halo_violeta_64.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
@@ -20925,7 +20925,7 @@
 					-116.0
 				],
 				"ruta": "C1E5Plaza/sprites/Runas/Runa_8/Flota/Sprite2D",
-				"textura": "res://assets_externos/cap1/efectos/runas/runa_1.png",
+				"textura": "res://assets/cap1/efectos/runas/runa_1.png",
 				"tipo": "Sprite2D",
 				"z_eff": 0,
 				"z_local": 0,
