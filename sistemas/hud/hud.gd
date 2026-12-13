@@ -493,18 +493,21 @@ func _construir() -> void:
 	_construir_indicacion()
 	_construir_interactuar()
 
-	# Franjas de cine (fuera de _contenido para seguir visibles)
+	# Franjas de cine en su propia capa (9): por debajo de los dialogos (10), para no recortar la caja de texto
+	var capa_cine := CanvasLayer.new()
+	capa_cine.layer = 9
+	add_child(capa_cine)
 	_franja_sup = ColorRect.new()
 	_franja_sup.color = Color.BLACK
 	_franja_sup.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	_franja_sup.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_raiz.add_child(_franja_sup)
+	capa_cine.add_child(_franja_sup)
 	_franja_inf = ColorRect.new()
 	_franja_inf.color = Color.BLACK
 	_franja_inf.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	_franja_inf.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_franja_inf.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_raiz.add_child(_franja_inf)
+	capa_cine.add_child(_franja_inf)
 
 	# Destello a pantalla completa
 	_destello = ColorRect.new()

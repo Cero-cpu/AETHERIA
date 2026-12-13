@@ -14,6 +14,8 @@ extends Area2D
 var _armada := false
 var _usada := false
 var _t := 0.0
+## La luz de la puerta se ve como un borde raro: apagada por defecto.
+@export var mostrar_luz := false
 var _visual: Polygon2D
 var _tam := Vector2(24, 160)
 
@@ -39,9 +41,21 @@ func _ready() -> void:
 	add_to_group("puertas_sala")
 	_visual = Polygon2D.new()
 	var h := _tam * 0.5
-	_visual.polygon = PackedVector2Array([Vector2(-h.x, -h.y), Vector2(h.x, -h.y), Vector2(h.x, h.y), Vector2(-h.x, h.y)])
+	# Haz de luz suave: se desvanece hacia los lados y hacia arriba (nada de rectángulo duro)
+	var xs := [-h.x, 0.0, h.x]
+	var ys := [-h.y, 0.0, h.y]
+	var pts := PackedVector2Array()
+	for y in ys:
+		for x in xs:
+			pts.append(Vector2(x, y))
+	_visual.polygon = pts
+	_visual.polygons = [[0, 1, 4, 3], [1, 2, 5, 4], [3, 4, 7, 6], [4, 5, 8, 7]]
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	_visual.material = mat
 	_visual.z_index = 5
 	add_child(_visual)
+	_visual.visible = mostrar_luz
 	_actualizar_visual()
 	body_entered.connect(_on_body_entered)
 
@@ -53,9 +67,14 @@ func _actualizar_visual() -> void:
 	if _visual == null:
 		return
 	var c := Color(0.55, 0.35, 0.95) if habilitada else Color(0.5, 0.5, 0.5)
-	var arriba := Color(c.r, c.g, c.b, 0.0)
-	var abajo := Color(c.r, c.g, c.b, 0.35)
-	_visual.vertex_colors = PackedColorArray([arriba, arriba, abajo, abajo])
+	var n := Color(c.r, c.g, c.b, 0.0)
+	var m := Color(c.r, c.g, c.b, 0.07)
+	var f := Color(c.r, c.g, c.b, 0.16)
+	_visual.vertex_colors = PackedColorArray([n, n, n,  n, m, n,  n, f, n])
+
+func _process(delta: float) -> void:
+	if _visual != null and mostrar_luz:
+		_visual.modulate.a = 0.8 + 0.2 * sin(Time.get_ticks_msec() * 0.002)
 
 func _physics_process(delta: float) -> void:
 	if _armada:
@@ -79,4 +98,6 @@ func _on_body_entered(body: Node) -> void:
 		return
 	_usada = true
 	Audio.sfx("puerta_abrir")
-	SceneManager.change_scene(Mundo.ruta_de(sala_destino), spawn_destino)
+	if body is CharacterBody2D:
+		SceneManager.impulso_x = body.velocity.x
+	SceneManager.change_scene(Mundo.ruta_de(sala_destino), spawn_destino, true)

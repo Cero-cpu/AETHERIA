@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://personajes_scenes/POR REINOS/Sylvaneth/enemigos/goblin/goblin.tscn" id="1_base"]
 
 [node name="CriaturaSalvaje" instance=ExtResource("1_base")]
+scale = Vector2(0.65, 0.65)
 modulate = Color(0.82, 1, 0.95, 1)
 
 [node name="DropIngredientes" type="Node" parent="." index="0"]

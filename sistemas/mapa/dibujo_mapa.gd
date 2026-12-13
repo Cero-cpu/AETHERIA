@@ -49,19 +49,23 @@ static func dibujar(ci: CanvasItem, xf: Transform2D, opciones: Dictionary) -> vo
 		var pp: Array = cp.pos
 		var c2 := xf * DatosMapa.a_mapa(cp.sala, Vector2(pp[0], pp[1]))
 		var col := C_CP_ON if Mundo.checkpoints_activados.has(cp.id) else C_CP_OFF
-		var s := 6.0
+		var s: float = opciones.get("cp_tam", 6.0)
+		if opciones.get("cp_sel", "") == cp.id:
+			ci.draw_arc(c2, s * 1.9, 0.0, TAU, 24, Color.WHITE, 2.0)
 		ci.draw_colored_polygon(PackedVector2Array([c2 + Vector2(0, -s), c2 + Vector2(s, 0), c2 + Vector2(0, s), c2 + Vector2(-s, 0)]), col)
 	# 4) nombres (solo pantalla de mapa)
 	if opciones.get("etiquetas", false) and fuente != null:
+		var n_et := 0
 		for id in salas:
 			if visitadas.has(id):
+				n_et += 1
 				var r2 := xf * DatosMapa.rect_mapa(id)
 				var nom: String = salas[id].get("nombre", id)
 				var sz := fuente.get_string_size(nom, HORIZONTAL_ALIGNMENT_LEFT, -1, tam_f)
 				var tx := r2.get_center().x - sz.x * 0.5
 				if opciones.has("ancho_vista"):
 					tx = clampf(tx, 4.0, maxf(4.0, float(opciones.ancho_vista) - sz.x - 4.0))
-				ci.draw_string(fuente, Vector2(tx, r2.position.y - 8), nom, HORIZONTAL_ALIGNMENT_LEFT, -1, tam_f, Color(0.95, 0.93, 1.0))
+				ci.draw_string(fuente, Vector2(tx, r2.position.y - 8 - (26.0 if n_et % 2 == 0 else 0.0)), nom, HORIZONTAL_ALIGNMENT_LEFT, -1, tam_f, Color(0.95, 0.93, 1.0))
 	# 5) jugador
 	var j := Mundo.get_tree().get_first_node_in_group("player") as Node2D
 	if j != null and actual != "" and DatosMapa.salas().has(actual):

@@ -12,6 +12,10 @@ var _lbl_sala: Label
 var _zona: Control
 var _botones_ocultos := false
 var _pulso := 0.0
+var _xf := Transform2D.IDENTITY
+var _sel := ""
+var _btn_viajar: Button
+var _lbl_sel: Label
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -55,10 +59,32 @@ func _ready() -> void:
 	cerrar_b.pressed.connect(cerrar)
 	_zona.add_child(cerrar_b)
 	_zona.add_child(_crear_leyenda())
+	_lbl_sel = Label.new()
+	_lbl_sel.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_lbl_sel.offset_top = -152
+	_lbl_sel.offset_bottom = -118
+	_lbl_sel.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_lbl_sel.add_theme_font_size_override("font_size", 20)
+	_lbl_sel.add_theme_color_override("font_color", COLOR_DORADO)
+	_lbl_sel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_zona.add_child(_lbl_sel)
+	_btn_viajar = Button.new()
+	_btn_viajar.text = "Viajar aquí"
+	_btn_viajar.custom_minimum_size = Vector2(200, 56)
+	_btn_viajar.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_btn_viajar.offset_left = -100
+	_btn_viajar.offset_right = 100
+	_btn_viajar.offset_top = -108
+	_btn_viajar.offset_bottom = -52
+	_btn_viajar.focus_mode = Control.FOCUS_NONE
+	_btn_viajar.add_theme_font_size_override("font_size", 22)
+	_btn_viajar.visible = false
+	_btn_viajar.pressed.connect(_viajar)
+	_zona.add_child(_btn_viajar)
 
 func _crear_leyenda() -> Control:
 	var l := Label.new()
-	l.text = "Dorado: sala actual   Teal: puertas   Rombo dorado: punto de guardado   Punteado ?: sin explorar   Punto blanco: tú"
+	l.text = "Dorado: sala actual   Teal: puertas   Rombo dorado: toca para viajar   Punteado ?: sin explorar   Punto blanco: tú"
 	l.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	l.offset_top = -48
 	l.offset_bottom = -12
@@ -93,6 +119,7 @@ func abrir() -> void:
 		return
 	_botones_ocultos = _hud().pausar_botones_tactiles(true)
 	_actualizar_titulo()
+	_seleccionar("")
 	visible = true
 	get_tree().paused = true
 	_lienzo.queue_redraw()
@@ -106,6 +133,51 @@ func cerrar(reanudar := true) -> void:
 	if _botones_ocultos:
 		_hud().pausar_botones_tactiles(false)
 	_botones_ocultos = false
+
+func _seleccionar(id: String) -> void:
+	_sel = id
+	_btn_viajar.visible = id != ""
+	_lbl_sel.text = ""
+	if id != "":
+		for cp in DatosMapa.cargar().get("checkpoints", []):
+			if cp.id == id:
+				_lbl_sel.text = "Punto de guardado · " + Mundo.nombre_sala(cp.sala)
+	_lienzo.queue_redraw()
+
+func _gui_input(event: InputEvent) -> void:
+	var pos := Vector2.ZERO
+	if event is InputEventScreenTouch and event.pressed:
+		pos = event.position
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		pos = event.position
+	else:
+		return
+	pos -= _lienzo.global_position
+	var mejor := ""
+	var d_min := 44.0
+	for cp in DatosMapa.cargar().get("checkpoints", []):
+		if not Mundo.checkpoints_activados.has(cp.id):
+			continue
+		var c := _xf * DatosMapa.a_mapa(cp.sala, Vector2(cp.pos[0], cp.pos[1]))
+		if c.distance_to(pos) < d_min:
+			d_min = c.distance_to(pos)
+			mejor = cp.id
+	_seleccionar(mejor)
+
+func _viajar() -> void:
+	if _sel == "":
+		return
+	var sala := ""
+	for cp in DatosMapa.cargar().get("checkpoints", []):
+		if cp.id == _sel:
+			sala = cp.sala
+	var ruta := Mundo.ruta_de(sala)
+	if ruta == "":
+		return
+	var destino := _sel
+	cerrar()
+	Audio.sfx("puerta_abrir")
+	SceneManager.change_scene(ruta, destino)
 
 func _actualizar_titulo() -> void:
 	_lbl_sala.text = Mundo.nombre_sala(Mundo.sala_actual) if Mundo.sala_actual != "" else "Mapa"
@@ -162,7 +234,8 @@ func _dibujar_lienzo() -> void:
 	k = minf(k, 0.5)
 	var origen := area.get_center() - caja.get_center() * k
 	var xf := Transform2D(0.0, Vector2(k, k), 0.0, origen)
-	DibujoMapa.dibujar(_lienzo, xf, {"pulso": _pulso, "fuente": ThemeDB.fallback_font, "tam_fuente": 20, "etiquetas": true, "ancho_vista": _lienzo.size.x})
+	_xf = xf
+	DibujoMapa.dibujar(_lienzo, xf, {"cp_tam": 10.0, "cp_sel": _sel, "pulso": _pulso, "fuente": ThemeDB.fallback_font, "tam_fuente": 20, "etiquetas": true, "ancho_vista": _lienzo.size.x})
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.03, 0.02, 0.09, 0.96), true)

@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://capitulos/cap1/enemigos/criatura_corrupta.gd" id="2_script"]
 
 [node name="CriaturaCorrupta" instance=ExtResource("1_base")]
+scale = Vector2(0.65, 0.65)
 script = ExtResource("2_script")
 vida_maxima = 60.0
 dano_contacto = 15.0

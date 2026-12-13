@@ -1,5 +1,5 @@
 extends Node2D
-## Autómata mensajero: va y viene por la calle cargando una caja. Grupo "automatas".
+## Araña relojera: patrulla la calle de un lado a otro. Grupo "automatas" (nombre histórico).
 @export var x_min := 100.0
 @export var x_max := 400.0
 @export var velocidad := 26.0
@@ -10,7 +10,6 @@ var _pausado := 0.0
 var _detenido := false
 var _t := 0.0
 
-@onready var _ruedas: Node2D = $Ruedas
 @onready var _cuerpo: Node2D = $Cuerpo
 
 func _ready() -> void:
@@ -29,6 +28,8 @@ func _process(delta: float) -> void:
 	if _pausado > 0.0:
 		_pausado -= delta
 		_cuerpo.position.y = 0.0
+		_cuerpo.scale = Vector2.ONE
+		_cuerpo.rotation = 0.0
 		return
 	position.x += _dir * velocidad * delta
 	if position.x >= x_max or position.x <= x_min:
@@ -36,6 +37,8 @@ func _process(delta: float) -> void:
 		_dir = -_dir
 		_pausado = pausa
 	scale.x = _dir
-	for r in _ruedas.get_children():
-		r.rotation += _dir * delta * velocidad * 0.33
-	_cuerpo.position.y = -absf(sin(_t * 9.0)) * 0.8
+	# andar de araña: pasitos rápidos con un leve cabeceo
+	var paso := sin(_t * 14.0)
+	_cuerpo.scale = Vector2(1.0 + paso * 0.03, 1.0 - paso * 0.04)
+	_cuerpo.rotation = sin(_t * 7.0) * 0.03
+	_cuerpo.position.y = -absf(paso) * 0.5

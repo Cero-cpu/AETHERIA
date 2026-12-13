@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://capitulos/cap1/enemigos/despojado.gd" id="2_script"]
 
 [node name="Despojado" instance=ExtResource("1_base")]
-scale = Vector2(1.35, 1.35)
+scale = Vector2(0.8, 0.8)
 script = ExtResource("2_script")
 vida_maxima = 90.0
-velocidad_persecucion = 144.0
+velocidad_persecucion = 110.0

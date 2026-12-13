@@ -8,6 +8,8 @@ var current_spawn_door_id: String = ""
 var cambiando := false
 ## El cambio en curso (lo usa Partida si la app se pausa a mitad).
 var destino := {"ruta": "", "spawn": ""}
+## Velocidad horizontal que se conserva al cruzar una puerta (estilo Hollow Knight).
+var impulso_x := 0.0
 
 # FadeRect es un nodo hijo definido en scene_manager.tscn — sin código generador
 @onready var fade_rect: ColorRect = $FadeRect
@@ -18,16 +20,19 @@ func fundido(alfa: float, dur := 0.4) -> void:
 	t.tween_property(fade_rect, "color:a", alfa, dur)
 	await t.finished
 
-func change_scene(scene_path: String, destination_door_id: String) -> void:
+## rapido = true: fundido corto (cruzar el borde de una sala); false: fundido largo (viaje, cinemáticas).
+func change_scene(scene_path: String, destination_door_id: String, rapido := false) -> void:
 	if cambiando:
 		return
 	cambiando = true
+	var dur_out := 0.14 if rapido else 0.5
+	var dur_in := 0.22 if rapido else 0.5
 	destino = {"ruta": scene_path, "spawn": destination_door_id}
 	current_spawn_door_id = destination_door_id
 	
 	# 1. Fade Out (La pantalla se funde a negro)
 	var tween = create_tween()
-	tween.tween_property(fade_rect, "color:a", 1.0, 0.5)
+	tween.tween_property(fade_rect, "color:a", 1.0, dur_out)
 	await tween.finished
 	
 	# 2. Cambiar de escena
@@ -53,7 +58,7 @@ func change_scene(scene_path: String, destination_door_id: String) -> void:
 	
 	# 4. Fade In (La pantalla vuelve a la normalidad)
 	var tween_in = create_tween()
-	tween_in.tween_property(fade_rect, "color:a", 0.0, 0.5)
+	tween_in.tween_property(fade_rect, "color:a", 0.0, dur_in)
 
 func _position_player_at_spawn() -> void: # implicitly async due to awaits inside
 	if current_spawn_door_id == "":
@@ -74,6 +79,9 @@ func _position_player_at_spawn() -> void: # implicitly async due to awaits insid
 			var player = players[0]
 			# 1. Mover el jugador al spawn
 			player.global_position = target_spawn.global_position
+			if impulso_x != 0.0 and player is CharacterBody2D:
+				player.velocity.x = impulso_x
+			impulso_x = 0.0
 			
 			# 2. Snap de cámara: la forzamos a la nueva posición sin lerping
 			#    para evitar el "acercón brusco" al regresar a una escena anterior.

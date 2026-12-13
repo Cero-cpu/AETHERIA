@@ -5,22 +5,24 @@ extends CharacterBody2D
 # PARÁMETROS CONFIGURABLES DE FÍSICA Y MOVIMIENTO
 # ==========================================================
 @export_category("Movimiento Horizontal")
-@export var max_speed: float = 240.0
+@export var max_speed: float = 130.0
 @export var time_to_max_speed: float = 0.06
 @export var time_to_stop: float = 0.04
 @export var air_control_multiplier: float = 0.9
 
 @export_category("Salto y Caída")
-@export var jump_height: float = 110.0
-@export var jump_time_to_peak: float = 0.30
-@export var jump_time_to_descent: float = 0.24
-@export var max_fall_speed: float = 900.0
+@export var jump_height: float = 56.0
+@export var jump_time_to_peak: float = 0.22
+@export var jump_time_to_descent: float = 0.165
+@export var max_fall_speed: float = 700.0
 ## Cerca del ápice del salto (|vel.y| < umbral) la gravedad se multiplica por apex_gravity_multiplier (breve "flotación").
 @export var apex_umbral: float = 90.0
 @export_range(0.2, 1.0, 0.05) var apex_gravity_multiplier: float = 0.6
 
 @export_category("Mecánicas Avanzadas (Game Feel)")
 @export var max_jumps: int = 2
+## Corner correction: al subir y rozar una esquina con menos de estos px, se desliza al costado en vez de chocar.
+@export var corner_correction_px: float = 6.0
 @export var coyote_time: float = 0.12
 @export var jump_buffer_time: float = 0.12
 @export var variable_jump_multiplier: float = 0.5
@@ -28,12 +30,12 @@ extends CharacterBody2D
 @export var accion_buffer_time: float = 0.2
 
 @export_category("Retroceso al recibir daño")
-@export var knockback_fuerza: float = 170.0
-@export var knockback_vertical: float = 120.0
+@export var knockback_fuerza: float = 110.0
+@export var knockback_vertical: float = 80.0
 @export var knockback_duracion: float = 0.14
 
 @export_category("Habilidades y Dash Base")
-@export var dash_speed: float = 550.0
+@export var dash_speed: float = 300.0
 @export var dash_duration: float = 0.18
 
 # ==========================================================
@@ -112,7 +114,7 @@ var direccion_forzada := 0.0
 var invulnerable := false
 ## Acciones permitidas (nombres de action_name). Vacío = todas.
 var acciones_permitidas: Array[String] = []
-@export var tiempo_invulnerable_tras_golpe := 0.7
+@export var tiempo_invulnerable_tras_golpe := 1.0
 var _tween_parpadeo: Tween = null
 ## Invulnerabilidad propia del parpadeo post-golpe (no pisa `invulnerable` de los directores).
 var _invuln_golpe := false
@@ -427,6 +429,7 @@ func _physics_process(delta: float) -> void:
 
 	# --- 11. ACTUALIZACIÓN DE ANIMACIONES Y MOVIMIENTO ---
 	update_animations(direction)
+	_corregir_esquina(delta)
 	move_and_slide()
 
 # --- MÉTODOS FAÇADE / COMPATIBILIDAD DIRECCIÓN DE HABILIDADES ---
@@ -594,6 +597,24 @@ func recibir_dano(cantidad: float, origen: Vector2 = Vector2.ZERO) -> void:
 		recibir_hit(cantidad)
 		_aplicar_knockback(origen)
 		_iniciar_invulnerabilidad_tras_golpe()
+
+## Corner correction: si la cabeza choca por pocos píxeles con una esquina al saltar, empuja al costado.
+func _corregir_esquina(delta: float) -> void:
+	if velocity.y >= 0.0 or is_on_floor() or corner_correction_px <= 0.0:
+		return
+	var avance := Vector2(0.0, velocity.y * delta)
+	if not test_move(global_transform, avance):
+		return
+	var paso := 1.0
+	var d := paso
+	while d <= corner_correction_px:
+		for lado in [-1.0, 1.0]:
+			var t := global_transform
+			t.origin.x += d * lado
+			if not test_move(t, avance):
+				global_position.x += d * lado
+				return
+		d += paso
 
 ## Empuja al personaje lejos del origen del golpe (o hacia atrás si no hay origen).
 func _aplicar_knockback(origen: Vector2) -> void:

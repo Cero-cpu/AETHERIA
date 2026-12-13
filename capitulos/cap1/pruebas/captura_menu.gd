@@ -43,6 +43,11 @@ func _correr() -> void:
 		j.global_position = cp.global_position
 		await get_tree().create_timer(0.5).timeout
 		# cp_e2_entrada ya está activo (spawn en x=110): se captura el activo y se mueve al jugador cerca
+	elif modo == "cabana":
+		Partida.activa = true
+		SceneManager.change_scene("res://capitulos/cap1/escenas/c1_e1_cabana.tscn", "inicio")
+		await SceneManager.escena_lista
+		await get_tree().create_timer(float(args[2]) if args.size() > 2 else 4.0).timeout
 	else:
 		var menu = load("res://UI_interfaces/scenas_inicio_juego/menu_principal/menu_principal.tscn").instantiate()
 		get_tree().root.add_child(menu)
@@ -51,6 +56,10 @@ func _correr() -> void:
 			menu._on_nueva()
 			await get_tree().create_timer(0.3).timeout
 	await get_tree().create_timer(0.6).timeout
+	if modo == "cabana":
+		var ds = get_tree().root.find_child("DialogueScene", true, false)
+		var db = ds.get_node("DialogueBox")
+		print("DBG scene=", ds.get_global_rect(), " caja=", db.get_global_rect(), " vis=", get_viewport().get_visible_rect(), " win=", get_window().size, " marg=", load("res://sistemas/ui_tema/zona_segura.gd").margenes(get_viewport()))
 	var img := get_viewport().get_texture().get_image()
 	img.save_png(salida)
 	print("captura guardada: ", salida, " ", img.get_size())

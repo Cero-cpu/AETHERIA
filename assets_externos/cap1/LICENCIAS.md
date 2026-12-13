@@ -22,3 +22,4 @@ Caldero, runas, halos y suelo_tablones: dibujados por codigo (originales, sin li
 
 ## UI (cajas, botones, barras, iconos)
 Ver `assets_externos/ui/LICENCIAS.md`. Resumen: Kenney "Pixel UI Pack" (https://kenney.nl/assets/pixel-ui-pack) y "UI Pack - Pixel Adventure" (https://kenney.nl/assets/ui-pack-pixel-adventure), ambos CC0 1.0, recoloreados; iconos corazon/estrella/engranaje/moneda/gema/inventario/diario y marco de barra dibujados por codigo (originales).
+| Araña relojera (`assets_externos/cap1/lumenar/arana_relojera.png`) | GameCraftErik (Steampunk Pixel Art Pack, `items/15_spider.png`; el autor marca ayuda de IA en los gráficos) | https://gamecrafterik.itch.io/steampunk-pixel-art-mega-pack | Licencia comercial libre del autor (no CC0); el usuario aceptó asumirlo |

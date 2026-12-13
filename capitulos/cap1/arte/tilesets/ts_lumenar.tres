@@ -1,7 +1,8 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://bhqfiy6mqdoy5"]
 
-[ext_resource type="Texture2D" path="res://capitulos/cap1/arte/texturas/tiles/lumenar_calle.png" id="1_0lqw0"]
-[ext_resource type="Texture2D" path="res://capitulos/cap1/arte/texturas/tiles/lumenar_fachadas.png" id="2_7mokr"]
+[ext_resource type="Texture2D" uid="uid://h4utvf8tblxt" path="res://capitulos/cap1/arte/texturas/tiles/lumenar_calle.png" id="1_0lqw0"]
+[ext_resource type="Texture2D" uid="uid://bjtrkq8wtnv6b" path="res://capitulos/cap1/arte/texturas/tiles/lumenar_fachadas.png" id="2_7mokr"]
+[ext_resource type="Texture2D" uid="uid://c0y8s75eiyltm" path="res://capitulos/cap1/arte/texturas/tiles/lumenar_adoquin.png" id="9_adoquin"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kinav"]
 texture = ExtResource("1_0lqw0")
@@ -243,6 +244,23 @@ texture = ExtResource("2_7mokr")
 25:10/0 = 0
 35:10/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_adoquin"]
+texture = ExtResource("9_adoquin")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 2, -8, 2)
+0:2/0/physics_layer_0/polygon_0/one_way = true
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 2, -8, 2)
+1:2/0/physics_layer_0/polygon_0/one_way = true
+
 [resource]
 physics_layer_0/collision_layer = 1
 terrain_set_0/mode = 2
@@ -250,3 +268,4 @@ terrain_set_0/terrain_0/name = "suelo"
 terrain_set_0/terrain_0/color = Color(0.7, 0.75, 1, 1)
 sources/0 = SubResource("TileSetAtlasSource_kinav")
 sources/1 = SubResource("TileSetAtlasSource_kqe37")
+sources/2 = SubResource("TileSetAtlasSource_adoquin")

@@ -36,6 +36,7 @@ func _ready() -> void:
 	add_child(capa)
 	for c in get_tree().get_nodes_in_group("civiles"):
 		_casa[c] = c.global_position.x
+	_muros_de_borde()
 	await super._ready()
 
 func audio_escena() -> Dictionary:
@@ -230,6 +231,26 @@ func _on_convergencia() -> void:
 	await dialogo(D + "c1_e5_convergencia.json")
 	if _guardian != null and is_instance_valid(_guardian):
 		_guardian.call("continuar_final")
+
+## Muros invisibles permanentes en los extremos del suelo: sin ellos el personaje se cae por el borde.
+func _muros_de_borde() -> void:
+	var suelo := get_node_or_null("../tilemaplayers/Suelo") as TileMapLayer
+	if suelo == null:
+		return
+	var rect := suelo.get_used_rect()
+	var tam := float(suelo.tile_set.tile_size.x) if suelo.tile_set else 16.0
+	for x in [rect.position.x * tam - 8.0, rect.end.x * tam + 8.0]:
+		var b := StaticBody2D.new()
+		b.name = "MuroBorde"
+		b.collision_layer = 1
+		b.collision_mask = 0
+		var cs := CollisionShape2D.new()
+		var r := RectangleShape2D.new()
+		r.size = Vector2(16, 900)
+		cs.shape = r
+		b.add_child(cs)
+		b.position = Vector2(x, -300)
+		suelo.get_parent().get_parent().add_child.call_deferred(b)
 
 ## Muros invisibles y límites de cámara de la arena.
 func _activar_arena(activa: bool) -> void:

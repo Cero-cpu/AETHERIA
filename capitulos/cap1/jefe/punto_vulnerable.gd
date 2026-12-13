@@ -66,6 +66,7 @@ func recibir_dano(cantidad: float, origen: Vector2 = Vector2.ZERO) -> void:
 		return
 	vida = maxf(vida - cantidad, 0.0)
 	_flash = 1.0
+	Juice.golpe_dado(self)
 	_lanzar_chispas(origen, 8, true)
 	vida_cambiada.emit(vida, vida_max)
 	if vida <= 0.0:

@@ -1,7 +1,8 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://bo58at8ertltl"]
 
-[ext_resource type="Texture2D" path="res://capitulos/cap1/arte/texturas/tiles/bosque_a.png" id="1_d1ciw"]
-[ext_resource type="Texture2D" path="res://capitulos/cap1/arte/texturas/tiles/bosque_b.png" id="2_o2cxs"]
+[ext_resource type="Texture2D" uid="uid://c7csl4o1kbbot" path="res://capitulos/cap1/arte/texturas/tiles/bosque_a.png" id="1_d1ciw"]
+[ext_resource type="Texture2D" uid="uid://cly63l44146cj" path="res://capitulos/cap1/arte/texturas/tiles/bosque_b.png" id="2_o2cxs"]
+[ext_resource type="Texture2D" uid="uid://wjgm42afhy5t" path="res://capitulos/cap1/arte/texturas/tiles/bosque_tierra.png" id="9_tierra"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cb2lo"]
 texture = ExtResource("1_d1ciw")
@@ -225,6 +226,27 @@ texture = ExtResource("2_o2cxs")
 9:11/0 = 0
 10:11/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tierra"]
+texture = ExtResource("9_tierra")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
 [resource]
 physics_layer_0/collision_layer = 1
 terrain_set_0/mode = 2
@@ -232,3 +254,4 @@ terrain_set_0/terrain_0/name = "suelo"
 terrain_set_0/terrain_0/color = Color(0.3, 0.9, 0.8, 1)
 sources/0 = SubResource("TileSetAtlasSource_cb2lo")
 sources/1 = SubResource("TileSetAtlasSource_0b1eb")
+sources/2 = SubResource("TileSetAtlasSource_tierra")
