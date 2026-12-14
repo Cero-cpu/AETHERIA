@@ -1,0 +1,25 @@
+{
+	"scene_characters": [
+		{
+			"id": "Vespera",
+			"slot": 2
+		}
+	],
+	"lines": [
+		{
+			"speaker_id": "automata",
+			"expression": "normal",
+			"text": "Bienvenida a Lumenar, viajera. Tic. Tac. Soy el Vigía de la calle de los Faroles."
+		},
+		{
+			"speaker_id": "Vespera",
+			"expression": "sonriente",
+			"text": "Un autómata que habla. Hacía años que no veía uno despierto."
+		},
+		{
+			"speaker_id": "automata",
+			"expression": "normal",
+			"text": "Despierto es una palabra generosa. Me rebobinan cada noche, cuando la ciudad se acuerda de mí."
+		}
+	]
+}

@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://cx00bgl6egjuw" path="res://assets/ui/barras/x2/barra_marco.png" id="barras_x2_barra_marco"]
 [ext_resource type="Texture2D" uid="uid://babstgyhko8mk" path="res://assets/ui/barras/x2/barra_relleno_oro.png" id="barras_x2_barra_relleno_oro"]
-[ext_resource type="Texture2D" uid="uid://bsu1vlwc7v3wu" path="res://assets/ui/barras/x2/slider_pista.png" id="barras_x2_slider_pista"]
 [ext_resource type="Texture2D" uid="uid://bodh6ybhnv2a8" path="res://assets/ui/barras/x2/slider_tirador.png" id="barras_x2_slider_tirador"]
 [ext_resource type="Texture2D" uid="uid://b4347n2tgi78f" path="res://assets/ui/barras/x2/toggle_apagado.png" id="barras_x2_toggle_apagado"]
 [ext_resource type="Texture2D" uid="uid://ctyhfoplx3arw" path="res://assets/ui/barras/x2/toggle_encendido.png" id="barras_x2_toggle_encendido"]
@@ -189,6 +188,15 @@ texture_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxEmpty" id="vacio"]
 
+[sub_resource type="StyleBoxFlat" id="slider_relleno"]
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.96, 0.8, 0.38, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0.64, 0.55, 0.94, 1)
+
 [sub_resource type="StyleBoxFlat" id="slider_bg"]
 content_margin_top = 5.0
 content_margin_bottom = 5.0
@@ -196,15 +204,6 @@ bg_color = Color(0.1, 0.06, 0.24, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.64, 0.55, 0.94, 1)
-
-[sub_resource type="StyleBoxFlat" id="slider_relleno"]
-content_margin_top = 5.0
-content_margin_bottom = 5.0
-bg_color = Color(0.96, 0.8, 0.38, 1)
-border_width_left = 2
-border_width_top = 2
 border_width_bottom = 2
 border_color = Color(0.64, 0.55, 0.94, 1)
 

@@ -11,6 +11,7 @@ const DER := 520.0
 var _ok := true
 var _carpeta := ""
 var _derrotado := false
+var _plataformas: PlataformasLuz
 
 func _ready() -> void:
 	_construir_suelo()
@@ -23,6 +24,11 @@ func _ready() -> void:
 	Hud.activar(jugador)
 	var puntos: Array[Vector2] = [Vector2(40, -20), Vector2(120, -120), Vector2(-190, -20), Vector2(-90, -100)]
 	jefe.configurar(jugador, puntos, IZQ, DER)
+	_plataformas = PlataformasLuz.new()
+	_plataformas.desplazamiento_x = -920.0   # la tabla está en coordenadas de la plaza (jefe en x=1180)
+	add_child(_plataformas)
+	_plataformas.activar_fase(1)
+	jefe.fase_cambiada.connect(_plataformas.activar_fase)
 	jefe.derrotado.connect(func(): _derrotado = true)
 	jefe.fase_cambiada.connect(func(n): print("[jefe] fase ", n))
 	jefe.convergencia_lista.connect(func(): print("[jefe] convergencia_lista"))

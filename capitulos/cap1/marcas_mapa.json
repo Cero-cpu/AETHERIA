@@ -1,0 +1,46 @@
+{
+	"zonas": [
+		{
+			"id": "umbravia",
+			"nombre": "Umbravia",
+			"color": "#8C6BE0",
+			"salas": [
+				"c1_e1_cabana",
+				"c1_e2_sendero",
+				"c1_e3_bosque_marchito"
+			],
+			"tinte": "#FFFFFF"
+		},
+		{
+			"id": "lumenar",
+			"nombre": "Lumenar",
+			"color": "#6FB4E8",
+			"salas": [
+				"c1_e4_lumenar",
+				"c1_e5_plaza"
+			],
+			"tinte": "#8CC8FF"
+		}
+	],
+	"marcas": [
+		{
+			"sala": "c1_e4_lumenar",
+			"tipo": "tienda",
+			"pos": [
+				1520,
+				-22
+			],
+			"nombre": "Tienda"
+		},
+		{
+			"sala": "c1_e5_plaza",
+			"tipo": "jefe",
+			"pos": [
+				1180,
+				-22
+			],
+			"nombre": "Guardián del Velo",
+			"flag": "c1_jefe_derrotado"
+		}
+	]
+}

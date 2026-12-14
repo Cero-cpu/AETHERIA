@@ -378,7 +378,7 @@ func _fase_3() -> void:
 	var g := _gen
 	Hud.ocultar_jefe()
 	Hud.ocultar_indicacion()
-	Hud.mostrar_objetivo("Recoge las 4 corrientes de energía")
+	Hud.mostrar_objetivo("Recoge las 4 luces de Lumenar")
 	await _rugido(1.1)
 	if not _valido(g): return
 	_energia = 1.2
@@ -425,7 +425,7 @@ func _convergencia_completa() -> void:
 	elif lista.is_empty():
 		EstadoJuego.set_habilidades(lista)
 	Hud.completar_objetivo()
-	Hud.mostrar_objetivo("¡Las 4 corrientes están listas! Libera la Convergencia")
+	Hud.mostrar_objetivo("¡Las 4 luces de Lumenar están listas! Libera la Convergencia")
 	Hud.mostrar_indicacion("Pulsa I: Convergencia Etérea", "Pulsa ULT: Convergencia Etérea", "habilidad_definitiva")
 	while is_inside_tree() and jugador and is_instance_valid(jugador):
 		var accion: String = await jugador.accion_ejecutada
@@ -541,6 +541,15 @@ func _atk_onda(cantidad: int, _factor: float, g: int) -> bool:
 		if not await _esp(0.55, g): return false
 	return true
 
+## Y donde cae el fragmento dirigido a Vespera: la superficie de la repisa de luz si ella está encima.
+func _y_impacto(x: float) -> float:
+	if jugador == null or not is_instance_valid(jugador):
+		return _suelo_y
+	var pl := get_tree().get_first_node_in_group("plataformas_jefe") as PlataformasLuz
+	if pl == null:
+		return _suelo_y
+	return pl.superficie_en(x, jugador.global_position.y, _suelo_y)
+
 func _atk_fragmentos(cantidad: int, g: int) -> bool:
 	var xs: Array[float] = []
 	var jx := jugador.global_position.x if jugador and is_instance_valid(jugador) else global_position.x - 150.0
@@ -557,10 +566,11 @@ func _atk_fragmentos(cantidad: int, g: int) -> bool:
 			xs.append(x)
 	_alzar(-30.0, 0.9)
 	_energia_pulso(0.8)
-	for x in xs:
+	for i in xs.size():
+		var x := xs[i]
 		var f: FragmentoCaida = ESC_FRAGMENTO.instantiate()
 		_ataques.add_child(f)
-		f.global_position = Vector2(x, _suelo_y)
+		f.global_position = Vector2(x, _y_impacto(x) if i == 0 else _suelo_y)
 		f.configurar(0.8, dano_fragmento)
 		if not await _esp(0.17, g): return false
 	if not await _esp(1.2, g): return false

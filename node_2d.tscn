@@ -1,21 +1,21 @@
-[gd_scene format=3 uid="uid://bsa5x62lr1ieb"]
+[gd_scene format=3 uid="uid://cum72ssmud3eb"]
 
-[ext_resource type="PackedScene" uid="uid://cyub4fq62c4vy" path="res://niveles/base/Nivel_Base.tscn" id="1_3h57l"]
-[ext_resource type="PackedScene" uid="uid://dwdf0lnt3stj1" path="res://personajes/reinos/lumenar/raija/raija.tscn" id="3_rxwlr"]
-[ext_resource type="Script" uid="uid://cdknu7rm2ak8h" path="res://sistemas/scene_transition/spawn_point.gd" id="3_whnro"]
-[ext_resource type="Texture2D" uid="uid://bj5oous72by6v" path="res://niveles/base/pruebas/tile/spr_torch.png" id="4_xy7ue"]
-[ext_resource type="Texture2D" uid="uid://dvba4jlgj51lq" path="res://niveles/base/pruebas/tile/Tilesetv3.png" id="5_2d3g4"]
-[ext_resource type="Texture2D" uid="uid://cvdnxl2l3t27i" path="res://niveles/base/pruebas/tile/estatua.png" id="5_xy7ue"]
-[ext_resource type="Texture2D" uid="uid://c8w83qa1qdsrv" path="res://niveles/base/pruebas/tile/columna.png" id="6_2d3g4"]
-[ext_resource type="Texture2D" uid="uid://bn6xf7i3fqe7s" path="res://niveles/base/pruebas/tile/caballero.png" id="7_kr7je"]
-[ext_resource type="Texture2D" uid="uid://cas3so0btqoe3" path="res://niveles/base/pruebas/tile/ventana.png" id="8_hn0ty"]
-[ext_resource type="Texture2D" uid="uid://b5yi1hv1v2bf" path="res://niveles/base/pruebas/tile/cuadro.png" id="9_05o6y"]
-[ext_resource type="PackedScene" uid="uid://b8m3yv8wkq4p2" path="res://personajes/reinos/lumenar/Enemigos/imp_magicos/imp_magico.tscn" id="10_whnro"]
-[ext_resource type="Script" uid="uid://brxuu8xrer21r" path="res://sistemas/scene_transition/door.gd" id="11_xosji"]
-[ext_resource type="Texture2D" uid="uid://cl303bm0wak6d" path="res://niveles/base/pruebas/tile/puerta_.png" id="12_tfm6y"]
+[ext_resource type="PackedScene" uid="uid://cyub4fq62c4vy" path="res://niveles/base/Nivel_Base.tscn" id="1_0h7mo"]
+[ext_resource type="Script" uid="uid://cdknu7rm2ak8h" path="res://sistemas/scene_transition/spawn_point.gd" id="2_nr8wp"]
+[ext_resource type="PackedScene" uid="uid://dwdf0lnt3stj1" path="res://personajes/reinos/lumenar/raija/raija.tscn" id="3_d2bti"]
+[ext_resource type="Texture2D" path="res://niveles/base/pruebas/tile/spr_torch.png" id="4_ta5nu"]
+[ext_resource type="Texture2D" path="res://niveles/base/pruebas/tile/Tilesetv3.png" id="5_flf07"]
+[ext_resource type="Texture2D" path="res://niveles/base/pruebas/tile/estatua.png" id="6_k73cj"]
+[ext_resource type="Texture2D" path="res://niveles/base/pruebas/tile/columna.png" id="7_rjqkl"]
+[ext_resource type="Texture2D" path="res://niveles/base/pruebas/tile/caballero.png" id="8_fs4d3"]
+[ext_resource type="Texture2D" path="res://niveles/base/pruebas/tile/ventana.png" id="9_7vxoj"]
+[ext_resource type="PackedScene" uid="uid://b8m3yv8wkq4p2" path="res://personajes/reinos/lumenar/Enemigos/imp_magicos/imp_magico.tscn" id="10_ei405"]
+[ext_resource type="Texture2D" path="res://niveles/base/pruebas/tile/cuadro.png" id="11_e8dv2"]
+[ext_resource type="Script" uid="uid://brxuu8xrer21r" path="res://sistemas/scene_transition/door.gd" id="12_2nhjh"]
+[ext_resource type="Texture2D" path="res://niveles/base/pruebas/tile/puerta_.png" id="13_bjha6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kr7je"]
-texture = ExtResource("4_xy7ue")
+texture = ExtResource("4_ta5nu")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -23,7 +23,7 @@ texture = ExtResource("4_xy7ue")
 4:0/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_05o6y"]
-texture = ExtResource("5_2d3g4")
+texture = ExtResource("5_flf07")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -740,7 +740,7 @@ sources/4 = SubResource("TileSetAtlasSource_kr7je")
 sources/7 = SubResource("TileSetAtlasSource_05o6y")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xy7ue"]
-texture = ExtResource("4_xy7ue")
+texture = ExtResource("4_ta5nu")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -748,7 +748,7 @@ texture = ExtResource("4_xy7ue")
 4:0/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2d3g4"]
-texture = ExtResource("5_2d3g4")
+texture = ExtResource("5_flf07")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -1449,7 +1449,7 @@ sources/2 = SubResource("TileSetAtlasSource_xy7ue")
 sources/3 = SubResource("TileSetAtlasSource_2d3g4")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hn0ty"]
-texture = ExtResource("5_2d3g4")
+texture = ExtResource("5_flf07")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -2149,7 +2149,7 @@ texture = ExtResource("5_2d3g4")
 sources/1 = SubResource("TileSetAtlasSource_hn0ty")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xosji"]
-texture = ExtResource("5_2d3g4")
+texture = ExtResource("5_flf07")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -2852,7 +2852,7 @@ sources/0 = SubResource("TileSetAtlasSource_xosji")
 size = Vector2(79, 308)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tfm6y"]
-texture = ExtResource("5_2d3g4")
+texture = ExtResource("5_flf07")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -3557,7 +3557,7 @@ texture = ExtResource("5_2d3g4")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_tfm6y")
 
-[node name="Node2D" unique_id=928974403 instance=ExtResource("1_3h57l")]
+[node name="Node2D" unique_id=928974403 instance=ExtResource("1_0h7mo")]
 texture_filter = 1
 
 [node name="Personaje" parent="." index="0" unique_id=1356722181]
@@ -3565,10 +3565,10 @@ position = Vector2(1, 0)
 
 [node name="Marker2D" parent="Personaje" index="0" unique_id=1185579152]
 position = Vector2(1856, 764)
-script = ExtResource("3_whnro")
+script = ExtResource("2_nr8wp")
 door_id = "prueba_xdw_reversa"
 
-[node name="CharacterBody2D2" parent="Personaje" index="1" unique_id=1040658430 instance=ExtResource("3_rxwlr")]
+[node name="CharacterBody2D2" parent="Personaje" index="1" unique_id=1040658430 instance=ExtResource("3_d2bti")]
 position = Vector2(115, 743)
 
 [node name="tilemaplayers" parent="." index="1" unique_id=1896530133]
@@ -3598,83 +3598,83 @@ tile_set = SubResource("TileSet_ah4h4")
 [node name="Estatua" type="Sprite2D" parent="sprites/decoraciones" index="0" unique_id=531496998]
 position = Vector2(1847, 698)
 scale = Vector2(1.97, 1.89)
-texture = ExtResource("5_xy7ue")
+texture = ExtResource("6_k73cj")
 
 [node name="Columna" type="Sprite2D" parent="sprites/decoraciones" index="1" unique_id=1231289652]
 position = Vector2(1359.5, 645)
 scale = Vector2(2.6250033, 6)
-texture = ExtResource("6_2d3g4")
+texture = ExtResource("7_rjqkl")
 
 [node name="Columna6" type="Sprite2D" parent="sprites/decoraciones" index="2" unique_id=653795383]
 z_index = 1
 position = Vector2(325.00012, 647)
 scale = Vector2(2.6250033, 5.938776)
-texture = ExtResource("6_2d3g4")
+texture = ExtResource("7_rjqkl")
 
 [node name="Columna7" type="Sprite2D" parent="sprites/decoraciones" index="3" unique_id=2009081205]
 position = Vector2(491.00012, 647)
 scale = Vector2(2.6250033, 5.938776)
-texture = ExtResource("6_2d3g4")
+texture = ExtResource("7_rjqkl")
 
 [node name="Columna8" type="Sprite2D" parent="sprites/decoraciones" index="4" unique_id=897306809]
 position = Vector2(635, 646)
 scale = Vector2(2.6250033, 5.938776)
-texture = ExtResource("6_2d3g4")
+texture = ExtResource("7_rjqkl")
 
 [node name="Columna9" type="Sprite2D" parent="sprites/decoraciones" index="5" unique_id=847698029]
 position = Vector2(892, 648)
 scale = Vector2(2.6250033, 5.938776)
-texture = ExtResource("6_2d3g4")
+texture = ExtResource("7_rjqkl")
 
 [node name="Columna10" type="Sprite2D" parent="sprites/decoraciones" index="6" unique_id=1245421020]
 position = Vector2(1123, 645)
 scale = Vector2(2.6250033, 5.938776)
-texture = ExtResource("6_2d3g4")
+texture = ExtResource("7_rjqkl")
 
 [node name="Columna11" type="Sprite2D" parent="sprites/decoraciones" index="7" unique_id=489336467]
 position = Vector2(1628.0001, 649)
 scale = Vector2(2.6250033, 5.938776)
-texture = ExtResource("6_2d3g4")
+texture = ExtResource("7_rjqkl")
 
 [node name="Columna12" type="Sprite2D" parent="sprites/decoraciones" index="8" unique_id=193250332]
 position = Vector2(1494, 644)
 scale = Vector2(2.6250033, 5.938776)
-texture = ExtResource("6_2d3g4")
+texture = ExtResource("7_rjqkl")
 
 [node name="Columna13" type="Sprite2D" parent="sprites/decoraciones" index="9" unique_id=1379437520]
 position = Vector2(1937.0001, 646)
 scale = Vector2(2.6250033, 5.938776)
-texture = ExtResource("6_2d3g4")
+texture = ExtResource("7_rjqkl")
 
 [node name="Columna2" type="Sprite2D" parent="sprites/decoraciones" index="10" unique_id=1321627931]
 z_index = 6
 position = Vector2(1229, 645.5)
 scale = Vector2(2.9166667, 5.9795914)
-texture = ExtResource("6_2d3g4")
+texture = ExtResource("7_rjqkl")
 
 [node name="Columna3" type="Sprite2D" parent="sprites/decoraciones" index="11" unique_id=641392171]
 z_index = 6
 position = Vector2(998, 643.5)
 scale = Vector2(2.9166667, 6.0612245)
-texture = ExtResource("6_2d3g4")
+texture = ExtResource("7_rjqkl")
 
 [node name="Columna4" type="Sprite2D" parent="sprites/decoraciones" index="12" unique_id=645110659]
 z_index = 6
 position = Vector2(776.00006, 645.81256)
 scale = Vector2(2.9166667, 5.910716)
-texture = ExtResource("6_2d3g4")
+texture = ExtResource("7_rjqkl")
 
 [node name="Columna5" type="Sprite2D" parent="sprites/decoraciones" index="13" unique_id=475646144]
 z_index = 6
 position = Vector2(213.00002, 646.31256)
 scale = Vector2(2.9166667, 5.890307)
-texture = ExtResource("6_2d3g4")
+texture = ExtResource("7_rjqkl")
 
 [node name="Columna14" type="Sprite2D" parent="sprites/decoraciones" index="14" unique_id=1309217388]
 z_index = 6
 position = Vector2(72.00002, 647.00006)
 scale = Vector2(2.9166667, 5.890307)
-texture = ExtResource("6_2d3g4")
+texture = ExtResource("7_rjqkl")
 
 [node name="estatuas" type="Node2D" parent="sprites/decoraciones" index="15" unique_id=734756138]
 
@@ -3682,79 +3682,79 @@ texture = ExtResource("6_2d3g4")
 z_index = 2
 position = Vector2(1299, 675)
 scale = Vector2(5.868419, 7.4722223)
-texture = ExtResource("7_kr7je")
+texture = ExtResource("8_fs4d3")
 
 [node name="Caballero2" type="Sprite2D" parent="sprites/decoraciones" index="17" unique_id=1306734304]
 z_index = 2
 position = Vector2(1435, 709.99994)
 scale = Vector2(4, 5.093)
-texture = ExtResource("7_kr7je")
+texture = ExtResource("8_fs4d3")
 
 [node name="Caballero3" type="Sprite2D" parent="sprites/decoraciones" index="18" unique_id=1361541746]
 z_index = 2
 position = Vector2(1177, 710.99994)
 scale = Vector2(4, 5.093)
-texture = ExtResource("7_kr7je")
+texture = ExtResource("8_fs4d3")
 
 [node name="Caballero4" type="Sprite2D" parent="sprites/decoraciones" index="19" unique_id=1649665043]
 z_index = 2
 position = Vector2(1066, 710.99994)
 scale = Vector2(4, 5.093)
-texture = ExtResource("7_kr7je")
+texture = ExtResource("8_fs4d3")
 
 [node name="Caballero5" type="Sprite2D" parent="sprites/decoraciones" index="20" unique_id=503740016]
 z_index = 2
 position = Vector2(947, 710.99994)
 scale = Vector2(4, 5.093)
-texture = ExtResource("7_kr7je")
+texture = ExtResource("8_fs4d3")
 
 [node name="Caballero6" type="Sprite2D" parent="sprites/decoraciones" index="21" unique_id=144812413]
 z_index = 2
 position = Vector2(843, 709.99994)
 scale = Vector2(4, 5.093)
-texture = ExtResource("7_kr7je")
+texture = ExtResource("8_fs4d3")
 
 [node name="Caballero7" type="Sprite2D" parent="sprites/decoraciones" index="22" unique_id=2139719850]
 z_index = 2
 position = Vector2(710, 709.99994)
 scale = Vector2(4, 5.093)
-texture = ExtResource("7_kr7je")
+texture = ExtResource("8_fs4d3")
 
 [node name="Caballero8" type="Sprite2D" parent="sprites/decoraciones" index="23" unique_id=596405984]
 z_index = 2
 position = Vector2(563, 709.00006)
 scale = Vector2(4, 5.093)
-texture = ExtResource("7_kr7je")
+texture = ExtResource("8_fs4d3")
 
 [node name="Caballero9" type="Sprite2D" parent="sprites/decoraciones" index="24" unique_id=1189251664]
 z_index = 2
 position = Vector2(411, 709.00006)
 scale = Vector2(4, 5.093)
-texture = ExtResource("7_kr7je")
+texture = ExtResource("8_fs4d3")
 
 [node name="Caballero10" type="Sprite2D" parent="sprites/decoraciones" index="25" unique_id=1775986093]
 z_index = 2
 position = Vector2(281, 709.99994)
 scale = Vector2(4, 5.093)
-texture = ExtResource("7_kr7je")
+texture = ExtResource("8_fs4d3")
 
 [node name="Caballero11" type="Sprite2D" parent="sprites/decoraciones" index="26" unique_id=1929544707]
 z_index = 2
 position = Vector2(158, 706.99994)
 scale = Vector2(4, 5.093)
-texture = ExtResource("7_kr7je")
+texture = ExtResource("8_fs4d3")
 
 [node name="Caballero12" type="Sprite2D" parent="sprites/decoraciones" index="27" unique_id=504003670]
 z_index = 2
 position = Vector2(37, 711.00006)
 scale = Vector2(4, 5.093)
-texture = ExtResource("7_kr7je")
+texture = ExtResource("8_fs4d3")
 
 [node name="Caballero13" type="Sprite2D" parent="sprites/decoraciones" index="28" unique_id=11152647]
 z_index = 2
 position = Vector2(1571, 707.99994)
 scale = Vector2(4, 5.093)
-texture = ExtResource("7_kr7je")
+texture = ExtResource("8_fs4d3")
 
 [node name="ventana_para_ver_afuera" type="Node2D" parent="sprites" parent_id_path=PackedInt32Array(1668785259) index="1" unique_id=438258367]
 z_index = -9
@@ -3762,62 +3762,62 @@ z_index = -9
 [node name="Ventana" type="Sprite2D" parent="sprites" parent_id_path=PackedInt32Array(1668785259) index="2" unique_id=1341150974]
 position = Vector2(565, 590)
 scale = Vector2(3.6810343, 2.530488)
-texture = ExtResource("8_hn0ty")
+texture = ExtResource("9_7vxoj")
 
 [node name="Ventana4" type="Sprite2D" parent="sprites" parent_id_path=PackedInt32Array(1668785259) index="3" unique_id=789178931]
 position = Vector2(141, 588.00006)
 scale = Vector2(3.6810343, 2.530488)
-texture = ExtResource("8_hn0ty")
+texture = ExtResource("9_7vxoj")
 
 [node name="Ventana5" type="Sprite2D" parent="sprites" parent_id_path=PackedInt32Array(1668785259) index="4" unique_id=1704609704]
 position = Vector2(836, 588.00006)
 scale = Vector2(3.6810343, 2.530488)
-texture = ExtResource("8_hn0ty")
+texture = ExtResource("9_7vxoj")
 
 [node name="Ventana6" type="Sprite2D" parent="sprites" parent_id_path=PackedInt32Array(1668785259) index="5" unique_id=1282927070]
 position = Vector2(1062, 591)
 scale = Vector2(3.6810343, 2.530488)
-texture = ExtResource("8_hn0ty")
+texture = ExtResource("9_7vxoj")
 
 [node name="Ventana7" type="Sprite2D" parent="sprites" parent_id_path=PackedInt32Array(1668785259) index="6" unique_id=293310658]
 position = Vector2(1428, 591.00006)
 scale = Vector2(3.6810343, 2.530488)
-texture = ExtResource("8_hn0ty")
+texture = ExtResource("9_7vxoj")
 
 [node name="Ventana2" type="Sprite2D" parent="sprites" parent_id_path=PackedInt32Array(1668785259) index="7" unique_id=1160173674]
 position = Vector2(709, 590.00006)
 scale = Vector2(3.6810343, 2.530488)
-texture = ExtResource("8_hn0ty")
+texture = ExtResource("9_7vxoj")
 
 [node name="Ventana3" type="Sprite2D" parent="sprites" parent_id_path=PackedInt32Array(1668785259) index="8" unique_id=535288382]
 position = Vector2(387, 588.00006)
 scale = Vector2(3.6810343, 2.530488)
-texture = ExtResource("8_hn0ty")
+texture = ExtResource("9_7vxoj")
 
 [node name="enemigos" parent="." index="5" unique_id=542734384]
 z_index = 9
 
-[node name="ImpMagico" parent="enemigos" index="0" unique_id=415737271 instance=ExtResource("10_whnro")]
+[node name="ImpMagico" parent="enemigos" index="0" unique_id=415737271 instance=ExtResource("10_ei405")]
 z_index = 5
 position = Vector2(623, 719)
 
-[node name="ImpMagico2" parent="enemigos" index="1" unique_id=305313399 instance=ExtResource("10_whnro")]
+[node name="ImpMagico2" parent="enemigos" index="1" unique_id=305313399 instance=ExtResource("10_ei405")]
 position = Vector2(925.99994, 704.99994)
 
-[node name="ImpMagico3" parent="enemigos" index="2" unique_id=978215019 instance=ExtResource("10_whnro")]
+[node name="ImpMagico3" parent="enemigos" index="2" unique_id=978215019 instance=ExtResource("10_ei405")]
 position = Vector2(1265.9999, 697.99994)
 
-[node name="ImpMagico4" parent="enemigos" index="3" unique_id=853321984 instance=ExtResource("10_whnro")]
+[node name="ImpMagico4" parent="enemigos" index="3" unique_id=853321984 instance=ExtResource("10_ei405")]
 position = Vector2(1463.0001, 701)
 
 [node name="Cuadro" type="Sprite2D" parent="." index="6" unique_id=1199885055]
 position = Vector2(1732, 696)
 scale = Vector2(2.5384614, 1.8387095)
-texture = ExtResource("9_05o6y")
+texture = ExtResource("11_e8dv2")
 
 [node name="puerta_hacia_prueba" type="Area2D" parent="transaccion" parent_id_path=PackedInt32Array(217721086) index="0" unique_id=1758099965]
 position = Vector2(1972, 502)
-script = ExtResource("11_xosji")
+script = ExtResource("12_2nhjh")
 next_scene_path = "uid://ktdqsveb0ugm"
 destination_door_id = "prueba_xdw"
 
@@ -3831,6 +3831,6 @@ tile_set = SubResource("TileSet_714tv")
 [node name="Puerta" type="Sprite2D" parent="." index="8" unique_id=1221885967]
 position = Vector2(1945, 713)
 scale = Vector2(3.029413, 3.5697675)
-texture = ExtResource("12_tfm6y")
+texture = ExtResource("13_bjha6")
 
 [connection signal="body_entered" from="transaccion/puerta_hacia_prueba" to="transaccion/puerta_hacia_prueba" method="_on_body_entered"]

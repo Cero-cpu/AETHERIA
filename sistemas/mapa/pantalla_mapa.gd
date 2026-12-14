@@ -4,11 +4,13 @@ extends Control
 ## Teclas: acción "mapa" (M, Tab) alterna; ui_cancel / Esc cierra. En Android, «atrás» abre o cierra.
 
 const ZonaSegura := preload("res://sistemas/ui_tema/zona_segura.gd")
+const ESQUINA: Texture2D = preload("res://assets/ui/mapa/esquina_marco.png")
 const COLOR_TEXTO := Color(0.95, 0.93, 1.0)
 const COLOR_DORADO := Color(0.96, 0.8, 0.38)
 
 var _lienzo: Control
 var _lbl_sala: Label
+var _lbl_info: Label
 var _zona: Control
 var _botones_ocultos := false
 var _pulso := 0.0
@@ -19,6 +21,7 @@ var _lbl_sel: Label
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	visible = false
@@ -29,11 +32,12 @@ func _ready() -> void:
 	ZonaSegura.vincular(_zona)
 	_lienzo = Control.new()
 	_lienzo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_lienzo.offset_top = 70
+	_lienzo.offset_top = 92
 	_lienzo.offset_bottom = -64
 	_lienzo.offset_left = 16
 	_lienzo.offset_right = -16
 	_lienzo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_lienzo.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_lienzo.draw.connect(_dibujar_lienzo)
 	_zona.add_child(_lienzo)
 	_lbl_sala = Label.new()
@@ -46,6 +50,16 @@ func _ready() -> void:
 	_lbl_sala.add_theme_color_override("font_color", COLOR_DORADO)
 	_lbl_sala.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_zona.add_child(_lbl_sala)
+	_lbl_info = Label.new()
+	_lbl_info.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	_lbl_info.offset_top = 54
+	_lbl_info.offset_left = 90
+	_lbl_info.offset_right = -90
+	_lbl_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_lbl_info.add_theme_font_size_override("font_size", 17)
+	_lbl_info.add_theme_color_override("font_color", Color(0.75, 0.72, 0.9))
+	_lbl_info.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_zona.add_child(_lbl_info)
 	var cerrar_b := Button.new()
 	cerrar_b.text = "Cerrar"
 	cerrar_b.custom_minimum_size = Vector2(110, 64)
@@ -61,8 +75,8 @@ func _ready() -> void:
 	_zona.add_child(_crear_leyenda())
 	_lbl_sel = Label.new()
 	_lbl_sel.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_lbl_sel.offset_top = -152
-	_lbl_sel.offset_bottom = -118
+	_lbl_sel.offset_top = -168
+	_lbl_sel.offset_bottom = -134
 	_lbl_sel.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_lbl_sel.add_theme_font_size_override("font_size", 20)
 	_lbl_sel.add_theme_color_override("font_color", COLOR_DORADO)
@@ -74,8 +88,8 @@ func _ready() -> void:
 	_btn_viajar.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_btn_viajar.offset_left = -100
 	_btn_viajar.offset_right = 100
-	_btn_viajar.offset_top = -108
-	_btn_viajar.offset_bottom = -52
+	_btn_viajar.offset_top = -128
+	_btn_viajar.offset_bottom = -72
 	_btn_viajar.focus_mode = Control.FOCUS_NONE
 	_btn_viajar.add_theme_font_size_override("font_size", 22)
 	_btn_viajar.visible = false
@@ -83,16 +97,36 @@ func _ready() -> void:
 	_zona.add_child(_btn_viajar)
 
 func _crear_leyenda() -> Control:
-	var l := Label.new()
-	l.text = "Dorado: sala actual   Teal: puertas   Rombo dorado: toca para viajar   Punteado ?: sin explorar   Punto blanco: tú"
-	l.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	l.offset_top = -48
-	l.offset_bottom = -12
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.add_theme_font_size_override("font_size", 16)
-	l.add_theme_color_override("font_color", Color(0.75, 0.72, 0.9))
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return l
+	# Fila con saltos de línea: en pantallas estrechas pasa a dos líneas en vez de cortarse.
+	var flujo := HFlowContainer.new()
+	flujo.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	flujo.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	flujo.offset_left = 24
+	flujo.offset_right = -24
+	flujo.offset_top = -62
+	flujo.offset_bottom = -10
+	flujo.alignment = FlowContainer.ALIGNMENT_CENTER
+	flujo.add_theme_constant_override("h_separation", 18)
+	flujo.add_theme_constant_override("v_separation", 2)
+	flujo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for e in [["actual", "Sala actual"], ["puerta", "Puerta"], ["guardado", "Guardado (toca para viajar)"], ["tienda", "Tienda"], ["jefe", "Jefe"], ["inexplorado", "Sin explorar"], ["jugador", "Tú"]]:
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 5)
+		h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var chip := Control.new()
+		chip.custom_minimum_size = Vector2(20, 20)
+		chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var tipo: String = e[0]
+		chip.draw.connect(func(): DibujoMapa.icono_leyenda(chip, tipo))
+		h.add_child(chip)
+		var l := Label.new()
+		l.text = e[1]
+		l.add_theme_font_size_override("font_size", 15)
+		l.add_theme_color_override("font_color", Color(0.75, 0.72, 0.9))
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		h.add_child(l)
+		flujo.add_child(h)
+	return flujo
 
 func esta_abierta() -> bool:
 	return visible
@@ -177,10 +211,27 @@ func _viajar() -> void:
 	var destino := _sel
 	cerrar()
 	Audio.sfx("puerta_abrir")
-	SceneManager.change_scene(ruta, destino)
+	SceneManager.change_scene(ruta, destino, false, "iris")
 
 func _actualizar_titulo() -> void:
 	_lbl_sala.text = Mundo.nombre_sala(Mundo.sala_actual) if Mundo.sala_actual != "" else "Mapa"
+	_lbl_info.text = _resumen()
+
+## «Salas 3/5 · Guardados 2/6 · Umbravia 3/3 · Lumenar 0/2»
+func _resumen() -> String:
+	var partes: Array[String] = []
+	partes.append("Salas %d/%d" % [_contar_visitadas(DatosMapa.salas().keys()), DatosMapa.salas().size()])
+	partes.append("Guardados %d/%d" % [Mundo.checkpoints_activados.size(), DatosMapa.cargar().get("checkpoints", []).size()])
+	for z in DatosMapa.zonas():
+		partes.append("%s %d/%d" % [z.nombre, _contar_visitadas(z.salas), z.salas.size()])
+	return "  ·  ".join(partes)
+
+func _contar_visitadas(ids: Array) -> int:
+	var n := 0
+	for id in ids:
+		if Mundo.visitadas.has(id):
+			n += 1
+	return n
 
 func _process(delta: float) -> void:
 	if visible:
@@ -208,7 +259,19 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		alternar()
 
+## Esquinas ornamentales del marco (Gothic Pixel UI recoloreado), espejadas en las 4 esquinas.
+func _esquinas() -> void:
+	var w := _lienzo.size.x
+	var h := _lienzo.size.y
+	for e in [[Vector2(-2, -2), Vector2(2, 2)], [Vector2(w + 2, -2), Vector2(-2, 2)], [Vector2(-2, h + 2), Vector2(2, -2)], [Vector2(w + 2, h + 2), Vector2(-2, -2)]]:
+		_lienzo.draw_set_transform(e[0], 0.0, e[1])
+		_lienzo.draw_texture(ESQUINA, Vector2.ZERO)
+	_lienzo.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
 func _dibujar_lienzo() -> void:
+	# Marco de la mesa de mapa (panel de 9 trozos) y esquinas ornamentales
+	DibujoMapa.panel(_lienzo, "panel_hundido", Rect2(Vector2.ZERO, _lienzo.size), 2)
+	_esquinas()
 	var datos := DatosMapa.cargar()
 	if datos.is_empty():
 		return
@@ -235,7 +298,8 @@ func _dibujar_lienzo() -> void:
 	var origen := area.get_center() - caja.get_center() * k
 	var xf := Transform2D(0.0, Vector2(k, k), 0.0, origen)
 	_xf = xf
-	DibujoMapa.dibujar(_lienzo, xf, {"cp_tam": 10.0, "cp_sel": _sel, "pulso": _pulso, "fuente": ThemeDB.fallback_font, "tam_fuente": 20, "etiquetas": true, "ancho_vista": _lienzo.size.x})
+	DibujoMapa.dibujar(_lienzo, xf, {"cp_tam": 10.0, "cp_sel": _sel, "pulso": _pulso, "fuente": DibujoMapa.FUENTE, "tam_fuente": 20, "etiquetas": true, "ui_x": 2, "ancho_vista": _lienzo.size.x})
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), Color(0.03, 0.02, 0.09, 0.96), true)
+	# Fondo opaco (sprite liso): no deja ver el HUD de debajo.
+	DibujoMapa.panel(self, "panel_interior", Rect2(Vector2.ZERO, size).grow(12.0), 2)   # el borde queda fuera de pantalla

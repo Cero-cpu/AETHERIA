@@ -40,6 +40,16 @@ var material_hit: ShaderMaterial
 var tween_deformacion: Tween = null
 var esta_stunned: bool = false
 var estado_pre_stun: Estado = Estado.PATRULLA
+## Huida guionizada (p. ej. la criatura de los ruidos de e2): corre en una direccion, ignora al jugador y no daña.
+var huyendo: bool = false
+var _dir_huida: float = 1.0
+var _vel_huida: float = 240.0
+## Anti-atasco en persecucion: si una pared/abismo le cierra el paso mas de TIEMPO_BLOQUEO_MAX s deja de
+## perseguir (T_IGNORAR s) y patrulla en lugar de quedarse empujando contra el obstaculo.
+const TIEMPO_BLOQUEO_MAX := 0.8
+const T_IGNORAR := 3.0
+var _t_bloqueo: float = 0.0
+var _t_ignorar: float = 0.0
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var detector_suelo: RayCast2D = $DetectorSuelo
@@ -101,6 +111,12 @@ func _physics_process(delta: float) -> void:
 		var mult_gravedad = 1.25 if velocity.y > 0.0 else 1.0
 		velocity.y += gravedad * mult_gravedad * delta
 
+	if huyendo:
+		_procesar_huida(delta)
+		move_and_slide()
+		_actualizar_orientacion_y_animacion()
+		return
+
 	# Procesar según estado
 	match estado_actual:
 		Estado.PATRULLA:
@@ -113,7 +129,32 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_actualizar_orientacion_y_animacion()
 
+## Huida guionizada: corre hacia `dir` (+1 derecha / -1 izquierda) y salta lo que le cierre el paso.
+func huir(dir: float, vel: float = 240.0) -> void:
+	if estado_actual == Estado.MUERTO:
+		return
+	huyendo = true
+	_dir_huida = signf(dir) if dir != 0.0 else 1.0
+	_vel_huida = vel
+	direccion_movimiento = _dir_huida
+	objetivo_jugador = null
+	estado_actual = Estado.PATRULLA
+	_actualizar_raycasts()
+	if hitbox:
+		hitbox.set_deferred("monitoring", false)
+
+func _procesar_huida(delta: float) -> void:
+	velocity.x = move_toward(velocity.x, _dir_huida * _vel_huida, aceleracion * 2.0 * delta)
+	if is_on_floor() and is_on_wall():
+		velocity.y = -380.0
+
 func _procesar_patrulla(delta: float) -> void:
+	if _t_ignorar > 0.0:
+		_t_ignorar -= delta
+	elif objetivo_jugador and is_instance_valid(objetivo_jugador) and not esta_parado:
+		estado_actual = Estado.PERSECUCION   # el jugador sigue en rango y ya paso el castigo
+		_t_bloqueo = 0.0
+		return
 	if esta_parado:
 		velocity.x = move_toward(velocity.x, 0.0, friccion * delta)
 		timer_espera -= delta
@@ -147,8 +188,20 @@ func _procesar_persecucion(delta: float) -> void:
 
 	# Evitar caer de plataformas durante persecución si no hay suelo adelante
 	var hay_suelo = detector_suelo.is_colliding() if detector_suelo else true
+	var hay_pared = (detector_pared.is_colliding() if detector_pared else false) or is_on_wall()
 	var vel_objetivo = (direccion_movimiento * velocidad_persecucion) if hay_suelo else 0.0
 	velocity.x = move_toward(velocity.x, vel_objetivo, aceleracion * delta)
+	# Bloqueado (pared u abismo) y el jugador no esta al alcance: se rinde un rato y patrulla
+	if (hay_pared or not hay_suelo) and abs(diff_x) > 40.0:
+		_t_bloqueo += delta
+		if _t_bloqueo >= TIEMPO_BLOQUEO_MAX:
+			_t_bloqueo = 0.0
+			_t_ignorar = T_IGNORAR
+			estado_actual = Estado.PATRULLA
+			direccion_movimiento *= -1.0
+			_actualizar_raycasts()
+	else:
+		_t_bloqueo = 0.0
 
 func _procesar_herido(delta: float) -> void:
 	# Fricción de aire/suelo tras recibir golpe
@@ -167,6 +220,11 @@ func _actualizar_raycasts() -> void:
 		detector_suelo.position.x = abs(detector_suelo.position.x) * direccion_movimiento
 	if detector_pared:
 		detector_pared.target_position.x = abs(detector_pared.target_position.x) * direccion_movimiento
+	# sin esto el raycast devuelve el resultado del frame anterior y el goblin vuelve a girar hacia la pared
+	if detector_suelo:
+		detector_suelo.force_raycast_update()
+	if detector_pared:
+		detector_pared.force_raycast_update()
 
 func recibir_dano(cantidad: float, origen_impacto: Vector2 = Vector2.ZERO) -> void:
 	if estado_actual == Estado.MUERTO:

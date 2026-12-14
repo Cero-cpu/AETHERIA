@@ -1,0 +1,30 @@
+{
+	"scene_characters": [
+		{
+			"id": "Vespera",
+			"slot": 2
+		}
+	],
+	"lines": [
+		{
+			"speaker_id": "automata",
+			"expression": "normal",
+			"text": "Antes éramos muchos. Patrullábamos las calles con un farol y una hoja de engranaje cada uno."
+		},
+		{
+			"speaker_id": "Vespera",
+			"expression": "seria",
+			"text": "¿Qué pasó con los demás?"
+		},
+		{
+			"speaker_id": "automata",
+			"expression": "normal",
+			"text": "Se fueron apagando uno a uno. Dicen que el Velo gasta la cuerda de todo lo que protege."
+		},
+		{
+			"speaker_id": "Vespera",
+			"expression": "incomoda",
+			"text": "Eso no suena nada tranquilizador."
+		}
+	]
+}

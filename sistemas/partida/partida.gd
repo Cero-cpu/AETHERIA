@@ -67,12 +67,12 @@ func nueva_partida() -> void:
 	checkpoint = {"sala": ini, "spawn": "inicio"}
 	posicion = {"sala": ini, "spawn": "inicio"}
 	EstadoJuego.guardar_instantanea()
-	SceneManager.change_scene(Mundo.ruta_de(ini), "inicio")
+	SceneManager.change_scene(Mundo.ruta_de(ini), "inicio", false, "fundido")
 
 func continuar() -> bool:
 	if not cargar():
 		return false
-	SceneManager.change_scene(Mundo.ruta_de(posicion.sala), posicion.spawn)
+	SceneManager.change_scene(Mundo.ruta_de(posicion.sala), posicion.spawn, false, "fundido")
 	return true
 
 ## Lee, valida y migra; aplica en EstadoJuego/Mundo/Partida.
@@ -173,7 +173,7 @@ func reaparecer(director: Node) -> void:
 		return
 	EstadoJuego.reintentando = true
 	EstadoJuego.restaurar_instantanea()
-	SceneManager.change_scene(Mundo.ruta_de(cp.sala), cp.spawn)
+	SceneManager.change_scene(Mundo.ruta_de(cp.sala), cp.spawn, false, "fundido")
 
 func _reaparicion_suave(director: Node, pos: Variant) -> void:
 	await SceneManager.fundido(1.0, 0.4)

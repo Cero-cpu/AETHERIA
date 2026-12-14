@@ -1,9 +1,14 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="PackedScene" path="res://sistemas/recoleccion/ingrediente_pickup.tscn" id="1"]
 
-[ext_resource type="Texture2D" path="res://capitulos/cap1/arte/texturas/corriente_cristal.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/cap1/efectos/halo_teal_64.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/cap1/efectos/brote_luz.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/cap1/efectos/halo_dorado_64.png" id="3"]
+[ext_resource type="Script" path="res://capitulos/cap1/jefe/brote_animado.gd" id="4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
 radius = 20.0
@@ -15,7 +20,7 @@ blend_mode = 1
 collision_mask = 3
 id = "corriente"
 radio_iman = 70.0
-textura = ExtResource("2")
+textura = SubResource("AtlasTexture_1")
 
 [node name="Halo" type="Sprite2D" parent="." index="0"]
 material = SubResource("CanvasItemMaterial_1")
@@ -27,3 +32,6 @@ texture = ExtResource("3")
 
 [node name="CollisionShape2D" parent="." index="2"]
 shape = SubResource("CircleShape2D_1")
+
+[node name="Animador" type="Node" parent="." index="3"]
+script = ExtResource("4")

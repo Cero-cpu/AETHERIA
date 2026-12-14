@@ -1,6 +1,6 @@
 extends Node
 ## Capturas del minimapa y de la pantalla de mapa (con ventana, no headless).
-## godot --path . res://capitulos/cap1/pruebas/captura_mapa.tscn --resolution 1152x648 -- <ancho_base> <alto_base> <etiqueta> [notch]
+## godot --path . res://capitulos/cap1/pruebas/captura_mapa.tscn --resolution 1152x648 -- <ancho_base> <alto_base> <etiqueta> [notch|todo]
 ## Guarda <dir>/minimapa_e2_<etiqueta>.png y mapa_e2_<etiqueta>.png (dir = user://capturas o la ruta en CAPTURAS_DIR).
 
 const E2 := "res://capitulos/cap1/escenas/c1_e2_sendero.tscn"
@@ -37,6 +37,11 @@ func _correr() -> void:
 	await SceneManager.escena_lista
 	Mundo.visitadas["c1_e3_bosque_marchito"] = true
 	Mundo.checkpoints_activados["cp_e2_entrada"] = "c1_e2_sendero"
+	if a.size() > 3 and a[3] == "todo":   # todas las salas descubiertas y guardados activos
+		for sid in DatosMapa.salas():
+			Mundo.visitadas[sid] = true
+		for cp in DatosMapa.cargar().get("checkpoints", []):
+			Mundo.checkpoints_activados[cp.id] = cp.sala
 	Mundo.descubrimiento_cambiado.emit()
 	await get_tree().create_timer(1.0).timeout
 	DialogueManager.is_active = false

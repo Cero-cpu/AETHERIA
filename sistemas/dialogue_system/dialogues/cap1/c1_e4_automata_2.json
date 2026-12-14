@@ -1,0 +1,30 @@
+{
+	"scene_characters": [
+		{
+			"id": "Vespera",
+			"slot": 2
+		}
+	],
+	"lines": [
+		{
+			"speaker_id": "automata",
+			"expression": "normal",
+			"text": "¿Ves esta hoja? La encontré caída junto al sendero del bosque. Llevo meses sin soltarla."
+		},
+		{
+			"speaker_id": "Vespera",
+			"expression": "pensativa",
+			"text": "¿Y por qué la guardas?"
+		},
+		{
+			"speaker_id": "automata",
+			"expression": "normal",
+			"text": "Mis engranajes cuentan horas, pero nadie me enseñó a contar cosas bonitas. Esta es la primera."
+		},
+		{
+			"speaker_id": "Vespera",
+			"expression": "sonriente",
+			"text": "Entonces cuídala bien. Es un buen comienzo."
+		}
+	]
+}

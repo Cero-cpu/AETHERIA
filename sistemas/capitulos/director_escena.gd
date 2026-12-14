@@ -13,6 +13,10 @@ var jugador: PersonajeBase
 var sala_id := ""
 ## true mientras corre el guion de primera vez.
 var en_secuencia := false
+## true mientras hay barras de cine (lo marca cine()); el rótulo de zona espera a que acabe.
+var en_cine := false
+## Falso en salas que ya traen su propio título (p. ej. la cabaña, que muestra la tarjeta de capítulo).
+var anunciar_zona := true
 
 ## Perezoso: vale antes de super._ready().
 func get_sala_id() -> String:
@@ -52,6 +56,7 @@ func _habilidades_efectivas() -> Array[String]:
 
 func _ready() -> void:
 	jugador = get_tree().get_first_node_in_group("player") as PersonajeBase
+	var zona_nueva := _zona_sin_visitar()   # antes de que preparar_sala marque la sala como visitada
 	Mundo.preparar_sala(get_parent(), self)
 	DialogueManager.event_triggered.connect(_on_evento)
 	if jugador:
@@ -66,6 +71,8 @@ func _ready() -> void:
 	_aplicar_audio()
 	bloquear_conexiones(bloquear_atras_hasta_completar and not completa())
 	en_secuencia = not completa()
+	if zona_nueva != "" and anunciar_zona:
+		_anunciar_zona(zona_nueva)
 	await secuencia()
 	en_secuencia = false
 
@@ -86,10 +93,18 @@ func _ajustar_limite_camara() -> void:
 	if cam:
 		_fijar_limites(cam)
 
-## limit_top debe dejar altura suficiente o Godot centra la camara ignorando limit_bottom.
+## Interiores (p. ej. la cabaña): la cámara no puede mostrar nada fuera de los tilemaps. El límite superior queda en el borde
+## del tilemap y camara_base sube el zoom si la vista (pantallas anchas) no cabe. Lo activa la subclase en su _init().
+var encerrar_camara := false
+
+## Por defecto, limit_top debe dejar altura suficiente o Godot centra la cámara ignorando limit_bottom.
 func _fijar_limites(cam: Camera2D) -> void:
 	cam.limit_bottom = int(limite_inferior_camara)
-	cam.limit_top = mini(cam.limit_top, cam.limit_bottom - 1000)
+	if encerrar_camara:
+		if "ajustar_zoom_a_limites" in cam:
+			cam.set("ajustar_zoom_a_limites", true)
+	else:
+		cam.limit_top = mini(cam.limit_top, cam.limit_bottom - 1000)
 
 func _aplicar_zoom() -> void:
 	var cam := jugador.get_node_or_null("Camera2D") as Camera2D
@@ -130,7 +145,28 @@ func esperar(s: float) -> void:
 		return
 	await get_tree().create_timer(s).timeout
 
+## Nombre de la zona de esta sala si nunca se ha entrado en ninguna de sus salas ("" si no es nueva).
+func _zona_sin_visitar() -> String:
+	var z := DatosMapa.zona_de(get_sala_id())
+	if z.is_empty():
+		return ""
+	for id in z.get("salas", []):
+		if Mundo.visitadas.has(id):
+			return ""
+	return str(z.get("nombre", ""))
+
+## Muestra el rótulo de zona cuando no hay diálogo, cine ni cambio de escena en curso.
+func _anunciar_zona(nombre: String) -> void:
+	await esperar(1.2)
+	var espera := 0.0
+	while is_inside_tree() and espera < 30.0 and (DialogueManager.is_active or en_cine or SceneManager.cambiando):
+		await esperar(0.3)
+		espera += 0.3
+	if is_inside_tree() and not DialogueManager.is_active and not en_cine:
+		TituloCine.zona(nombre)
+
 func cine(activo: bool) -> void:
+	en_cine = activo
 	if jugador:
 		jugador.entrada_bloqueada = activo
 		if not activo:
@@ -163,7 +199,7 @@ func objetivo_ok() -> void:
 	Hud.completar_objetivo()
 
 func ir_a(ruta: String) -> void:
-	SceneManager.change_scene(ruta, "inicio")
+	SceneManager.change_scene(ruta, "inicio", false, "fundido")
 
 func _on_muerte() -> void:
 	await esperar(1.5)

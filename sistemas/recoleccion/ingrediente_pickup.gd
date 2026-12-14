@@ -6,15 +6,15 @@ const NOMBRES := {
 	"mandragora": "Raíz de mandrágora",
 	"musgo_lunar": "Musgo lunar",
 	"esencia_plateada": "Esencia plateada",
-	"corriente": "Corriente",
+	"corriente": "Luz de Lumenar",
 }
 const TEXTURAS := {
 	"mandragora": "res://assets/cap1/bosque/planta.png",
 	"musgo_lunar": "res://assets/cap1/bosque/hongo_luminoso.png",
 	"esencia_plateada": "res://assets/cap1/efectos/halo_violeta_64.png",
-	"corriente": "res://assets/cap1/efectos/halo_teal_64.png",
+	"corriente": "res://assets/cap1/efectos/halo_dorado_64.png",
 }
-const ALTURA_MAX := 36.0
+const ALTURA_MAX := 18.0
 
 @export var id := "mandragora"
 @export var cantidad := 1

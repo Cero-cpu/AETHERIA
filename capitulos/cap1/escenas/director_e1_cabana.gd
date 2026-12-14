@@ -23,6 +23,20 @@ var _tween_silla: Tween
 @onready var _bloqueo: StaticBody2D = _escena.get_node("Salida/BloqueoSalida")
 @onready var _retroceso: Marker2D = _escena.get_node("Salida/RetrocesoPuerta")
 
+func _init() -> void:
+	anunciar_zona = false    # la cabaña abre con la tarjeta de capítulo
+	encerrar_camara = true   # interior: no se ve nada fuera de las paredes y el techo
+
+## El límite superior de la cámara es el techo (capa "Techo"), no la fila de tiles sueltos que haya encima:
+## si no, al saltar se ve una franja de vacío sobre el tejado.
+func _fijar_limites(cam: Camera2D) -> void:
+	super(cam)
+	var techo := get_node_or_null("%Techo") as TileMapLayer
+	if techo == null:
+		techo = get_tree().root.find_child("Techo", true, false) as TileMapLayer
+	if techo != null and not techo.get_used_cells().is_empty():
+		cam.limit_top = int(techo.get_used_rect().position.y * techo.tile_set.tile_size.y)
+
 func _ready() -> void:
 	# El reinicio de progreso vive ahora en Partida.nueva_partida() (el menú), no al entrar aquí.
 	_negro.color.a = 0.0 if completa() else 1.0
@@ -49,6 +63,8 @@ func secuencia() -> void:
 	await esperar(0.8)
 	if not is_inside_tree(): return
 	await dialogo(DLG + "c1_e1_vo.json")
+	if not is_inside_tree(): return
+	await TituloCine.capitulo(1, "El despertar del Velo").terminado   # tarjeta de capítulo sobre el negro
 	if not is_inside_tree(): return
 	var t := create_tween()
 	t.tween_property(_negro, "color:a", 0.0, 1.8)

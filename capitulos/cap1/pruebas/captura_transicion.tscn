@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://capitulos/cap1/pruebas/captura_transicion.gd" id="1"]
+
+[node name="CapturaTransicion" type="Node"]
+script = ExtResource("1")

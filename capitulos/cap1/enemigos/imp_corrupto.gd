@@ -12,6 +12,7 @@ func _ready() -> void:
 		"intensidad": intensidad_venas,
 		"desaturacion": desaturacion,
 		"escala_vena": 0.09,
+		"escala_cristal": 0.3,
 		"grosor_vena": 0.05,
 		"oscurecer_ojos": 0.0,
 		"velocidad_pulso": 2.5,

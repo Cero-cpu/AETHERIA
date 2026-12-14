@@ -72,7 +72,7 @@ func reintentar_escena() -> void:
 	if escena == null or escena.scene_file_path.is_empty():
 		return
 	var spawn: String = SceneManager.current_spawn_door_id
-	SceneManager.change_scene(escena.scene_file_path, spawn if spawn != "" else "inicio")
+	SceneManager.change_scene(escena.scene_file_path, spawn if spawn != "" else "inicio", false, "fundido")
 
 ## Hechos de sala: claves "<sala_id>/<clave>" en `flags`.
 func hecho(sala: String, clave: String) -> bool:

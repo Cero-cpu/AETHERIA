@@ -20,6 +20,9 @@ func _correr() -> void:
 	SceneManager.change_scene(a[0], "inicio")
 	await SceneManager.escena_lista
 	await get_tree().create_timer(1.0).timeout
+	if DialogueManager.is_active:   # diálogos de entrada (p. ej. la cabaña): se saltan para ver la sala
+		DialogueManager.skip_dialogue()
+		await get_tree().create_timer(1.5).timeout
 	DialogueManager.is_active = false
 	var j: PersonajeBase = get_tree().get_first_node_in_group("player")
 	j.entrada_bloqueada = false
@@ -32,7 +35,7 @@ func _correr() -> void:
 		SelloAstral.invocar_en(j.global_position + Vector2(50, 0), true, 4.0)
 	if a.size() > 5 and a[5] == "pausa":
 		Pausa.abrir()
-	await get_tree().create_timer(1.2).timeout
+	await get_tree().create_timer(3.0).timeout   # deja que la cámara alcance al jugador
 	var img := get_viewport().get_texture().get_image()
 	print("captura ", a[3], " ", img.save_png(a[3]))
 	get_tree().quit()

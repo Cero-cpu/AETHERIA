@@ -22,6 +22,8 @@ extends Camera2D
 @export_category("Límites del Mapa")
 @export var tilemap_group: String = "tilemap"
 @export var smoothing_speed_val: float = 6.0
+## Sube el zoom lo necesario para que la vista nunca sea mayor que los tilemaps de la sala (nada de fondo vacío en pantallas anchas).
+@export var ajustar_zoom_a_limites: bool = false   # lo activa el director en interiores
 
 var _jugador: PersonajeBase = null
 var _look_x: float = 0.0
@@ -48,6 +50,7 @@ func _ready() -> void:
 
 	await get_tree().process_frame
 	setup_fixed_limits()
+	_forzar_zoom_minimo()
 	# Sin deslizamiento desde la posición anterior al cargar una zona nueva.
 	reset_smoothing()
 
@@ -63,6 +66,7 @@ func sacudir_px(intensidad: float, dur: float) -> void:
 	_decay = maxf(t / maxf(dur, 0.05), 0.2)
 
 func _physics_process(delta: float) -> void:
+	_forzar_zoom_minimo()
 	# Look-ahead suavizado hacia donde se mueve el personaje.
 	var objetivo := 0.0
 	if look_ahead > 0.0 and is_instance_valid(_jugador) and absf(_jugador.velocity.x) > 20.0:
@@ -76,8 +80,24 @@ func _physics_process(delta: float) -> void:
 		_trauma = maxf(0.0, _trauma - _decay * delta)
 	offset = _limitar_offset(camera_offset + Vector2(roundf(_look_x), 0.0) + sacudida)
 
+## Zoom mínimo con el que la vista cabe dentro de limit_*. 0 si los límites aún no se calcularon.
+func zoom_minimo() -> float:
+	var ancho := float(limit_right - limit_left)
+	var alto := float(limit_bottom - limit_top)
+	if ancho <= 0.0 or alto <= 0.0 or ancho > 1000000.0 or alto > 1000000.0:
+		return 0.0
+	var vista := get_viewport_rect().size
+	return maxf(vista.x / ancho, vista.y / alto)
+
+func _forzar_zoom_minimo() -> void:
+	if not ajustar_zoom_a_limites:
+		return
+	var z := zoom_minimo()
+	if z > 0.0 and zoom.x < z:
+		zoom = Vector2(z, z)
+
 ## Godot aplica `offset` DESPUÉS de los límites: sin esto el look-ahead y el shake enseñarían el vacío en los bordes.
-## Recorta la parte dinámica para que la vista siga dentro de limit_*; la base (camera_offset) nunca se toca.
+## Recorta el offset (base + look-ahead + shake) para que la vista siga dentro de limit_*.
 func _limitar_offset(deseado: Vector2) -> Vector2:
 	var mitad := get_viewport_rect().size / zoom * 0.5
 	var base := get_screen_center_position() - offset   # centro ya limitado, sin offset
@@ -85,9 +105,9 @@ func _limitar_offset(deseado: Vector2) -> Vector2:
 	var hi := Vector2(limit_right - base.x - mitad.x, limit_bottom - base.y - mitad.y)
 	var r := deseado
 	for i in 2:
-		var l := minf(lo[i], camera_offset[i])
-		var h := maxf(hi[i], camera_offset[i])
-		r[i] = camera_offset[i] if l > h else clampf(deseado[i], l, h)
+		# Se limita también la base: si no, en el tope de la sala asoman camera_offset px de vacío.
+		# Solo si la vista es más grande que la zona (l > h) no hay nada que recortar.
+		r[i] = camera_offset[i] if lo[i] > hi[i] else clampf(deseado[i], lo[i], hi[i])
 	return r
 
 func setup_fixed_limits() -> void:

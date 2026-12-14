@@ -16,6 +16,7 @@ func _ready() -> void:
 	custom_minimum_size = TAM
 	size = TAM
 	clip_contents = true
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_timer = Timer.new()
 	_timer.wait_time = 0.1
@@ -42,11 +43,10 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), Color(0.05, 0.04, 0.12, 0.78), true)
+	DibujoMapa.panel(self, "panel_hundido", Rect2(Vector2.ZERO, size), 1, Color(1, 1, 1, 0.92))
 	var j := get_tree().get_first_node_in_group("player") as Node2D
 	var sala: String = Mundo.sala_actual
 	if j != null and sala != "" and DatosMapa.salas().has(sala):
 		var centro := DatosMapa.a_mapa(sala, j.global_position)
 		var xf := Transform2D(0.0, Vector2(ESCALA, ESCALA), 0.0, size * 0.5 - centro * ESCALA)
-		DibujoMapa.dibujar(self, xf, {"pulso": _pulso, "fuente": ThemeDB.fallback_font, "tam_fuente": 14})
-	draw_rect(Rect2(Vector2.ZERO, size), Color(0.55, 0.38, 0.95, 0.9), false, 2.0)
+		DibujoMapa.dibujar(self, xf, {"pulso": _pulso, "ui_x": 1})

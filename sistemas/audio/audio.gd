@@ -40,6 +40,8 @@ var _pool_i := 0
 var _capas_ambiente := {}  # nombre -> AudioStreamPlayer
 var _duck := 0.0  # dB aplicados a la musica durante dialogos
 var _tween_duck: Tween
+var _amp_musica: AudioEffectAmplify  # atenuación de transiciones (independiente del ducking y del volumen del usuario)
+var _tween_atenuar: Tween
 var _personajes: Array = []
 var _estado_pj := {}  # instance_id -> {suelo, vy, paso}
 
@@ -98,6 +100,19 @@ func parar_musica(fade := 1.0) -> void:
 		if pl.playing:
 			_tween_musica.tween_property(pl, "volume_db", SILENCIO_DB, fade)
 	_tween_musica.chain().tween_callback(func(): _musica_a.stop(); _musica_b.stop())
+
+## Baja (db < 0) o devuelve (0) el nivel de la música con una rampa; no toca SFX ni ambiente.
+## Lo usa SceneManager en las transiciones: atenuar_musica(-10.0, 0.3) ... atenuar_musica(0.0, 0.5)
+func atenuar_musica(db: float, dur := 0.4) -> void:
+	if _amp_musica == null:
+		return
+	if _tween_atenuar:
+		_tween_atenuar.kill()
+	if dur <= 0.0:
+		_amp_musica.volume_db = db
+		return
+	_tween_atenuar = create_tween()
+	_tween_atenuar.tween_property(_amp_musica, "volume_db", db, dur).set_trans(Tween.TRANS_SINE)
 
 func musica_actual() -> String:
 	return _musica_nombre if _musica_activa.playing else ""
@@ -263,6 +278,14 @@ func _asegurar_buses() -> void:
 			var i := AudioServer.bus_count - 1
 			AudioServer.set_bus_name(i, b)
 			AudioServer.set_bus_send(i, "Master")
+	var im := AudioServer.get_bus_index("Music")
+	if im >= 0:
+		for k in AudioServer.get_bus_effect_count(im):
+			if AudioServer.get_bus_effect(im, k) is AudioEffectAmplify:
+				_amp_musica = AudioServer.get_bus_effect(im, k)
+		if _amp_musica == null:
+			_amp_musica = AudioEffectAmplify.new()
+			AudioServer.add_bus_effect(im, _amp_musica)
 
 func _on_dialogo(activo: bool) -> void:
 	if _tween_duck:

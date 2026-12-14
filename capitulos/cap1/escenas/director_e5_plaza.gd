@@ -19,11 +19,24 @@ const X_HUIDA_DER := 1990.0
 @onready var habitante: Node2D = %Habitante
 
 var _guardian: Node = null
+var _plataformas: PlataformasLuz = null   ## repisas de luz natural de la pelea (fijas, por fase)
 var _casa := {}            # Civil -> x de origen
 var _velo: ColorRect       # fundido a negro propio
 var _kaelen: Node2D
 var _pedir_primer_plano := false
 var _muros: Array[StaticBody2D] = []
+
+## El suelo de la plaza usaba el tile plano antiguo (fuente 0); el resto de Lumenar usa el adoquín (fuente 2).
+## Se cambia al cargar, con el mismo patrón de tablero que e4, para no tocar la escena del editor.
+func _adoquinar_suelo() -> void:
+	for n in get_tree().get_nodes_in_group("tilemap"):
+		var capa := n as TileMapLayer
+		if capa == null or capa.name != "Suelo":
+			continue
+		for c in capa.get_used_cells():
+			var at := capa.get_cell_atlas_coords(c)
+			if capa.get_cell_source_id(c) == 0 and at.x in [8, 9] and at.y in [0, 1]:
+				capa.set_cell(c, 2, Vector2i(posmod(c.x + c.y, 2), 0 if c.y == 0 else 1))
 
 func _ready() -> void:
 	var capa := CanvasLayer.new()
@@ -36,6 +49,7 @@ func _ready() -> void:
 	add_child(capa)
 	for c in get_tree().get_nodes_in_group("civiles"):
 		_casa[c] = c.global_position.x
+	_adoquinar_suelo()
 	_muros_de_borde()
 	await super._ready()
 
@@ -134,19 +148,18 @@ func _destino_huida(c: Node2D) -> float:
 
 func _civiles_huyen() -> void:
 	for c in _casa:
-		var x := _destino_huida(c)
-		get_tree().create_timer(randf_range(0.0, 0.6)).timeout.connect(func():
-			if is_instance_valid(c):
-				c.huir(x)
-				c.llego.connect(func(): c.visible = false, CONNECT_ONE_SHOT))
+		get_tree().create_timer(randf_range(0.0, 0.6)).timeout.connect(_huir_civil.bind(c, _destino_huida(c)))
+
+func _huir_civil(c: Node2D, x: float) -> void:
+	if not is_instance_valid(c):
+		return
+	c.huir(x)
+	c.llego.connect(c.hide, CONNECT_ONE_SHOT)
 
 func _civiles_vuelven() -> void:
 	for c in _casa:
 		c.visible = true
-		var x: float = _casa[c]
-		get_tree().create_timer(randf_range(0.0, 0.8)).timeout.connect(func():
-			if is_instance_valid(c):
-				c.volver(x))
+		get_tree().create_timer(randf_range(0.0, 0.8)).timeout.connect(c.volver.bind(_casa[c]))
 
 # ----------------------------------------------------------------------------
 # Jefe
@@ -189,6 +202,8 @@ func _pelea_jefe() -> void:
 	if not is_inside_tree():
 		return
 	_activar_arena(false)
+	if is_instance_valid(_plataformas):
+		_plataformas.limpiar()
 	Audio.musica("victoria", 0.4)
 	get_tree().create_timer(12.0).timeout.connect(func():
 		if Audio.musica_actual() == "victoria":
@@ -217,6 +232,14 @@ func _emerge_guardian() -> void:
 		pts.append((m as Node2D).global_position)
 	if _guardian.has_method("configurar"):
 		_guardian.call("configurar", jugador, pts, arena_izq.global_position.x, arena_der.global_position.x)
+	# Plataformas de luz: nacen con la fase 1 y se acumulan con cada fase
+	if is_instance_valid(_plataformas):
+		_plataformas.queue_free()
+	_plataformas = PlataformasLuz.new()
+	add_child(_plataformas)
+	_plataformas.activar_fase(1)
+	if _guardian.has_signal("fase_cambiada"):
+		_guardian.connect("fase_cambiada", _plataformas.activar_fase)
 	if _guardian is CanvasItem:
 		var g := _guardian as CanvasItem
 		g.modulate.a = 0.0

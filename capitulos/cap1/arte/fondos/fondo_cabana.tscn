@@ -1,36 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b10k6fs0l1aax"]
 
-[ext_resource type="Texture2D" path="res://capitulos/cap1/arte/texturas/tiles/cabana_pared.png" id="1_ptyak"]
-[ext_resource type="Texture2D" path="res://assets/cap1/cabana/viga_0.png" id="2_c4gnd"]
+[ext_resource type="Texture2D" uid="uid://baxrxeuafs3vh" path="res://capitulos/cap1/arte/texturas/tiles/cabana_pared.png" id="1_ptyak"]
 
 [node name="FondoCabana" type="Node2D" unique_id=1023450511]
 
 [node name="Pared" type="Sprite2D" parent="." unique_id=1666175134]
 texture_filter = 1
 texture_repeat = 2
-position = Vector2(-256, -352)
+position = Vector2(-247, -358)
 texture = ExtResource("1_ptyak")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 1024, 512)
-
-[node name="Viga" type="Sprite2D" parent="." unique_id=14386004]
-texture_filter = 1
-position = Vector2(-120, -175)
-scale = Vector2(0.33333334, 0.33333334)
-texture = ExtResource("2_c4gnd")
-centered = false
-
-[node name="@Sprite2D@2" type="Sprite2D" parent="." unique_id=1129007478]
-texture_filter = 1
-position = Vector2(200, -175)
-scale = Vector2(0.33333334, 0.33333334)
-texture = ExtResource("2_c4gnd")
-centered = false
-
-[node name="@Sprite2D@3" type="Sprite2D" parent="." unique_id=1366355383]
-texture_filter = 1
-position = Vector2(520, -175)
-scale = Vector2(0.33333334, 0.33333334)
-texture = ExtResource("2_c4gnd")
-centered = false

@@ -1,0 +1,30 @@
+{
+	"scene_characters": [
+		{
+			"id": "Vespera",
+			"slot": 2
+		}
+	],
+	"lines": [
+		{
+			"speaker_id": "automata",
+			"expression": "normal",
+			"text": "Si algún día el cristal de mi pecho deja de brillar, ¿podrías recordarme?"
+		},
+		{
+			"speaker_id": "Vespera",
+			"expression": "confundida",
+			"text": "¿Recordarte? Yo apenas recuerdo dónde dejé mi sombrero."
+		},
+		{
+			"speaker_id": "automata",
+			"expression": "normal",
+			"text": "Con eso basta. Tic. Tac. Que la ciudad te sea leve, viajera."
+		},
+		{
+			"speaker_id": "Vespera",
+			"expression": "contenta",
+			"text": "Y a ti la cuerda larga, Vigía."
+		}
+	]
+}

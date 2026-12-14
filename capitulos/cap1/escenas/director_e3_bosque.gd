@@ -72,7 +72,7 @@ func secuencia() -> void:
 	objetivo_ok()
 	# Raiz plateada
 	paso = "raiz"
-	objetivo("Examina la energía plateada de la raíz")
+	objetivo("Examina el cristal de energía plateada")
 	%InteractuarRaiz.habilitado = true
 	await %InteractuarRaiz.interactuado
 	%InteractuarRaiz.habilitado = false

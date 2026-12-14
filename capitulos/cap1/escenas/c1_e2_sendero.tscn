@@ -60,7 +60,7 @@ z_index = -10
 [node name="ArbolGigante150" parent="sprites/Decoracion" index="0" unique_id=843636443 instance=ExtResource("5_0ua6d")]
 modulate = Color(1.1, 1.1, 1.25, 1)
 z_index = -5
-position = Vector2(139, 27.000002)
+position = Vector2(133, 34)
 scale = Vector2(1.2, 1.2)
 
 [node name="ArbolGigante520" parent="sprites/Decoracion" index="1" unique_id=1604995465 instance=ExtResource("5_0ua6d")]
@@ -77,25 +77,25 @@ scale = Vector2(1.35, 1.35)
 [node name="ArbolGigante1300" parent="sprites/Decoracion" index="3" unique_id=1353112996 instance=ExtResource("5_0ua6d")]
 modulate = Color(1.1, 1.1, 1.25, 1)
 z_index = -5
-position = Vector2(1488, 20.000002)
+position = Vector2(1495, 24)
 scale = Vector2(1.15, 1.15)
 
 [node name="ArbolGigante1760" parent="sprites/Decoracion" index="4" unique_id=1742765098 instance=ExtResource("5_0ua6d")]
 modulate = Color(1.1, 1.1, 1.25, 1)
 z_index = -5
-position = Vector2(1895.0001, 22)
+position = Vector2(1895.0001, 32)
 scale = Vector2(1.3, 1.3)
 
 [node name="ArbolGigante2150" parent="sprites/Decoracion" index="5" unique_id=1738834398 instance=ExtResource("5_0ua6d")]
 modulate = Color(1.1, 1.1, 1.25, 1)
 z_index = -5
-position = Vector2(2129, 8)
+position = Vector2(2133, 20)
 scale = Vector2(1.1, 1.1)
 
 [node name="ArbolGigante2430" parent="sprites/Decoracion" index="6" unique_id=12284833 instance=ExtResource("5_0ua6d")]
 modulate = Color(1.1, 1.1, 1.25, 1)
 z_index = -5
-position = Vector2(2399, 26.999998)
+position = Vector2(2396, 37)
 scale = Vector2(1.25, 1.25)
 
 [node name="Hongo0" parent="sprites/Decoracion" index="7" unique_id=1576798450 instance=ExtResource("6_52mds")]

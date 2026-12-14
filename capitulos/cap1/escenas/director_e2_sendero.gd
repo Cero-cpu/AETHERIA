@@ -105,17 +105,27 @@ func _spawn_criatura(pos: Vector2) -> Node:
 	var c := CRIATURA.instantiate()
 	get_parent().get_node("enemigos").add_child(c)
 	c.global_position = pos
+	OleadaEnemigos.sacar_del_suelo(c)
 	return c
 
+## La criatura echa a correr hacia el interior del bosque (lejos del jugador) y se pierde de vista
+## cuando ya esta lejos; antes se desvanecia en el sitio a 0.5 s de terminar el dialogo.
 func _criatura_huye() -> void:
 	if is_instance_valid(_criatura_ruido):
-		var c := _criatura_ruido as CanvasItem
-		var tw := c.create_tween()
-		tw.tween_property(c, "modulate:a", 0.0, 0.5)
-		await tw.finished
+		var c := _criatura_ruido as Node2D
+		if c.has_method("huir"):
+			c.huir(1.0, 260.0)
+		var t := 0.0
+		while is_instance_valid(c) and t < 3.0 and absf(c.global_position.x - jugador.global_position.x) < 700.0:
+			await get_tree().physics_frame
+			t += get_physics_process_delta_time()
 		if is_instance_valid(c):
-			c.queue_free()
-	await esperar(0.8)
+			var tw := c.create_tween()
+			tw.tween_property(c, "modulate:a", 0.0, 0.3)
+			await tw.finished
+			if is_instance_valid(c):
+				c.queue_free()
+	await esperar(0.3)
 
 func _esperar_accion(accion: String) -> void:
 	while is_inside_tree() and not _acciones.has(accion):

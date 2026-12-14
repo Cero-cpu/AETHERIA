@@ -18,5 +18,6 @@ func _ready() -> void:
 		"oscurecer_ojos": oscurecer_ojos,
 		"ojos_pos": Vector2(2.0, -62.0),
 		"ojos_radio": 16.0,
+		"brillo_ojos": 1.0 - oscurecer_ojos,
 		"velocidad_pulso": 2.0,
 	}, material_hit)

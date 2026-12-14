@@ -3,7 +3,9 @@ extends RefCounted
 ## Lectura (con caché) de capitulos/cap1/mapa_cap1.json. Solo lectura.
 
 const RUTA := "res://capitulos/cap1/mapa_cap1.json"
+const RUTA_MARCAS := "res://capitulos/cap1/marcas_mapa.json"
 static var _cache: Dictionary = {}
+static var _marcas_cache: Dictionary = {}
 
 static func cargar() -> Dictionary:
 	if not _cache.is_empty():
@@ -35,3 +37,28 @@ static func rect_mapa(sala: String) -> Rect2:
 
 static func a_mapa(sala: String, pos_local: Vector2) -> Vector2:
 	return offset_de(sala) + pos_local
+
+## Zonas y marcas (tienda, jefe) del capítulo: capitulos/cap1/marcas_mapa.json.
+static func _marcas_datos() -> Dictionary:
+	if not _marcas_cache.is_empty():
+		return _marcas_cache
+	var f := FileAccess.open(RUTA_MARCAS, FileAccess.READ)
+	if f == null:
+		return {}
+	var d = JSON.parse_string(f.get_as_text())
+	if d is Dictionary:
+		_marcas_cache = d
+	return _marcas_cache
+
+static func zonas() -> Array:
+	return _marcas_datos().get("zonas", [])
+
+static func marcas() -> Array:
+	return _marcas_datos().get("marcas", [])
+
+## Zona a la que pertenece una sala ({} si ninguna).
+static func zona_de(sala: String) -> Dictionary:
+	for z in zonas():
+		if sala in z.get("salas", []):
+			return z
+	return {}

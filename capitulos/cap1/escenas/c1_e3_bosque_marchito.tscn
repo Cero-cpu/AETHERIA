@@ -1,39 +1,35 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://g4orh5p1mbee"]
 
 [ext_resource type="PackedScene" uid="uid://cyub4fq62c4vy" path="res://niveles/base/Nivel_Base.tscn" id="0_nivelbase"]
-[ext_resource type="PackedScene" path="res://personajes/reinos/lumenar/vespera/vespera.tscn" id="1_hak74"]
-[ext_resource type="Script" path="res://personajes/reinos/lumenar/vespera/vespera.gd" id="2_oy7do"]
-[ext_resource type="TileSet" path="res://capitulos/cap1/arte/tilesets/ts_bosque.tres" id="3_c0je7"]
-[ext_resource type="Shader" path="res://capitulos/cap1/escenas/e3_fundido_marchito.gdshader" id="4_4yu48"]
-[ext_resource type="TileSet" path="res://capitulos/cap1/arte/tilesets/ts_bosque_marchito.tres" id="5_xf4ym"]
+[ext_resource type="PackedScene" uid="uid://cxk0mpultctcf" path="res://personajes/reinos/lumenar/vespera/vespera.tscn" id="1_hak74"]
+[ext_resource type="TileSet" uid="uid://bo58at8ertltl" path="res://capitulos/cap1/arte/tilesets/ts_bosque.tres" id="3_c0je7"]
+[ext_resource type="Shader" uid="uid://bl6jhism2e3en" path="res://capitulos/cap1/escenas/e3_fundido_marchito.gdshader" id="4_4yu48"]
+[ext_resource type="TileSet" uid="uid://bnwmwidov2tmv" path="res://capitulos/cap1/arte/tilesets/ts_bosque_marchito.tres" id="5_xf4ym"]
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/fondos/parallax_bosque.tscn" id="6_14pik"]
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/fondos/parallax_bosque_marchito.tscn" id="7_kunj7"]
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/arbol_gigante.tscn" id="8_a47rj"]
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/arbol_gigante_marchito.tscn" id="9_r3wab"]
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/hongo_luminoso.tscn" id="10_8q14t"]
-[ext_resource type="Texture2D" path="res://assets/cap1/bosque/arbusto.png" id="11_vd3tv"]
-[ext_resource type="Texture2D" path="res://assets/cap1/bosque/roca.png" id="12_l0cvd"]
-[ext_resource type="Texture2D" path="res://assets/cap1/bosque/planta.png" id="13_qk72j"]
-[ext_resource type="Texture2D" path="res://assets/cap1/bosque/enredadera.png" id="14_ia0bt"]
-[ext_resource type="Texture2D" path="res://assets/cap1/bosque/rama_seca.png" id="15_atk00"]
-[ext_resource type="Texture2D" path="res://niveles/base/nivel1_inicio_de_la_historia/tilset/suelo/hongos/hongos3.png" id="16_o7bl6"]
-[ext_resource type="Texture2D" path="res://assets/cap1/bosque/raices.png" id="17_x7kp6"]
-[ext_resource type="Texture2D" path="res://assets/cap1/bosque_marchito/planta.png" id="18_c6out"]
-[ext_resource type="Texture2D" path="res://niveles/base/nivel1_inicio_de_la_historia/tilset/suelo/hongos/hongos2.png" id="19_uk4sy"]
-[ext_resource type="Texture2D" path="res://assets/cap1/bosque_marchito/enredadera.png" id="20_se0en"]
-[ext_resource type="Texture2D" path="res://assets/cap1/bosque_marchito/raices.png" id="21_25jdb"]
-[ext_resource type="Texture2D" path="res://assets/cap1/bosque_marchito/arbusto.png" id="22_bw8ov"]
-[ext_resource type="Texture2D" path="res://assets/cap1/bosque_marchito/roca.png" id="23_gf3gh"]
-[ext_resource type="Texture2D" path="res://assets/cap1/bosque_marchito/rama_seca.png" id="24_sv26s"]
+[ext_resource type="Texture2D" uid="uid://c1h7odd11e6g7" path="res://assets/cap1/bosque/arbusto.png" id="11_vd3tv"]
+[ext_resource type="Texture2D" uid="uid://ut8kyqwod7t0" path="res://assets/cap1/bosque/roca.png" id="12_l0cvd"]
+[ext_resource type="Texture2D" uid="uid://cbd1dxouc1fkt" path="res://assets/cap1/bosque/planta.png" id="13_qk72j"]
+[ext_resource type="Texture2D" uid="uid://djseon1of6253" path="res://assets/cap1/bosque/enredadera.png" id="14_ia0bt"]
+[ext_resource type="Texture2D" uid="uid://cl7osrefayh77" path="res://niveles/base/nivel1_inicio_de_la_historia/tilset/suelo/hongos/hongos3.png" id="16_o7bl6"]
+[ext_resource type="Texture2D" uid="uid://ciu54cfima07q" path="res://assets/cap1/bosque_marchito/planta.png" id="18_c6out"]
+[ext_resource type="Texture2D" uid="uid://cad7pfyprjfp2" path="res://niveles/base/nivel1_inicio_de_la_historia/tilset/suelo/hongos/hongos2.png" id="19_uk4sy"]
+[ext_resource type="Texture2D" uid="uid://cvj5ev6pdhmv6" path="res://assets/cap1/bosque_marchito/enredadera.png" id="20_se0en"]
+[ext_resource type="Texture2D" uid="uid://cxj8d2cvgr2jy" path="res://assets/cap1/bosque_marchito/raices.png" id="21_25jdb"]
+[ext_resource type="Texture2D" uid="uid://cnrhxjj3jd6tk" path="res://assets/cap1/bosque_marchito/arbusto.png" id="22_bw8ov"]
+[ext_resource type="Texture2D" uid="uid://d6v1o74xxvjt" path="res://assets/cap1/bosque_marchito/roca.png" id="23_gf3gh"]
+[ext_resource type="Texture2D" uid="uid://b5p7i3ns8p27b" path="res://assets/cap1/bosque_marchito/rama_seca.png" id="24_sv26s"]
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/raiz_plateada.tscn" id="25_6wrvj"]
-[ext_resource type="Script" path="res://sistemas/interaccion/interactuable.gd" id="26_18id7"]
-[ext_resource type="PackedScene" path="res://sistemas/sistemadebotonesmobiles/sistemadebotonesmobiles.tscn" id="27_2g6j7"]
-[ext_resource type="Script" path="res://sistemas/capitulos/oleada_enemigos.gd" id="28_n5x4b"]
+[ext_resource type="Script" uid="uid://6w58bxld4fqm" path="res://sistemas/interaccion/interactuable.gd" id="26_18id7"]
+[ext_resource type="Script" uid="uid://cy7cx2efudglp" path="res://sistemas/capitulos/oleada_enemigos.gd" id="28_n5x4b"]
 [ext_resource type="PackedScene" path="res://capitulos/cap1/enemigos/criatura_corrupta.tscn" id="29_s624u"]
 [ext_resource type="PackedScene" path="res://capitulos/cap1/enemigos/imp_corrupto.tscn" id="30_dm7gi"]
-[ext_resource type="Script" path="res://sistemas/scene_transition/spawn_point.gd" id="31_33klr"]
-[ext_resource type="Script" path="res://sistemas/scene_transition/door.gd" id="32_7r21q"]
-[ext_resource type="Script" path="res://capitulos/cap1/escenas/director_e3_bosque.gd" id="33_a6cl1"]
+[ext_resource type="Script" uid="uid://cdknu7rm2ak8h" path="res://sistemas/scene_transition/spawn_point.gd" id="31_33klr"]
+[ext_resource type="Script" uid="uid://brxuu8xrer21r" path="res://sistemas/scene_transition/door.gd" id="32_7r21q"]
+[ext_resource type="Script" uid="uid://cocbsqrc8aksw" path="res://capitulos/cap1/escenas/director_e3_bosque.gd" id="33_a6cl1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_n26ir"]
 shader = ExtResource("4_4yu48")
@@ -63,11 +59,8 @@ size = Vector2(10, 260)
 
 [node name="C1E3BosqueMarchito" unique_id=928974403 instance=ExtResource("0_nivelbase")]
 
-[node name="Vespera" type="CharacterBody2D" parent="Personaje" parent_id_path=PackedInt32Array(1356722181) index="1" unique_id=1040658430 groups=["player"] instance=ExtResource("1_hak74")]
+[node name="Vespera" parent="Personaje" parent_id_path=PackedInt32Array(1356722181) index="1" unique_id=1040658430 instance=ExtResource("1_hak74")]
 position = Vector2(60, -2)
-scale = Vector2(0.6, 0.6)
-collision_layer = 2
-script = ExtResource("2_oy7do")
 
 [node name="Suelo" type="TileMapLayer" parent="tilemaplayers" parent_id_path=PackedInt32Array(1896530133) index="0" unique_id=1036543708 groups=["tilemap"]]
 texture_filter = 1
@@ -90,277 +83,204 @@ collision_enabled = false
 [node name="Fondo" type="Node2D" parent="sprites" parent_id_path=PackedInt32Array(1668785259) index="0" unique_id=2063778970]
 z_index = -10
 
-[node name="ParallaxBosque" type="Node2D" parent="sprites/Fondo" unique_id=613235452 instance=ExtResource("6_14pik")]
+[node name="ParallaxBosque" parent="sprites/Fondo" index="0" unique_id=613235452 instance=ExtResource("6_14pik")]
 
-[node name="ParallaxMarchito" type="Node2D" parent="sprites/Fondo" unique_id=672131890 instance=ExtResource("7_kunj7")]
+[node name="ParallaxMarchito" parent="sprites/Fondo" index="1" unique_id=672131890 instance=ExtResource("7_kunj7")]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 
 [node name="Decoracion" type="Node2D" parent="sprites" parent_id_path=PackedInt32Array(1668785259) index="1" unique_id=1770250688]
 
-[node name="Arbol130" type="Node2D" parent="sprites/Decoracion" unique_id=843636443 instance=ExtResource("8_a47rj")]
+[node name="Arbol130" parent="sprites/Decoracion" index="0" unique_id=843636443 instance=ExtResource("8_a47rj")]
 modulate = Color(1.1, 1.1, 1.25, 1)
 z_index = -5
-texture_filter = 1
-position = Vector2(130, 4)
+position = Vector2(134, 23)
 scale = Vector2(1.2, 1.2)
 
-[node name="Arbol420" type="Node2D" parent="sprites/Decoracion" unique_id=38912413 instance=ExtResource("8_a47rj")]
+[node name="Arbol420" parent="sprites/Decoracion" index="1" unique_id=38912413 instance=ExtResource("8_a47rj")]
 modulate = Color(1.1, 1.1, 1.25, 1)
 z_index = -5
-texture_filter = 1
-position = Vector2(420, 4)
+position = Vector2(418, 20)
 
-[node name="Arbol980" type="Node2D" parent="sprites/Decoracion" unique_id=1095541662 instance=ExtResource("9_r3wab")]
+[node name="Arbol980" parent="sprites/Decoracion" index="2" unique_id=1095541662 instance=ExtResource("9_r3wab")]
 modulate = Color(1.1, 1.1, 1.25, 1)
 z_index = -5
-texture_filter = 1
-position = Vector2(1016, -78)
+position = Vector2(995, 10.999992)
 scale = Vector2(1.3, 1.3)
 
-[node name="Arbol1330" type="Node2D" parent="sprites/Decoracion" unique_id=505767052 instance=ExtResource("9_r3wab")]
+[node name="Arbol1330" parent="sprites/Decoracion" index="3" unique_id=505767052 instance=ExtResource("9_r3wab")]
 modulate = Color(1.1, 1.1, 1.25, 1)
 z_index = -5
-texture_filter = 1
-position = Vector2(1472, 4)
+position = Vector2(1476, 29)
 scale = Vector2(1.15, 1.15)
 
-[node name="Arbol1700" type="Node2D" parent="sprites/Decoracion" unique_id=1350173799 instance=ExtResource("9_r3wab")]
+[node name="Arbol1700" parent="sprites/Decoracion" index="4" unique_id=1350173799 instance=ExtResource("9_r3wab")]
 modulate = Color(1.1, 1.1, 1.25, 1)
 z_index = -5
-texture_filter = 1
-position = Vector2(1712, 4)
+position = Vector2(1697.0001, 32)
 scale = Vector2(1.3, 1.3)
 
-[node name="Arbol2000" type="Node2D" parent="sprites/Decoracion" unique_id=1249831694 instance=ExtResource("9_r3wab")]
+[node name="Arbol2000" parent="sprites/Decoracion" index="5" unique_id=1249831694 instance=ExtResource("9_r3wab")]
 modulate = Color(1.1, 1.1, 1.25, 1)
 z_index = -5
-texture_filter = 1
-position = Vector2(1944, 4)
+position = Vector2(1969.9999, 24)
 scale = Vector2(1.1, 1.1)
 
-[node name="Arbol2420" type="Node2D" parent="sprites/Decoracion" unique_id=400516756 instance=ExtResource("9_r3wab")]
+[node name="Arbol2420" parent="sprites/Decoracion" index="6" unique_id=400516756 instance=ExtResource("9_r3wab")]
 modulate = Color(1.1, 1.1, 1.25, 1)
 z_index = -5
-texture_filter = 1
-position = Vector2(2420, 4)
+position = Vector2(2458, 22.999998)
 scale = Vector2(1.25, 1.25)
 
-[node name="Hongo0" type="Node2D" parent="sprites/Decoracion" unique_id=1576798450 instance=ExtResource("10_8q14t")]
+[node name="Hongo0" parent="sprites/Decoracion" index="7" unique_id=1576798450 instance=ExtResource("10_8q14t")]
 z_index = 1
-texture_filter = 1
 position = Vector2(694.11035, 1)
 scale = Vector2(1.0279548, 1.0279548)
 
-[node name="Hongo1" type="Node2D" parent="sprites/Decoracion" unique_id=1476625673 instance=ExtResource("10_8q14t")]
+[node name="Hongo1" parent="sprites/Decoracion" index="8" unique_id=1476625673 instance=ExtResource("10_8q14t")]
 z_index = 1
-texture_filter = 1
 position = Vector2(553.05084, 1)
 scale = Vector2(1.1519032, 1.1519032)
 
-[node name="Hongo2" type="Node2D" parent="sprites/Decoracion" unique_id=197861183 instance=ExtResource("10_8q14t")]
+[node name="Hongo2" parent="sprites/Decoracion" index="9" unique_id=197861183 instance=ExtResource("10_8q14t")]
 z_index = 1
-texture_filter = 1
 position = Vector2(346.6181, 1)
 scale = Vector2(1.0417745, 1.0417745)
 
-[node name="Hongo3" type="Node2D" parent="sprites/Decoracion" unique_id=1002672672 instance=ExtResource("10_8q14t")]
+[node name="Hongo3" parent="sprites/Decoracion" index="10" unique_id=1002672672 instance=ExtResource("10_8q14t")]
 z_index = 1
-texture_filter = 1
 position = Vector2(214.62651, 1)
 scale = Vector2(0.85894114, 0.85894114)
 
-[node name="Hongo4" type="Node2D" parent="sprites/Decoracion" unique_id=753553893 instance=ExtResource("10_8q14t")]
+[node name="Hongo4" parent="sprites/Decoracion" index="11" unique_id=753553893 instance=ExtResource("10_8q14t")]
 z_index = 1
-texture_filter = 1
 position = Vector2(282.57642, 1)
 scale = Vector2(0.8111018, 0.8111018)
 
-[node name="Hongo5" type="Node2D" parent="sprites/Decoracion" unique_id=1336616158 instance=ExtResource("10_8q14t")]
+[node name="Hongo5" parent="sprites/Decoracion" index="12" unique_id=1336616158 instance=ExtResource("10_8q14t")]
 z_index = 1
-texture_filter = 1
 position = Vector2(86.88411, 1)
 scale = Vector2(1.291605, 1.291605)
 
-[node name="Hongo6" type="Node2D" parent="sprites/Decoracion" unique_id=907376904 instance=ExtResource("10_8q14t")]
+[node name="Hongo6" parent="sprites/Decoracion" index="13" unique_id=907376904 instance=ExtResource("10_8q14t")]
 z_index = 1
-texture_filter = 1
 position = Vector2(521.05554, 1)
 scale = Vector2(1.1793834, 1.1793834)
 
-[node name="Hongo7" type="Node2D" parent="sprites/Decoracion" unique_id=801603529 instance=ExtResource("10_8q14t")]
+[node name="Hongo7" parent="sprites/Decoracion" index="14" unique_id=801603529 instance=ExtResource("10_8q14t")]
 z_index = 1
-texture_filter = 1
 position = Vector2(208.48825, 1)
 scale = Vector2(1.1810161, 1.1810161)
 
-[node name="Hongo8" type="Node2D" parent="sprites/Decoracion" unique_id=1694267991 instance=ExtResource("10_8q14t")]
+[node name="Hongo8" parent="sprites/Decoracion" index="15" unique_id=1694267991 instance=ExtResource("10_8q14t")]
 z_index = 1
-texture_filter = 1
 position = Vector2(340.35632, 1)
 scale = Vector2(1.2162025, 1.2162025)
 
-[node name="Hongo9" type="Node2D" parent="sprites/Decoracion" unique_id=841254631 instance=ExtResource("10_8q14t")]
+[node name="Hongo9" parent="sprites/Decoracion" index="16" unique_id=841254631 instance=ExtResource("10_8q14t")]
 z_index = 1
-texture_filter = 1
 position = Vector2(443.6871, 1)
 scale = Vector2(1.1733953, 1.1733953)
 
-[node name="Hongo10" type="Node2D" parent="sprites/Decoracion" unique_id=206394445 instance=ExtResource("10_8q14t")]
+[node name="Hongo10" parent="sprites/Decoracion" index="17" unique_id=206394445 instance=ExtResource("10_8q14t")]
 z_index = 1
-texture_filter = 1
 position = Vector2(185.87213, 1)
 scale = Vector2(0.98048997, 0.98048997)
 
-[node name="Hongo11" type="Node2D" parent="sprites/Decoracion" unique_id=193278905 instance=ExtResource("10_8q14t")]
+[node name="Hongo11" parent="sprites/Decoracion" index="18" unique_id=193278905 instance=ExtResource("10_8q14t")]
 z_index = 1
-texture_filter = 1
 position = Vector2(548.3427, 1)
 scale = Vector2(1.2817414, 1.2817414)
 
-[node name="HongoTenue0" type="Node2D" parent="sprites/Decoracion" unique_id=753132206 instance=ExtResource("10_8q14t")]
+[node name="HongoTenue0" parent="sprites/Decoracion" index="19" unique_id=753132206 instance=ExtResource("10_8q14t")]
 modulate = Color(0.72, 0.82, 0.92, 0.9)
 z_index = 1
-texture_filter = 1
 position = Vector2(840.3214, -15)
 scale = Vector2(0.7757502, 0.7757502)
 
-[node name="HongoTenue1" type="Node2D" parent="sprites/Decoracion" unique_id=1927212008 instance=ExtResource("10_8q14t")]
+[node name="HongoTenue1" parent="sprites/Decoracion" index="20" unique_id=1927212008 instance=ExtResource("10_8q14t")]
 modulate = Color(0.72, 0.82, 0.92, 0.9)
 z_index = 1
-texture_filter = 1
-position = Vector2(1100.361, -31)
+position = Vector2(1094.361, -31)
 scale = Vector2(0.7878981, 0.7878981)
 
-[node name="HongoTenue2" type="Node2D" parent="sprites/Decoracion" unique_id=959370514 instance=ExtResource("10_8q14t")]
+[node name="HongoTenue2" parent="sprites/Decoracion" index="21" unique_id=959370514 instance=ExtResource("10_8q14t")]
 modulate = Color(0.72, 0.82, 0.92, 0.9)
 z_index = 1
-texture_filter = 1
 position = Vector2(1214, -15)
 scale = Vector2(0.74736655, 0.74736655)
 
-[node name="HongoTenue3" type="Node2D" parent="sprites/Decoracion" unique_id=605842946 instance=ExtResource("10_8q14t")]
+[node name="HongoTenue3" parent="sprites/Decoracion" index="22" unique_id=605842946 instance=ExtResource("10_8q14t")]
 modulate = Color(0.72, 0.82, 0.92, 0.9)
 z_index = 1
-texture_filter = 1
 position = Vector2(1181, -15)
 scale = Vector2(0.8428575, 0.8428575)
 
-[node name="Arbusto0" type="Sprite2D" parent="sprites/Decoracion" unique_id=1662515340]
-z_index = 1
+[node name="Arbusto1" type="Sprite2D" parent="sprites/Decoracion" index="23" unique_id=469815191]
+z_index = -1
 texture_filter = 1
-position = Vector2(110.57469, 2)
-scale = Vector2(0.093333334, 0.093333334)
-texture = ExtResource("11_vd3tv")
-centered = false
-offset = Vector2(-225, -309)
-flip_h = true
-
-[node name="Arbusto1" type="Sprite2D" parent="sprites/Decoracion" unique_id=469815191]
-z_index = 1
-texture_filter = 1
-position = Vector2(576.18915, 2)
+position = Vector2(594, 4)
 scale = Vector2(0.093333334, 0.093333334)
 texture = ExtResource("11_vd3tv")
 centered = false
 offset = Vector2(-225, -309)
 
-[node name="Roca2" type="Sprite2D" parent="sprites/Decoracion" unique_id=636773808]
+[node name="Roca2" type="Sprite2D" parent="sprites/Decoracion" index="24" unique_id=636773808]
 z_index = 1
 texture_filter = 1
-position = Vector2(101.85406, 2)
+position = Vector2(83.99999, -2.3841858e-07)
 scale = Vector2(0.23333333, 0.23333333)
 texture = ExtResource("12_l0cvd")
 centered = false
 offset = Vector2(-73.5, -87)
 
-[node name="Planta3" type="Sprite2D" parent="sprites/Decoracion" unique_id=1219146865]
-z_index = 1
+[node name="Planta3" type="Sprite2D" parent="sprites/Decoracion" index="25" unique_id=1219146865]
+z_index = -2
 texture_filter = 1
-position = Vector2(508.52643, 2)
+position = Vector2(491, 3)
 scale = Vector2(0.23333333, 0.23333333)
 texture = ExtResource("13_qk72j")
 centered = false
 offset = Vector2(-54, -108)
 
-[node name="Arbusto4" type="Sprite2D" parent="sprites/Decoracion" unique_id=697091713]
-z_index = 1
+[node name="Arbusto4" type="Sprite2D" parent="sprites/Decoracion" index="26" unique_id=697091713]
+z_index = -2
 texture_filter = 1
-position = Vector2(64.02499, 2)
+position = Vector2(37, 4)
 scale = Vector2(0.093333334, 0.093333334)
 texture = ExtResource("11_vd3tv")
 centered = false
 offset = Vector2(-225, -309)
 
-[node name="Enredadera5" type="Sprite2D" parent="sprites/Decoracion" unique_id=1871901568]
-z_index = 1
+[node name="Enredadera5" type="Sprite2D" parent="sprites/Decoracion" index="27" unique_id=1871901568]
+z_index = -6
 texture_filter = 1
-position = Vector2(119.8991, 2)
+position = Vector2(104, -65)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("14_ia0bt")
 centered = false
 offset = Vector2(-61.5, -159)
 flip_h = true
 
-[node name="RamaSeca6" type="Sprite2D" parent="sprites/Decoracion" unique_id=1858252199]
-z_index = 1
+[node name="Enredadera8" type="Sprite2D" parent="sprites/Decoracion" index="28" unique_id=1430382352]
+z_index = -6
 texture_filter = 1
-position = Vector2(165.16582, 2)
-scale = Vector2(0.16666667, 0.16666667)
-texture = ExtResource("15_atk00")
-centered = false
-offset = Vector2(-195, -111)
-flip_h = true
-
-[node name="RamaSeca7" type="Sprite2D" parent="sprites/Decoracion" unique_id=1648195157]
-z_index = 1
-texture_filter = 1
-position = Vector2(137.24368, 2)
-scale = Vector2(0.16666667, 0.16666667)
-texture = ExtResource("15_atk00")
-centered = false
-offset = Vector2(-195, -111)
-flip_h = true
-
-[node name="Enredadera8" type="Sprite2D" parent="sprites/Decoracion" unique_id=1430382352]
-z_index = 1
-texture_filter = 1
-position = Vector2(539.36816, 2)
+position = Vector2(479, -40)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("14_ia0bt")
 centered = false
 offset = Vector2(-61.5, -159)
 
-[node name="HongoA9" type="Sprite2D" parent="sprites/Decoracion" unique_id=1322830829]
+[node name="HongoA9" type="Sprite2D" parent="sprites/Decoracion" index="29" unique_id=1322830829]
 z_index = 1
 texture_filter = 1
 position = Vector2(465.81085, 2)
-scale = Vector2(1, 1)
 texture = ExtResource("16_o7bl6")
 centered = false
 offset = Vector2(-11, -23)
 flip_h = true
 
-[node name="RamaSeca10" type="Sprite2D" parent="sprites/Decoracion" unique_id=111454641]
-z_index = 1
-texture_filter = 1
-position = Vector2(247.5512, 2)
-scale = Vector2(0.16666667, 0.16666667)
-texture = ExtResource("15_atk00")
-centered = false
-offset = Vector2(-195, -111)
-flip_h = true
-
-[node name="Raices11" type="Sprite2D" parent="sprites/Decoracion" unique_id=210130084]
-z_index = 1
-texture_filter = 1
-position = Vector2(44.811485, 2)
-scale = Vector2(0.16666667, 0.16666667)
-texture = ExtResource("17_x7kp6")
-centered = false
-offset = Vector2(-274.5, -174)
-
-[node name="PlantaM0" type="Sprite2D" parent="sprites/Decoracion" unique_id=99486244]
+[node name="PlantaM0" type="Sprite2D" parent="sprites/Decoracion" index="30" unique_id=99486244]
 z_index = 1
 texture_filter = 1
 position = Vector2(818.9695, -14)
@@ -370,87 +290,86 @@ centered = false
 offset = Vector2(-54, -108)
 flip_h = true
 
-[node name="HongoAM1" type="Sprite2D" parent="sprites/Decoracion" unique_id=1472470929]
+[node name="HongoAM1" type="Sprite2D" parent="sprites/Decoracion" index="31" unique_id=1472470929]
 modulate = Color(0.62, 0.7, 0.8, 1)
 z_index = 1
 texture_filter = 1
 position = Vector2(648.8102, 2)
-scale = Vector2(1, 1)
 texture = ExtResource("19_uk4sy")
 centered = false
 offset = Vector2(-11, -23)
 flip_h = true
 
-[node name="EnredaderaM2" type="Sprite2D" parent="sprites/Decoracion" unique_id=876475347]
-z_index = 1
-texture_filter = 1
-position = Vector2(1205.5708, -14)
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("20_se0en")
-centered = false
-offset = Vector2(-61.5, -159)
-flip_h = true
-
-[node name="HongoAM3" type="Sprite2D" parent="sprites/Decoracion" unique_id=2040808187]
+[node name="HongoAM3" type="Sprite2D" parent="sprites/Decoracion" index="32" unique_id=2040808187]
 modulate = Color(0.62, 0.7, 0.8, 1)
 z_index = 1
 texture_filter = 1
 position = Vector2(1805.429, 2)
-scale = Vector2(1, 1)
 texture = ExtResource("19_uk4sy")
 centered = false
 offset = Vector2(-11, -23)
 flip_h = true
 
-[node name="EnredaderaM4" type="Sprite2D" parent="sprites/Decoracion" unique_id=2041014098]
+[node name="HongoAM4" type="Sprite2D" parent="sprites/Decoracion" index="33" unique_id=405380108]
+modulate = Color(0.62, 0.7, 0.8, 1)
 z_index = 1
 texture_filter = 1
-position = Vector2(719.9949, 2)
+position = Vector2(1770, 1)
+texture = ExtResource("19_uk4sy")
+centered = false
+offset = Vector2(-11, -23)
+flip_h = true
+
+[node name="HongoAM5" type="Sprite2D" parent="sprites/Decoracion" index="34" unique_id=282292046]
+modulate = Color(0.62, 0.7, 0.8, 1)
+z_index = 1
+texture_filter = 1
+position = Vector2(1783, 3)
+texture = ExtResource("19_uk4sy")
+centered = false
+offset = Vector2(-11, -23)
+flip_h = true
+
+[node name="EnredaderaM4" type="Sprite2D" parent="sprites/Decoracion" index="35" unique_id=2041014098]
+z_index = -6
+texture_filter = 1
+position = Vector2(687, -111)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("20_se0en")
 centered = false
 offset = Vector2(-61.5, -159)
 
-[node name="PlantaM5" type="Sprite2D" parent="sprites/Decoracion" unique_id=316497655]
-z_index = 1
+[node name="PlantaM5" type="Sprite2D" parent="sprites/Decoracion" index="36" unique_id=316497655]
+z_index = -2
 texture_filter = 1
-position = Vector2(1294.2797, -14)
+position = Vector2(1282, -12.999999)
 scale = Vector2(0.23333333, 0.23333333)
 texture = ExtResource("18_c6out")
 centered = false
 offset = Vector2(-54, -108)
 flip_h = true
 
-[node name="RaicesM6" type="Sprite2D" parent="sprites/Decoracion" unique_id=88041507]
-z_index = 1
+[node name="ArbustoM7" type="Sprite2D" parent="sprites/Decoracion" index="37" unique_id=630851771]
+z_index = -4
 texture_filter = 1
-position = Vector2(1085.0969, -30)
-scale = Vector2(0.16666667, 0.16666667)
-texture = ExtResource("21_25jdb")
-centered = false
-offset = Vector2(-274.5, -174)
-
-[node name="ArbustoM7" type="Sprite2D" parent="sprites/Decoracion" unique_id=630851771]
-z_index = 1
-texture_filter = 1
-position = Vector2(1066.3406, -30)
+position = Vector2(1127, -23)
 scale = Vector2(0.093333334, 0.093333334)
 texture = ExtResource("22_bw8ov")
 centered = false
 offset = Vector2(-225, -309)
 flip_h = true
 
-[node name="ArbustoM8" type="Sprite2D" parent="sprites/Decoracion" unique_id=1694752972]
-z_index = 1
+[node name="ArbustoM8" type="Sprite2D" parent="sprites/Decoracion" index="38" unique_id=1694752972]
+z_index = -3
 texture_filter = 1
-position = Vector2(1839.4834, 2)
+position = Vector2(1871, 8)
 scale = Vector2(0.093333334, 0.093333334)
 texture = ExtResource("22_bw8ov")
 centered = false
 offset = Vector2(-225, -309)
 flip_h = true
 
-[node name="ArbustoM9" type="Sprite2D" parent="sprites/Decoracion" unique_id=482291521]
+[node name="ArbustoM9" type="Sprite2D" parent="sprites/Decoracion" index="39" unique_id=482291521]
 z_index = 1
 texture_filter = 1
 position = Vector2(935.8263, -14)
@@ -459,17 +378,16 @@ texture = ExtResource("22_bw8ov")
 centered = false
 offset = Vector2(-225, -309)
 
-[node name="HongoAM10" type="Sprite2D" parent="sprites/Decoracion" unique_id=269257163]
+[node name="HongoAM10" type="Sprite2D" parent="sprites/Decoracion" index="40" unique_id=269257163]
 modulate = Color(0.62, 0.7, 0.8, 1)
 z_index = 1
 texture_filter = 1
 position = Vector2(1757, 2)
-scale = Vector2(1, 1)
 texture = ExtResource("19_uk4sy")
 centered = false
 offset = Vector2(-11, -23)
 
-[node name="RaicesM11" type="Sprite2D" parent="sprites/Decoracion" unique_id=700855098]
+[node name="RaicesM11" type="Sprite2D" parent="sprites/Decoracion" index="41" unique_id=700855098]
 z_index = 1
 texture_filter = 1
 position = Vector2(784.7722, 2)
@@ -478,7 +396,7 @@ texture = ExtResource("21_25jdb")
 centered = false
 offset = Vector2(-274.5, -174)
 
-[node name="ArbustoM12" type="Sprite2D" parent="sprites/Decoracion" unique_id=1209750292]
+[node name="ArbustoM12" type="Sprite2D" parent="sprites/Decoracion" index="42" unique_id=1209750292]
 z_index = 1
 texture_filter = 1
 position = Vector2(772.2315, 2)
@@ -488,7 +406,7 @@ centered = false
 offset = Vector2(-225, -309)
 flip_h = true
 
-[node name="RocaM13" type="Sprite2D" parent="sprites/Decoracion" unique_id=29210426]
+[node name="RocaM13" type="Sprite2D" parent="sprites/Decoracion" index="43" unique_id=29210426]
 z_index = 1
 texture_filter = 1
 position = Vector2(1712, -14)
@@ -497,8 +415,8 @@ texture = ExtResource("23_gf3gh")
 centered = false
 offset = Vector2(-73.5, -87)
 
-[node name="EnredaderaM14" type="Sprite2D" parent="sprites/Decoracion" unique_id=2104710074]
-z_index = 1
+[node name="EnredaderaM14" type="Sprite2D" parent="sprites/Decoracion" index="44" unique_id=2104710074]
+z_index = -5
 texture_filter = 1
 position = Vector2(1037.4729, -30)
 scale = Vector2(0.3, 0.3)
@@ -507,64 +425,45 @@ centered = false
 offset = Vector2(-61.5, -159)
 flip_h = true
 
-[node name="RamaSecaM15" type="Sprite2D" parent="sprites/Decoracion" unique_id=1891985752]
+[node name="RamaSecaM15" type="Sprite2D" parent="sprites/Decoracion" index="45" unique_id=1891985752]
 z_index = 1
 texture_filter = 1
-position = Vector2(1410.8472, 2)
+position = Vector2(1417, 2)
 scale = Vector2(0.16666667, 0.16666667)
 texture = ExtResource("24_sv26s")
 centered = false
 offset = Vector2(-195, -111)
 
-[node name="EnredaderaM16" type="Sprite2D" parent="sprites/Decoracion" unique_id=38917281]
-z_index = 1
+[node name="EnredaderaM16" type="Sprite2D" parent="sprites/Decoracion" index="46" unique_id=38917281]
+z_index = -6
 texture_filter = 1
-position = Vector2(2043.3035, 2)
+position = Vector2(2029, -40)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("20_se0en")
 centered = false
 offset = Vector2(-61.5, -159)
 flip_h = true
 
-[node name="RocaM17" type="Sprite2D" parent="sprites/Decoracion" unique_id=865821093]
+[node name="RocaM17" type="Sprite2D" parent="sprites/Decoracion" index="47" unique_id=865821093]
 z_index = 1
 texture_filter = 1
-position = Vector2(1413.1775, 2)
+position = Vector2(1445, 0.9999999)
 scale = Vector2(0.23333333, 0.23333333)
 texture = ExtResource("23_gf3gh")
 centered = false
 offset = Vector2(-73.5, -87)
 
-[node name="RamaSecaM18" type="Sprite2D" parent="sprites/Decoracion" unique_id=42401537]
-z_index = 1
+[node name="PlantaM19" type="Sprite2D" parent="sprites/Decoracion" index="48" unique_id=867535527]
+z_index = -3
 texture_filter = 1
-position = Vector2(1538.6152, 2)
-scale = Vector2(0.16666667, 0.16666667)
-texture = ExtResource("24_sv26s")
-centered = false
-offset = Vector2(-195, -111)
-flip_h = true
-
-[node name="PlantaM19" type="Sprite2D" parent="sprites/Decoracion" unique_id=867535527]
-z_index = 1
-texture_filter = 1
-position = Vector2(1549.8662, 2)
+position = Vector2(1549.8663, 3.0000002)
 scale = Vector2(0.23333333, 0.23333333)
 texture = ExtResource("18_c6out")
 centered = false
 offset = Vector2(-54, -108)
 flip_h = true
 
-[node name="RaicesM20" type="Sprite2D" parent="sprites/Decoracion" unique_id=1651857404]
-z_index = 1
-texture_filter = 1
-position = Vector2(1072.5271, -30)
-scale = Vector2(0.16666667, 0.16666667)
-texture = ExtResource("21_25jdb")
-centered = false
-offset = Vector2(-274.5, -174)
-
-[node name="RocaM21" type="Sprite2D" parent="sprites/Decoracion" unique_id=649395119]
+[node name="RocaM21" type="Sprite2D" parent="sprites/Decoracion" index="49" unique_id=649395119]
 z_index = 1
 texture_filter = 1
 position = Vector2(1925.6263, 2)
@@ -573,17 +472,17 @@ texture = ExtResource("23_gf3gh")
 centered = false
 offset = Vector2(-73.5, -87)
 
-[node name="ArbustoM22" type="Sprite2D" parent="sprites/Decoracion" unique_id=1153107433]
-z_index = 1
+[node name="ArbustoM22" type="Sprite2D" parent="sprites/Decoracion" index="50" unique_id=1153107433]
+z_index = -2
 texture_filter = 1
-position = Vector2(1319.3887, 2)
+position = Vector2(1325, 5)
 scale = Vector2(0.093333334, 0.093333334)
 texture = ExtResource("22_bw8ov")
 centered = false
 offset = Vector2(-225, -309)
 flip_h = true
 
-[node name="RocaM23" type="Sprite2D" parent="sprites/Decoracion" unique_id=1918273442]
+[node name="RocaM23" type="Sprite2D" parent="sprites/Decoracion" index="51" unique_id=1918273442]
 z_index = 1
 texture_filter = 1
 position = Vector2(1248.3911, -14)
@@ -592,7 +491,7 @@ texture = ExtResource("23_gf3gh")
 centered = false
 offset = Vector2(-73.5, -87)
 
-[node name="PlantaM24" type="Sprite2D" parent="sprites/Decoracion" unique_id=919463957]
+[node name="PlantaM24" type="Sprite2D" parent="sprites/Decoracion" index="52" unique_id=919463957]
 z_index = 1
 texture_filter = 1
 position = Vector2(724.1417, 2)
@@ -602,7 +501,7 @@ centered = false
 offset = Vector2(-54, -108)
 flip_h = true
 
-[node name="ArbustoM25" type="Sprite2D" parent="sprites/Decoracion" unique_id=2070294107]
+[node name="ArbustoM25" type="Sprite2D" parent="sprites/Decoracion" index="53" unique_id=2070294107]
 z_index = 1
 texture_filter = 1
 position = Vector2(2320.4065, -14)
@@ -611,16 +510,16 @@ texture = ExtResource("22_bw8ov")
 centered = false
 offset = Vector2(-225, -309)
 
-[node name="ArbustoM26" type="Sprite2D" parent="sprites/Decoracion" unique_id=1578801148]
-z_index = 1
+[node name="ArbustoM26" type="Sprite2D" parent="sprites/Decoracion" index="54" unique_id=1578801148]
+z_index = -5
 texture_filter = 1
-position = Vector2(1680.2772, -14)
+position = Vector2(1631, 4)
 scale = Vector2(0.093333334, 0.093333334)
 texture = ExtResource("22_bw8ov")
 centered = false
 offset = Vector2(-225, -309)
 
-[node name="RocaM27" type="Sprite2D" parent="sprites/Decoracion" unique_id=1047475496]
+[node name="RocaM27" type="Sprite2D" parent="sprites/Decoracion" index="55" unique_id=1047475496]
 z_index = 1
 texture_filter = 1
 position = Vector2(670.33655, 2)
@@ -630,68 +529,37 @@ centered = false
 offset = Vector2(-73.5, -87)
 flip_h = true
 
-[node name="EnredaderaM28" type="Sprite2D" parent="sprites/Decoracion" unique_id=2120327443]
-z_index = 1
+[node name="EnredaderaM28" type="Sprite2D" parent="sprites/Decoracion" index="56" unique_id=2120327443]
+z_index = -6
 texture_filter = 1
-position = Vector2(1747.6819, 2)
+position = Vector2(1763, -48.000004)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("20_se0en")
 centered = false
 offset = Vector2(-61.5, -159)
 flip_h = true
 
-[node name="HongoAM29" type="Sprite2D" parent="sprites/Decoracion" unique_id=775266021]
+[node name="HongoAM29" type="Sprite2D" parent="sprites/Decoracion" index="57" unique_id=775266021]
 modulate = Color(0.62, 0.7, 0.8, 1)
 z_index = 1
 texture_filter = 1
 position = Vector2(2135.4004, 2)
-scale = Vector2(1, 1)
 texture = ExtResource("19_uk4sy")
 centered = false
 offset = Vector2(-11, -23)
 flip_h = true
 
-[node name="PlantaM30" type="Sprite2D" parent="sprites/Decoracion" unique_id=1505193271]
-z_index = 1
+[node name="EnredaderaM31" type="Sprite2D" parent="sprites/Decoracion" index="58" unique_id=1712034817]
+z_index = -6
 texture_filter = 1
-position = Vector2(1608.5487, 2)
-scale = Vector2(0.23333333, 0.23333333)
-texture = ExtResource("18_c6out")
-centered = false
-offset = Vector2(-54, -108)
-flip_h = true
-
-[node name="EnredaderaM31" type="Sprite2D" parent="sprites/Decoracion" unique_id=1712034817]
-z_index = 1
-texture_filter = 1
-position = Vector2(1568.6079, 2)
+position = Vector2(1563, -42)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("20_se0en")
 centered = false
 offset = Vector2(-61.5, -159)
 flip_h = true
 
-[node name="RaicesM32" type="Sprite2D" parent="sprites/Decoracion" unique_id=1428116928]
-z_index = 1
-texture_filter = 1
-position = Vector2(1329.3274, 2)
-scale = Vector2(0.16666667, 0.16666667)
-texture = ExtResource("21_25jdb")
-centered = false
-offset = Vector2(-274.5, -174)
-flip_h = true
-
-[node name="ArbustoM33" type="Sprite2D" parent="sprites/Decoracion" unique_id=1777824432]
-z_index = 1
-texture_filter = 1
-position = Vector2(715.2741, 2)
-scale = Vector2(0.093333334, 0.093333334)
-texture = ExtResource("22_bw8ov")
-centered = false
-offset = Vector2(-225, -309)
-flip_h = true
-
-[node name="RocaM34" type="Sprite2D" parent="sprites/Decoracion" unique_id=924897582]
+[node name="RocaM34" type="Sprite2D" parent="sprites/Decoracion" index="59" unique_id=924897582]
 z_index = 1
 texture_filter = 1
 position = Vector2(2349.5151, -14)
@@ -701,59 +569,22 @@ centered = false
 offset = Vector2(-73.5, -87)
 flip_h = true
 
-[node name="RamaSecaM35" type="Sprite2D" parent="sprites/Decoracion" unique_id=1192984613]
-z_index = 1
+[node name="RamaSecaM35" type="Sprite2D" parent="sprites/Decoracion" index="60" unique_id=1192984613]
+z_index = -7
 texture_filter = 1
-position = Vector2(1834.3749, 2)
+position = Vector2(1745, -36)
 scale = Vector2(0.16666667, 0.16666667)
 texture = ExtResource("24_sv26s")
 centered = false
 offset = Vector2(-195, -111)
 flip_h = true
 
-[node name="RaizMarcada0" type="Node2D" parent="sprites/Decoracion" unique_id=957924951 instance=ExtResource("25_6wrvj")]
-z_index = 1
-texture_filter = 1
-position = Vector2(1249.3671, -14)
-scale = Vector2(0.77147317, 0.77147317)
-
-[node name="RaizMarcada1" type="Node2D" parent="sprites/Decoracion" unique_id=1854161962 instance=ExtResource("25_6wrvj")]
-z_index = 1
-texture_filter = 1
-position = Vector2(1426.0677, 2)
-scale = Vector2(0.7657136, 0.7657136)
-
-[node name="RaizMarcada2" type="Node2D" parent="sprites/Decoracion" unique_id=738801708 instance=ExtResource("25_6wrvj")]
-z_index = 1
-texture_filter = 1
-position = Vector2(1654.6873, 2)
-scale = Vector2(0.6355963, 0.6355963)
-
-[node name="RaizMarcada3" type="Node2D" parent="sprites/Decoracion" unique_id=402344246 instance=ExtResource("25_6wrvj")]
-z_index = 1
-texture_filter = 1
-position = Vector2(1850.3665, 2)
-scale = Vector2(0.62152296, 0.62152296)
-
-[node name="RaizMarcada4" type="Node2D" parent="sprites/Decoracion" unique_id=1932179432 instance=ExtResource("25_6wrvj")]
-z_index = 1
-texture_filter = 1
-position = Vector2(1998.244, 2)
-scale = Vector2(0.5287137, 0.5287137)
-
-[node name="RaizMarcada5" type="Node2D" parent="sprites/Decoracion" unique_id=805319994 instance=ExtResource("25_6wrvj")]
-z_index = 1
-texture_filter = 1
-position = Vector2(2177.4912, 2)
-scale = Vector2(0.68202573, 0.68202573)
-
-[node name="ArbolEnergia" type="Node2D" parent="sprites/Decoracion" unique_id=1699909116 instance=ExtResource("9_r3wab")]
+[node name="ArbolEnergia" parent="sprites/Decoracion" index="61" unique_id=1699909116 instance=ExtResource("9_r3wab")]
 z_index = -5
-texture_filter = 1
-position = Vector2(780, 4)
+position = Vector2(777, 18)
 scale = Vector2(1.4, 1.4)
 
-[node name="InteractuarArbol" type="Area2D" parent="sprites/Decoracion/ArbolEnergia" unique_id=817409664]
+[node name="InteractuarArbol" type="Area2D" parent="sprites/Decoracion/ArbolEnergia" index="1" unique_id=817409664]
 unique_name_in_owner = true
 position = Vector2(0, -34)
 scale = Vector2(0.71428573, 0.71428573)
@@ -763,23 +594,16 @@ dialogue_path = "res://sistemas/dialogue_system/dialogues/cap1/c1_e3_arbol.json"
 one_shot = true
 interaction_key = "interactuar"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="sprites/Decoracion/ArbolEnergia/InteractuarArbol" unique_id=999769607]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="sprites/Decoracion/ArbolEnergia/InteractuarArbol" index="0" unique_id=999769607]
+position = Vector2(-4, 2.5999985)
 shape = SubResource("RectangleShape2D_0b2io")
 
-[node name="RaizEnergia" type="Node2D" parent="sprites/Decoracion" unique_id=879396496 instance=ExtResource("25_6wrvj")]
+[node name="RaizEnergia" parent="sprites/Decoracion" index="62" unique_id=879396496 instance=ExtResource("25_6wrvj")]
 unique_name_in_owner = true
-z_index = 1
-texture_filter = 1
-position = Vector2(2200, 2)
+z_index = -6
+position = Vector2(2198, 7)
 
-[node name="Halo" parent="sprites/Decoracion/RaizEnergia" index="1"]
-modulate = Color(0.85, 0.95, 1.4, 0.95)
-scale = Vector2(1, 1)
-
-[node name="Sprite2D" parent="sprites/Decoracion/RaizEnergia" index="0"]
-modulate = Color(1.5, 1.6, 1.9, 1)
-
-[node name="InteractuarRaiz" type="Area2D" parent="sprites/Decoracion/RaizEnergia" unique_id=1685043077]
+[node name="InteractuarRaiz" type="Area2D" parent="sprites/Decoracion/RaizEnergia" index="2" unique_id=1685043077]
 unique_name_in_owner = true
 position = Vector2(0, -14)
 script = ExtResource("26_18id7")
@@ -787,7 +611,8 @@ id = "raiz"
 offset_icono = Vector2(0, -60)
 interaction_key = "interactuar"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="sprites/Decoracion/RaizEnergia/InteractuarRaiz" unique_id=1377554579]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="sprites/Decoracion/RaizEnergia/InteractuarRaiz" index="0" unique_id=1377554579]
+position = Vector2(0, -13)
 shape = SubResource("RectangleShape2D_fq8cx")
 
 [node name="Oleada1" type="Node2D" parent="enemigos" parent_id_path=PackedInt32Array(542734384) index="0" unique_id=2000986022]
@@ -795,13 +620,13 @@ unique_name_in_owner = true
 script = ExtResource("28_n5x4b")
 escenas = Array[PackedScene]([ExtResource("29_s624u")])
 
-[node name="Spawn1" type="Marker2D" parent="enemigos/Oleada1" unique_id=983667927]
+[node name="Spawn1" type="Marker2D" parent="enemigos/Oleada1" index="0" unique_id=983667927]
 position = Vector2(1100, -4)
 
-[node name="Spawn2" type="Marker2D" parent="enemigos/Oleada1" unique_id=1931970634]
+[node name="Spawn2" type="Marker2D" parent="enemigos/Oleada1" index="1" unique_id=1931970634]
 position = Vector2(1170, -4)
 
-[node name="Spawn3" type="Marker2D" parent="enemigos/Oleada1" unique_id=20293811]
+[node name="Spawn3" type="Marker2D" parent="enemigos/Oleada1" index="2" unique_id=20293811]
 position = Vector2(1240, -4)
 
 [node name="Oleada2" type="Node2D" parent="enemigos" parent_id_path=PackedInt32Array(542734384) index="1" unique_id=1001775553]
@@ -809,20 +634,20 @@ unique_name_in_owner = true
 script = ExtResource("28_n5x4b")
 escenas = Array[PackedScene]([ExtResource("29_s624u"), ExtResource("29_s624u"), ExtResource("30_dm7gi")])
 
-[node name="Spawn1" type="Marker2D" parent="enemigos/Oleada2" unique_id=1911163262]
+[node name="Spawn1" type="Marker2D" parent="enemigos/Oleada2" index="0" unique_id=1911163262]
 position = Vector2(1650, -4)
 
-[node name="Spawn2" type="Marker2D" parent="enemigos/Oleada2" unique_id=1317749499]
+[node name="Spawn2" type="Marker2D" parent="enemigos/Oleada2" index="1" unique_id=1317749499]
 position = Vector2(1720, -4)
 
-[node name="Spawn3" type="Marker2D" parent="enemigos/Oleada2" unique_id=250373624]
+[node name="Spawn3" type="Marker2D" parent="enemigos/Oleada2" index="2" unique_id=250373624]
 position = Vector2(1800, -60)
 
 [node name="BloqueoArbol" type="StaticBody2D" parent="transaccion" parent_id_path=PackedInt32Array(217721086) index="0" unique_id=809743759]
 unique_name_in_owner = true
 position = Vector2(1000, -100)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="transaccion/BloqueoArbol" unique_id=129509220]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="transaccion/BloqueoArbol" index="0" unique_id=129509220]
 shape = SubResource("RectangleShape2D_sou2r")
 
 [node name="SpawnPoint" type="Marker2D" parent="transaccion" parent_id_path=PackedInt32Array(217721086) index="1" unique_id=1182314844]
@@ -833,13 +658,13 @@ door_id = "inicio"
 [node name="MuroIzquierdo" type="StaticBody2D" parent="transaccion" parent_id_path=PackedInt32Array(217721086) index="2" unique_id=945840411]
 position = Vector2(-8, -150)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="transaccion/MuroIzquierdo" unique_id=965950597]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="transaccion/MuroIzquierdo" index="0" unique_id=965950597]
 shape = SubResource("RectangleShape2D_p7tcs")
 
 [node name="MuroDerecho" type="StaticBody2D" parent="transaccion" parent_id_path=PackedInt32Array(217721086) index="3" unique_id=858386376]
 position = Vector2(2568, -150)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="transaccion/MuroDerecho" unique_id=1761663134]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="transaccion/MuroDerecho" index="0" unique_id=1761663134]
 shape = SubResource("RectangleShape2D_yuh55")
 
 [node name="Salida" type="Area2D" parent="transaccion" parent_id_path=PackedInt32Array(217721086) index="4" unique_id=2101666479]
@@ -849,20 +674,23 @@ script = ExtResource("32_7r21q")
 next_scene_path = "res://capitulos/cap1/escenas/c1_e4_lumenar.tscn"
 destination_door_id = "inicio"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="transaccion/Salida" unique_id=709739301]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="transaccion/Salida" index="0" unique_id=709739301]
 shape = SubResource("RectangleShape2D_g8vrk")
 
 [node name="BloqueoSalida" type="StaticBody2D" parent="transaccion" parent_id_path=PackedInt32Array(217721086) index="5" unique_id=987845806]
 unique_name_in_owner = true
 position = Vector2(2450, -100)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="transaccion/BloqueoSalida" unique_id=825307904]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="transaccion/BloqueoSalida" index="0" unique_id=825307904]
 shape = SubResource("RectangleShape2D_m6lsu")
 
-[node name="TintePaisaje" type="CanvasModulate" parent="." parent_id_path=PackedInt32Array(928974403) index="7" unique_id=1757542]
+[node name="TintePaisaje" type="CanvasModulate" parent="." index="7" unique_id=1757542]
 unique_name_in_owner = true
 
-[node name="Director" type="Node" parent="." parent_id_path=PackedInt32Array(928974403) index="8" unique_id=1801249997]
+[node name="Director" type="Node" parent="." index="8" unique_id=1801249997]
 script = ExtResource("33_a6cl1")
 habilidades_iniciales = Array[String](["ataque_basico", "dash", "habilidad_1"])
 zoom_camara = 2.6
+
+[editable path="sprites/Fondo/ParallaxBosque"]
+[editable path="sprites/Fondo/ParallaxMarchito"]

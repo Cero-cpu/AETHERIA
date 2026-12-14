@@ -9,6 +9,21 @@ var _cam_jugador: Camera2D
 var _tienda: Interactuable
 var _luces_falladas := false
 
+func _ready() -> void:
+	super._ready()
+	_polen_dorado()
+
+## Las motas de la calle son polen dorado (2x2 px) en vez de chispas teal: luz natural, no cristal.
+func _polen_dorado() -> void:
+	for p in get_tree().get_nodes_in_group("corrientes_particulas"):
+		if p is CPUParticles2D:
+			p.texture = load("res://assets/cap1/efectos/polen_luz.png")
+			p.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			p.color = Color("#f5cc61")
+			p.color.a = 0.75
+			p.scale_amount_min = 1.0
+			p.scale_amount_max = 1.0
+
 func audio_escena() -> Dictionary:
 	return {"musica": "lumenar", "ambiente": ["viento"]}
 

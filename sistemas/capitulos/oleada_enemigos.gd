@@ -28,6 +28,7 @@ func iniciar() -> void:
 		add_child(e)
 		if e is Node2D:
 			e.global_position = spawns[i].global_position
+			sacar_del_suelo(e)
 		enemigos.append(e)
 		_pendientes += 1
 		if e.has_signal("enemigo_muerto"):
@@ -42,3 +43,25 @@ func _contar(e: Node) -> void:
 	_pendientes -= 1
 	if _pendientes <= 0:
 		oleada_completada.emit()
+
+## Un spawn colocado dentro del tilemap deja al enemigo incrustado y congelado en el aire (no se despenetra).
+## Lo sube en pasos de 4 px hasta que su colision (capa 1) quede libre. Sirve para cualquier CharacterBody2D.
+static func sacar_del_suelo(e: Node2D, max_px := 160.0) -> void:
+	if not (e is CharacterBody2D) or not e.is_inside_tree():
+		return
+	var cs := e.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if cs == null or cs.shape == null:
+		return
+	var espacio := e.get_world_2d().direct_space_state
+	var q := PhysicsShapeQueryParameters2D.new()
+	q.shape = cs.shape
+	q.collision_mask = 1
+	q.margin = 0.0
+	var subido := 0.0
+	while subido <= max_px:
+		q.transform = Transform2D(cs.global_rotation, cs.global_position + Vector2(0.0, -subido))
+		if espacio.intersect_shape(q, 1).is_empty():
+			break
+		subido += 4.0
+	if subido > 0.0 and subido <= max_px:
+		e.global_position.y -= subido

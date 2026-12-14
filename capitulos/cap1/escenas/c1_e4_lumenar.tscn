@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://caltusnl5g033"]
 
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/arbol_gigante.tscn" id="arbol"]
-[ext_resource type="PackedScene" path="res://capitulos/cap1/escenas/piezas_e4/automata_e4.tscn" id="automata"]
+[ext_resource type="PackedScene" path="res://capitulos/cap1/npcs/automata_npc.tscn" id="automata"]
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/barril.tscn" id="barril"]
 [ext_resource type="PackedScene" uid="uid://cyub4fq62c4vy" path="res://niveles/base/Nivel_Base.tscn" id="base"]
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/cajas.tscn" id="cajas"]
@@ -437,17 +437,8 @@ shape = SubResource("ZonaTienda")
 [node name="Automatas" type="Node2D" parent="." index="14" unique_id=959819349]
 z_index = 4
 
-[node name="AutomataA" parent="Automatas" index="0" unique_id=2048090455 instance=ExtResource("automata")]
-position = Vector2(227, 0)
-x_min = 70.0
-x_max = 520.0
-velocidad = 24.0
-
-[node name="AutomataB" parent="Automatas" index="1" unique_id=2005106449 instance=ExtResource("automata")]
-position = Vector2(1180, 0)
-x_min = 1060.0
-x_max = 1440.0
-velocidad = 30.0
+[node name="Vigia" parent="Automatas" index="0" unique_id=1247495688 instance=ExtResource("automata")]
+position = Vector2(941, 0)
 
 [node name="Director" type="Node" parent="." index="15" unique_id=1468055907]
 script = ExtResource("director")

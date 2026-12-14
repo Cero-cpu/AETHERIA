@@ -182,7 +182,7 @@ func ocultar_carga_convergencia() -> void:
 func mostrar_carga_convergencia(actual: int, total: int) -> void:
 	total = maxi(total, 1)
 	actual = clampi(actual, 0, total)
-	_lbl_convergencia.text = "CONVERGENCIA  %d / %d" % [actual, total]
+	_lbl_convergencia.text = "LUZ DE LUMENAR  %d / %d" % [actual, total]
 	if _orbes.size() != total:
 		_reconstruir_orbes(total)
 	for i in _orbes.size():
@@ -642,7 +642,7 @@ func _construir_zona_superior() -> void:
 	hc.add_theme_constant_override("separation", 18)
 	hc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel_conv.add_child(hc)
-	_lbl_convergencia = _label("CONVERGENCIA", 18, Color(0.78, 0.65, 1.0))
+	_lbl_convergencia = _label("LUZ DE LUMENAR", 18, Color(0.78, 0.65, 1.0))
 	_lbl_convergencia.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hc.add_child(_lbl_convergencia)
 	_fila_orbes = HBoxContainer.new()
