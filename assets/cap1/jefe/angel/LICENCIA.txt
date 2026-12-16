@@ -1,0 +1,12 @@
+Guardiana del Velo (ángel) — hojas de sprites de 256 px, pies en y=240.
+Origen: "Angel boss.zip" aportado por el autor del juego (2026-12-15), animaciones generadas con IA (PixelLab).
+Montaje y arreglos (2026-12-16):
+- idle, alzar, barrido, herida, idle2, magia: del zip (alzar = "preparing attack" ida y vuelta;
+  barrido = preparing attack + ending attack + recuperación).
+- golpe_suelo: fotogramas 0-11 de "starting phase 2 anim" (clava la guadaña) + recuperación generada.
+- pierde: loosing phase 1 start + mid + end (el final se apoyó en el suelo: venía 26 px elevado).
+- Generadas nuevas con IA (PixelLab pixminimax, fijando primer/último fotograma de las hojas del zip):
+  despertar (sustituye el final de "starting phase 2", que cambiaba el diseño de las alas),
+  recuperaciones de barrido/golpe_suelo/magia, golpe2 (golpe de la fase mágica) y derrota (fase mágica).
+- orbe_luz.png: generado con IA (PixelLab pixflux + pixminimax).
+Uso según https://pixellab.ai/termsofservice.

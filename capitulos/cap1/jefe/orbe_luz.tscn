@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://capitulos/cap1/jefe/orbe_luz.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/cap1/jefe/angel/orbe_luz.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o0"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1"]
+atlas = ExtResource("2")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2"]
+atlas = ExtResource("2")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3"]
+atlas = ExtResource("2")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4"]
+atlas = ExtResource("2")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o5"]
+atlas = ExtResource("2")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6"]
+atlas = ExtResource("2")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7"]
+atlas = ExtResource("2")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_orbe"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_o0")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_o1")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_o2")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_o3")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_o4")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_o5")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_o6")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_o7")}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_orbe"]
+radius = 8.0
+
+[node name="OrbeLuz" type="Area2D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_orbe")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_orbe")

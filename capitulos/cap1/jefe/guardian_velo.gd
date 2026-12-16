@@ -18,11 +18,13 @@ signal convergencia_lista ## justo antes de la secuencia final
 @export var dano_onda := 12.0
 @export var dano_fragmento := 12.0
 @export var dano_barrido := 14.0
+@export var dano_orbe := 12.0
 @export var escala_jefe := 0.185 ## alto del jefe ≈ 130 px (lo mismo que el hurtbox)
 
 const ESC_ONDA := preload("res://capitulos/cap1/jefe/onda_suelo.tscn")
 const ESC_FRAGMENTO := preload("res://capitulos/cap1/jefe/fragmento_caida.tscn")
 const ESC_BARRIDO := preload("res://capitulos/cap1/jefe/barrido.tscn")
+const ESC_ORBE := preload("res://capitulos/cap1/jefe/orbe_luz.tscn")
 const ESC_PUNTO := preload("res://capitulos/cap1/jefe/punto_vulnerable.tscn")
 const ESC_CORRIENTE := preload("res://capitulos/cap1/jefe/corriente_magica.tscn")
 const SHADER := preload("res://capitulos/cap1/jefe/capas_velo.gdshader")
@@ -36,21 +38,16 @@ const FRAMES_IDLE := [10, 11, 12, 13, 14, 15, 16, 17, 16, 15, 14, 13, 12, 11]
 const FRAMES_BRAZO := [20, 21, 22, 23, 24, 25, 26]
 const CENTRO_Y := -75.0 ## centro visual del cuerpo respecto a los pies
 const OFFSETS_PUNTOS := [Vector2(34, -30), Vector2(34, -75), Vector2(34, -120)] ## corazones en columna, misma x y separación 45 px
-## Sprite animado (diseño nuevo). idle y desafia (alza_espada.png) van a la misma escala;
-## hit (hit_golpeada.png) viene dibujada a la mitad: se compensa para que no cambie de tamaño.
-## Las animaciones de PixelLab (frames de 256) dibujan a la jefa al 30 % de idle: se compensa con 1/0.3.
-const ESC_PL := 1.0 / 0.3
-const ANIM_ESCALA := {"idle": 1.0, "desafia": 1.0, "hit": 2.0,
-	"golpe_suelo": ESC_PL, "barrido": ESC_PL, "herida": ESC_PL, "derrota": ESC_PL}
-const ANIM_PIES := {"idle": 354.0, "desafia": 391.0, "hit": 166.0,
-	"golpe_suelo": 118.0, "barrido": 118.0, "herida": 118.0, "derrota": 118.0} ## px del centro del frame a los pies
-const FPS_DESAFIA := 12.0
-## Tramos de alza_espada usados como ataque: 0→PICO levanta la lanza (carga), PICO→GOLPE la descarga.
-const PICO := 28
-const GOLPE := 40
-## Animaciones de ataque: [frame donde se sostiene la carga, frame del impacto]. Las que no son "desafia"
-## no se rebobinan: tras el impacto siguen hasta el final (recuperación) y vuelven solas a idle.
-const ANIM_ATAQUE := {"desafia": [PICO, GOLPE], "golpe_suelo": [2, 3], "barrido": [2, 3]}
+## Sprite animado: hojas de «Angel boss» (assets/cap1/jefe/angel, frames de 256 con los pies en y=240).
+## ESC_ANGEL deja a la jefa a la misma altura en pantalla que el diseño anterior (≈130 px).
+## Forma 1 (con guadaña): idle, alzar, golpe_suelo, barrido, herida.
+## Transición: pierde (cae de rodillas, suelta el arma y se levanta) -> despertar.
+## Forma 2 (magia, sin arma): idle2, magia, golpe2, derrota.
+const ESC_ANGEL := 1.0 / 0.3 * 0.956
+const PIES_ANGEL := 112.0 ## px del centro del frame (128) a los pies (240)
+## Animaciones de ataque: [frame donde se sostiene la carga, frame del impacto]. Tras el impacto siguen
+## hasta el final (la recuperación está dibujada) y vuelven solas al idle de su forma.
+const ANIM_ATAQUE := {"alzar": [8, 8], "golpe_suelo": [5, 7], "barrido": [8, 12], "magia": [6, 7]}
 
 @onready var _cuerpo: Node2D = $Cuerpo
 @onready var _aura: Sprite2D = $Cuerpo/Aura
@@ -95,7 +92,8 @@ var _barrera := 0.0 ## 0..1 progreso de la barrera
 var _energia := 0.0
 var _desintegrando := false
 var _anim_meta := -1 ## frame de la animación de ataque en el que se detiene
-var _anim_atk := "desafia" ## animación del ataque en curso
+var _anim_atk := "alzar" ## animación del ataque en curso
+var _forma := 1 ## 1 = con guadaña, 2 = magia (tras perder la fase 1)
 var _frame_normal := -1 ## al llegar a este frame la animación vuelve a su velocidad normal
 var _aura_k := 1.0 ## multiplica la opacidad del aura (la entrada la enciende de 0 a 1)
 signal _continuar_final_sig
@@ -195,9 +193,9 @@ func entrada(cam_jugador: Camera2D, corta := false) -> void:
 		cam.queue_free()
 	_aura_k = 1.0
 
-## Alza la alabarda al cielo (desafia hasta PICO), ruge con el aura estallando y vuelve al reposo.
+## Alza la guadaña (alzar), ruge con el aura estallando y vuelve al reposo.
 func _gesto_desafio(subida: float, sostener: float) -> void:
-	_cargar(subida, "desafia")
+	_cargar(subida, "alzar")
 	await get_tree().create_timer(subida, false).timeout
 	Audio.sfx("jefe_rugido")
 	_flash(0.9)
@@ -288,10 +286,6 @@ func _preparar_animado() -> void:
 		return
 	for n in [_nucleo, _capa1, _capa2, _astillas]:
 		n.visible = false
-	var sf := _sprite.sprite_frames
-	for a in ["desafia", "hit"]:
-		if sf.has_animation(a):
-			sf.set_animation_loop(a, false)   # se juegan una vez y vuelven a idle
 	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_sprite.animation_changed.connect(_ajustar_sprite)
 	_sprite.animation_finished.connect(_on_anim_terminada)
@@ -300,16 +294,18 @@ func _preparar_animado() -> void:
 	_ajustar_sprite()
 
 func _ajustar_sprite() -> void:
-	var a := String(_sprite.animation)
-	var k: float = escala_jefe * float(ANIM_ESCALA.get(a, 1.0))
+	var k: float = escala_jefe * ESC_ANGEL
 	_sprite.scale = Vector2(k, k)
-	_sprite.position = Vector2(0.0, -float(ANIM_PIES.get(a, 354.0)) * k)   # pies en el origen
+	_sprite.position = Vector2(0.0, -PIES_ANGEL * k)   # pies en el origen
+
+func _idle() -> String:
+	return "idle2" if _forma == 2 else "idle"
 
 func _on_anim_terminada() -> void:
-	if _sprite.animation == &"derrota":
-		return   # se queda arrodillada en el último frame
-	if _sprite.animation != &"idle":
-		_sprite.play("idle")
+	if _sprite.animation in [&"derrota", &"pierde", &"despertar"]:
+		return   # derrota se queda arrodillada; la transformación la encadena _transformar()
+	if String(_sprite.animation) != _idle():
+		_sprite.play(_idle())
 
 func _on_frame_cambiado() -> void:
 	if String(_sprite.animation) != _anim_atk:
@@ -334,11 +330,11 @@ func _animar(anim: String, respaldo := "") -> void:
 	_sprite.play(anim)
 
 ## Carga: lleva la animación de ataque `anim` hasta su frame de carga en `dur` segundos y la mantiene ahí.
-func _cargar(dur: float, anim := "desafia") -> void:
+func _cargar(dur: float, anim := "") -> void:
 	if _sprite == null:
 		return
-	if not _sprite.sprite_frames.has_animation(anim):
-		anim = "desafia"
+	if anim == "" or not _sprite.sprite_frames.has_animation(anim):
+		anim = "magia" if _forma == 2 else "alzar"
 	_anim_atk = anim
 	var pico: int = ANIM_ATAQUE[anim][0]
 	_sprite.stop()
@@ -346,27 +342,22 @@ func _cargar(dur: float, anim := "desafia") -> void:
 	_frame_normal = -1
 	_sprite.play(anim, (maxi(pico, 1) / _fps(anim)) / maxf(dur, 0.05))
 
-## Golpe: llega al frame de impacto en `dur` segundos. "desafia" se queda ahí; las demás siguen solas
-## hasta el final a velocidad normal (la recuperación ya está dibujada) y vuelven a idle.
+## Golpe: llega al frame de impacto en `dur` segundos y sigue sola hasta el final a velocidad normal
+## (la recuperación ya está dibujada); luego vuelve al idle de su forma.
 func _golpe(dur: float) -> void:
 	if _sprite == null or String(_sprite.animation) != _anim_atk:
 		return
 	var golpe: int = ANIM_ATAQUE[_anim_atk][1]
-	if _anim_atk == "desafia":
-		_anim_meta = golpe
-	else:
-		_anim_meta = -1
-		_frame_normal = golpe
+	_anim_meta = -1
+	_frame_normal = golpe
 	_sprite.play(_anim_atk, (maxi(golpe - _sprite.frame, 1) / _fps(_anim_atk)) / maxf(dur, 0.05))
 
-## Vuelve a la pose de reposo: "desafia" se rebobina hasta el frame 0; las demás terminan hacia delante.
-func _soltar(dur: float) -> void:
+## Vuelve a la pose de reposo: la animación termina hacia delante (alzar baja la guadaña).
+func _soltar(_dur: float) -> void:
 	if _sprite == null or String(_sprite.animation) != _anim_atk:
 		return
 	_anim_meta = -1
-	if _anim_atk == "desafia":
-		_sprite.play("desafia", -(maxi(_sprite.frame, 1) / FPS_DESAFIA) / maxf(dur, 0.05))
-	elif not _sprite.is_playing() or _frame_normal >= 0:
+	if not _sprite.is_playing() or _frame_normal >= 0:
 		_frame_normal = -1
 		_sprite.play(_anim_atk)
 
@@ -587,7 +578,7 @@ func _actualizar_barra() -> void:
 func _on_punto_destruido(_p: PuntoVulnerable) -> void:
 	Audio.sfx("hechizo_impacto")
 	_actualizar_barra()
-	_animar("herida", "hit")
+	_animar("herida")
 	_flash(0.6)
 	_sacudir(5.0, 0.3)
 	var vivos := 0
@@ -602,9 +593,9 @@ func _fase_3() -> void:
 	var g := _gen
 	Hud.ocultar_jefe()
 	Hud.ocultar_indicacion()
-	Hud.mostrar_objetivo("Recoge las 4 luces de Lumenar")
-	await _rugido(1.1)
+	await _transformar(g)
 	if not _valido(g): return
+	Hud.mostrar_objetivo("Recoge las 4 luces de Lumenar")
 	_energia = 1.2
 	_corrientes_base = int(EstadoJuego.ingredientes.get("corriente", 0))
 	_corrientes = 0
@@ -636,6 +627,8 @@ func _on_ingrediente(id: String, total: int) -> void:
 	_barrera = _corrientes / 4.0
 	Hud.mostrar_carga_convergencia(_corrientes, 4)
 	_flash(0.35)
+	if _sprite and _sprite.animation == &"idle2":
+		_animar("golpe2")   # cada luz de Lumenar la hiere
 	if _corrientes >= 4:
 		_final_listo = true
 		_gen += 1 # detiene el bucle de ataques
@@ -711,7 +704,7 @@ func _secuencia_final() -> void:
 	for m in _mats:
 		dis.tween_property(m, "shader_parameter/desintegrar", 1.0, 1.7).set_ease(Tween.EASE_IN)
 	if _sprite:
-		_animar("derrota", "hit")   # cae de rodillas y se desvanece ya arrodillada
+		_animar("derrota")   # cae de rodillas y se desvanece ya arrodillada
 		dis.tween_property(_sprite, "modulate:a", 0.0, 1.4).set_ease(Tween.EASE_IN).set_delay(0.7)
 	dis.tween_property(_aura, "modulate:a", 0.0, 1.4)
 	for s in _shards:
@@ -743,8 +736,10 @@ func _bucle_ataques(g: int, factor_pausa: float) -> void:
 				if not await _atk_onda(2, factor_pausa, g): return
 			"fragmentos":
 				if not await _atk_fragmentos(5 if fase == 2 else 6, g): return
-			"barrido":
-				if not await _atk_barrido(randf() < 0.5, g): return
+			"barrido":   # en la forma mágica ya no tiene guadaña: orbes de luz
+				if _forma == 2:
+					if not await _atk_orbes(g): return
+				elif not await _atk_barrido(randf() < 0.5, g): return
 		if not await _esp(1.3 * factor_pausa, g): return
 
 func _dir_al_jugador() -> float:
@@ -762,7 +757,7 @@ func _atk_onda(cantidad: int, _factor: float, g: int) -> bool:
 		onda.global_position = Vector2(global_position.x + dir * 60.0, _suelo_y)
 		onda.configurar(dir, 0.7, 175.0, dano_onda, arena_izq, arena_der)
 		Audio.sfx("jefe_onda")
-		_cargar(0.6, "golpe_suelo")
+		_cargar(0.6, "magia" if _forma == 2 else "golpe_suelo")
 		if not await _esp(0.7, g): return false
 		_golpe(0.12)                 # la lanza baja y suelta la onda
 		Audio.sfx("jefe_impacto", -6.0)
@@ -795,7 +790,7 @@ func _atk_fragmentos(cantidad: int, g: int) -> bool:
 				libre = false
 		if libre:
 			xs.append(x)
-	_cargar(0.6)                     # alza la lanza y convoca los fragmentos
+	_cargar(0.6)                     # alza la guadaña (o las manos) y convoca los fragmentos
 	_energia_pulso(0.8)
 	for i in xs.size():
 		var x := xs[i]
@@ -822,6 +817,52 @@ func _atk_barrido(alto: bool, g: int) -> bool:
 	if not await _esp(0.65, g): return false
 	_soltar(0.4)
 	return true
+
+## Forma mágica: conjura 3 orbes en las manos; cada uno apunta (línea roja) y sale hacia Vespera.
+func _atk_orbes(g: int) -> bool:
+	_cargar(0.5, "magia")
+	_energia_pulso(0.8)
+	if not await _esp(0.45, g): return false
+	for i in 3:
+		var o: OrbeLuz = ESC_ORBE.instantiate()
+		_ataques.add_child(o)
+		o.global_position = global_position + Vector2(_lado * (14.0 + 10.0 * i), -122.0 + 14.0 * i)
+		o.configurar(jugador, 0.55 + 0.25 * i, 210.0, dano_orbe, arena_izq, arena_der)
+		if not await _esp(0.2, g): return false
+	if not await _esp(0.6, g): return false
+	_golpe(0.1)                      # suelta el hechizo
+	_flash(0.35)
+	if not await _esp(0.7, g): return false
+	return true
+
+## Pierde la fase 1: cae de rodillas, suelta la guadaña y se levanta sin ella; luego despierta su poder
+## (alas abiertas, aura y destello) y pasa a la forma mágica.
+func _transformar(g: int) -> void:
+	if _sprite == null:
+		_forma = 2
+		return
+	Audio.sfx("hechizo_impacto")
+	_sacudir(5.0, 0.4)
+	_flash(0.6)
+	_animar("pierde")
+	await _sprite.animation_finished
+	if not _valido(g): return
+	_forma = 2
+	_animar("despertar")
+	Audio.sfx("jefe_rugido")
+	await get_tree().create_timer(0.55, false).timeout   # alas abiertas del todo
+	if not _valido(g): return
+	_flash(0.9)
+	_sacudir(6.0, 0.8)
+	_energia_pulso(1.4)
+	var s0 := _aura.scale
+	var ta := create_tween()
+	ta.tween_property(_aura, "scale", s0 * 1.9, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	ta.tween_property(_aura, "scale", s0, 0.9).set_trans(Tween.TRANS_SINE)
+	if _sprite.animation == &"despertar" and _sprite.is_playing():
+		await _sprite.animation_finished
+	if not _valido(g): return
+	_sprite.play("idle2")
 
 # ----------------------------------------------------------- efectos -------
 func _energia_pulso(k: float) -> void:

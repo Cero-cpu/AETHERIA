@@ -147,11 +147,29 @@ func _auto() -> void:
 	jugador.global_position = Vector2(-300, -30)
 	# --- fase 3
 	_chk(jefe.fase == 3, "paso a fase 3")
-	await _esperar(2.0)
+	# transformación: pierde la fase 1 (cae de rodillas, suelta la guadaña) y despierta la forma mágica
 	jugador.invulnerable = true
+	var tt := 0.0
+	jugador.global_position = Vector2(jefe.global_position.x - 150.0, -30)   # cámara cerca para las capturas
+	while get_tree().get_nodes_in_group("corrientes_jefe").size() < 4 and tt < 10.0:
+		if tt >= 4.0:
+			jugador.global_position = Vector2(-300, -30)   # lejos de donde aparecen las luces
+		await _esperar(0.25)
+		tt += 0.25
+		if is_equal_approx(tt, 1.5):
+			await _cap("f3_pierde")
+		elif is_equal_approx(tt, 3.75):
+			await _cap("f3_despertar")
+	_chk(jefe._forma == 2, "transformación a la forma mágica (%.1f s)" % tt)
+	await _esperar(0.6)
 	await _cap("f3_corrientes")
 	var cs := get_tree().get_nodes_in_group("corrientes_jefe")
 	_chk(cs.size() == 4, "4 corrientes magicas")
+	var orbe := await _esperar_ataque("OrbeLuz", 12.0)
+	_chk(orbe != null, "fase 3: aparecen orbes de luz (ataque mágico)")
+	await _esperar(0.9)
+	await _cap("f3_orbes")
+	jugador.invulnerable = true
 	var i := 0
 	for c in cs:
 		if is_instance_valid(c):
