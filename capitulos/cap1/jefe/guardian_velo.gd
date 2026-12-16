@@ -38,12 +38,19 @@ const CENTRO_Y := -75.0 ## centro visual del cuerpo respecto a los pies
 const OFFSETS_PUNTOS := [Vector2(34, -30), Vector2(34, -75), Vector2(34, -120)] ## corazones en columna, misma x y separación 45 px
 ## Sprite animado (diseño nuevo). idle y desafia (alza_espada.png) van a la misma escala;
 ## hit (hit_golpeada.png) viene dibujada a la mitad: se compensa para que no cambie de tamaño.
-const ANIM_ESCALA := {"idle": 1.0, "desafia": 1.0, "hit": 2.0}
-const ANIM_PIES := {"idle": 354.0, "desafia": 391.0, "hit": 166.0} ## px del centro del frame a los pies
+## Las animaciones de PixelLab (frames de 256) dibujan a la jefa al 30 % de idle: se compensa con 1/0.3.
+const ESC_PL := 1.0 / 0.3
+const ANIM_ESCALA := {"idle": 1.0, "desafia": 1.0, "hit": 2.0,
+	"golpe_suelo": ESC_PL, "barrido": ESC_PL, "herida": ESC_PL, "derrota": ESC_PL}
+const ANIM_PIES := {"idle": 354.0, "desafia": 391.0, "hit": 166.0,
+	"golpe_suelo": 118.0, "barrido": 118.0, "herida": 118.0, "derrota": 118.0} ## px del centro del frame a los pies
 const FPS_DESAFIA := 12.0
 ## Tramos de alza_espada usados como ataque: 0→PICO levanta la lanza (carga), PICO→GOLPE la descarga.
 const PICO := 28
 const GOLPE := 40
+## Animaciones de ataque: [frame donde se sostiene la carga, frame del impacto]. Las que no son "desafia"
+## no se rebobinan: tras el impacto siguen hasta el final (recuperación) y vuelven solas a idle.
+const ANIM_ATAQUE := {"desafia": [PICO, GOLPE], "golpe_suelo": [2, 3], "barrido": [2, 3]}
 
 @onready var _cuerpo: Node2D = $Cuerpo
 @onready var _aura: Sprite2D = $Cuerpo/Aura
@@ -87,7 +94,10 @@ var _shards: Array = []
 var _barrera := 0.0 ## 0..1 progreso de la barrera
 var _energia := 0.0
 var _desintegrando := false
-var _anim_meta := -1 ## frame de desafia en el que se detiene la animación
+var _anim_meta := -1 ## frame de la animación de ataque en el que se detiene
+var _anim_atk := "desafia" ## animación del ataque en curso
+var _frame_normal := -1 ## al llegar a este frame la animación vuelve a su velocidad normal
+var _aura_k := 1.0 ## multiplica la opacidad del aura (la entrada la enciende de 0 a 1)
 signal _continuar_final_sig
 
 func _ready() -> void:
@@ -122,6 +132,116 @@ func iniciar() -> void:
 	await _fase_1()
 
 ## El director llama esto tras su diálogo c1_e5_convergencia (si esperar_dialogo_final).
+## Entrada cinemática: baja del cielo en un pilar de luz con el aura encendiéndose, aterriza y lanza el gesto
+## de desafío (alza la alabarda y ruge). `cam_jugador` vuelve a ser la cámara activa al terminar.
+## `corta` (reintentos): aparece ya en el suelo y solo hace un desafío breve.
+func entrada(cam_jugador: Camera2D, corta := false) -> void:
+	var cam := _camara_cine(cam_jugador)
+	_aura_k = 0.0
+	if _sprite:
+		_sprite.modulate.a = 0.0
+	var pilar := _pilar_luz()
+	if corta:
+		var tw0 := create_tween().set_parallel(true)
+		tw0.tween_property(pilar, "modulate:a", 1.0, 0.25)
+		tw0.tween_property(_sprite, "modulate:a", 1.0, 0.35)
+		tw0.tween_property(self, "_aura_k", 1.0, 0.5)
+		if cam:
+			tw0.tween_property(cam, "global_position", global_position + Vector2(0, CENTRO_Y), 0.5).set_trans(Tween.TRANS_SINE)
+		await get_tree().create_timer(0.35, false).timeout
+		create_tween().tween_property(pilar, "modulate:a", 0.0, 0.4)
+		await _gesto_desafio(0.45, 0.5)
+	else:
+		# 1) la cámara deja a Vespera y busca la grieta; el pilar de luz cae del cielo
+		if cam:
+			var tc := create_tween().set_parallel(true)
+			var foco := global_position + Vector2(0, CENTRO_Y - 10.0)
+			tc.tween_property(cam, "global_position", foco, 1.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			tc.tween_property(cam, "zoom", cam.zoom * 1.25, 3.2).set_trans(Tween.TRANS_SINE)
+		var tp := create_tween()
+		tp.tween_property(pilar, "modulate:a", 1.0, 0.7)
+		Audio.sfx("hechizo_impacto", -8.0)
+		_energia_pulso(0.6)
+		await get_tree().create_timer(0.8, false).timeout
+		# 2) desciende dentro del pilar mientras el aura se enciende
+		var alto := 190.0
+		_cuerpo.position.y = -alto
+		var td := create_tween().set_parallel(true)
+		td.tween_property(_cuerpo, "position:y", 0.0, 1.8).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+		td.tween_property(_sprite, "modulate:a", 1.0, 0.9)
+		td.tween_property(self, "_aura_k", 1.0, 1.6)
+		await get_tree().create_timer(1.5, false).timeout
+		# 3) aterriza: polvo de luz, temblor y su nombre
+		Audio.sfx("jefe_impacto", -4.0)
+		_sacudir(5.0, 0.4)
+		_flash(0.5)
+		_chispas_inmune(global_position + Vector2(-14, -4))
+		_chispas_inmune(global_position + Vector2(14, -4))
+		create_tween().tween_property(pilar, "modulate:a", 0.0, 0.8)
+		TituloCine.zona(nombre_jefe)
+		await get_tree().create_timer(0.7, false).timeout
+		# 4) gesto de desafío
+		await _gesto_desafio(0.9, 1.1)
+	pilar.queue_free()
+	# la cámara vuelve con Vespera
+	if cam:
+		var destino := cam_jugador.get_screen_center_position() if cam_jugador else cam.global_position
+		var tv := create_tween().set_parallel(true)
+		tv.tween_property(cam, "global_position", destino, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tv.tween_property(cam, "zoom", cam_jugador.zoom if cam_jugador else cam.zoom, 0.6)
+		await tv.finished
+		if cam_jugador and is_instance_valid(cam_jugador):
+			cam_jugador.make_current()
+		cam.queue_free()
+	_aura_k = 1.0
+
+## Alza la alabarda al cielo (desafia hasta PICO), ruge con el aura estallando y vuelve al reposo.
+func _gesto_desafio(subida: float, sostener: float) -> void:
+	_cargar(subida, "desafia")
+	await get_tree().create_timer(subida, false).timeout
+	Audio.sfx("jefe_rugido")
+	_flash(0.9)
+	_sacudir(6.0, sostener)
+	_energia_pulso(1.2)
+	var s0 := _aura.scale
+	var ta := create_tween()
+	ta.tween_property(_aura, "scale", s0 * 1.7, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	ta.tween_property(_aura, "scale", s0, sostener).set_trans(Tween.TRANS_SINE)
+	await get_tree().create_timer(sostener, false).timeout
+	_soltar(0.5)
+	await get_tree().create_timer(0.5, false).timeout
+
+## Cámara propia para la cinemática: arranca donde mira la del jugador y con sus límites.
+func _camara_cine(cam_jugador: Camera2D) -> Camera2D:
+	if cam_jugador == null or not is_instance_valid(cam_jugador):
+		return null
+	var cam := Camera2D.new()
+	cam.name = "CamaraEntrada"
+	get_parent().add_child(cam)
+	cam.global_position = cam_jugador.get_screen_center_position()
+	cam.zoom = cam_jugador.zoom
+	for lado in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		cam.set_limit(lado, cam_jugador.get_limit(lado))
+	cam.make_current()
+	return cam
+
+## Columna de luz lavanda que cae del cielo sobre ella (aditiva, se desvanece hacia arriba).
+func _pilar_luz() -> Polygon2D:
+	var p := Polygon2D.new()
+	var ancho := 34.0
+	var alto := 420.0
+	p.polygon = PackedVector2Array([Vector2(-ancho, -alto), Vector2(ancho, -alto), Vector2(ancho * 0.7, 0), Vector2(-ancho * 0.7, 0)])
+	var arriba := Color(LAVANDA, 0.0)
+	var abajo := Color(LAVANDA, 0.55)
+	p.vertex_colors = PackedColorArray([arriba, arriba, abajo, abajo])
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	p.material = mat
+	p.modulate.a = 0.0
+	p.z_index = -1
+	add_child(p)
+	return p
+
 func continuar_final() -> void:
 	_continuar_pedido = true
 	_continuar_final_sig.emit()
@@ -186,42 +306,72 @@ func _ajustar_sprite() -> void:
 	_sprite.position = Vector2(0.0, -float(ANIM_PIES.get(a, 354.0)) * k)   # pies en el origen
 
 func _on_anim_terminada() -> void:
+	if _sprite.animation == &"derrota":
+		return   # se queda arrodillada en el último frame
 	if _sprite.animation != &"idle":
 		_sprite.play("idle")
 
 func _on_frame_cambiado() -> void:
-	if _anim_meta >= 0 and _sprite.animation == &"desafia" and _sprite.get_playing_speed() > 0.0 and _sprite.frame >= _anim_meta:
+	if String(_sprite.animation) != _anim_atk:
+		return
+	if _anim_meta >= 0 and _sprite.get_playing_speed() > 0.0 and _sprite.frame >= _anim_meta:
 		_sprite.frame = _anim_meta
 		_sprite.pause()
+	elif _frame_normal >= 0 and _sprite.frame >= _frame_normal:
+		_frame_normal = -1
+		_sprite.play(_anim_atk)   # misma animación: sigue desde este frame a velocidad normal
 
-## Reproduce una animación simple (hit) y vuelve sola a idle.
-func _animar(anim: String) -> void:
-	if _sprite == null or not _sprite.sprite_frames.has_animation(anim):
-		return
-	_anim_meta = -1
-	_sprite.play(anim)
-
-## Carga: levanta la lanza (frames 0→PICO) en `dur` segundos y la mantiene arriba.
-func _cargar(dur: float) -> void:
+## Reproduce una animación simple (herida, derrota) y vuelve sola a idle; usa `respaldo` si no existe.
+func _animar(anim: String, respaldo := "") -> void:
 	if _sprite == null:
 		return
-	_sprite.stop()
-	_anim_meta = PICO
-	_sprite.play("desafia", (PICO / FPS_DESAFIA) / maxf(dur, 0.05))
-
-## Golpe: descarga la lanza (frames →GOLPE) en `dur` segundos y la mantiene.
-func _golpe(dur: float) -> void:
-	if _sprite == null or _sprite.animation != &"desafia":
-		return
-	_anim_meta = GOLPE
-	_sprite.play("desafia", (maxi(GOLPE - _sprite.frame, 1) / FPS_DESAFIA) / maxf(dur, 0.05))
-
-## Vuelve a la pose de reposo rebobinando la animación; al llegar al frame 0 pasa a idle.
-func _soltar(dur: float) -> void:
-	if _sprite == null or _sprite.animation != &"desafia":
+	if not _sprite.sprite_frames.has_animation(anim):
+		anim = respaldo
+	if anim == "" or not _sprite.sprite_frames.has_animation(anim):
 		return
 	_anim_meta = -1
-	_sprite.play("desafia", -(maxi(_sprite.frame, 1) / FPS_DESAFIA) / maxf(dur, 0.05))
+	_frame_normal = -1
+	_sprite.play(anim)
+
+## Carga: lleva la animación de ataque `anim` hasta su frame de carga en `dur` segundos y la mantiene ahí.
+func _cargar(dur: float, anim := "desafia") -> void:
+	if _sprite == null:
+		return
+	if not _sprite.sprite_frames.has_animation(anim):
+		anim = "desafia"
+	_anim_atk = anim
+	var pico: int = ANIM_ATAQUE[anim][0]
+	_sprite.stop()
+	_anim_meta = pico
+	_frame_normal = -1
+	_sprite.play(anim, (maxi(pico, 1) / _fps(anim)) / maxf(dur, 0.05))
+
+## Golpe: llega al frame de impacto en `dur` segundos. "desafia" se queda ahí; las demás siguen solas
+## hasta el final a velocidad normal (la recuperación ya está dibujada) y vuelven a idle.
+func _golpe(dur: float) -> void:
+	if _sprite == null or String(_sprite.animation) != _anim_atk:
+		return
+	var golpe: int = ANIM_ATAQUE[_anim_atk][1]
+	if _anim_atk == "desafia":
+		_anim_meta = golpe
+	else:
+		_anim_meta = -1
+		_frame_normal = golpe
+	_sprite.play(_anim_atk, (maxi(golpe - _sprite.frame, 1) / _fps(_anim_atk)) / maxf(dur, 0.05))
+
+## Vuelve a la pose de reposo: "desafia" se rebobina hasta el frame 0; las demás terminan hacia delante.
+func _soltar(dur: float) -> void:
+	if _sprite == null or String(_sprite.animation) != _anim_atk:
+		return
+	_anim_meta = -1
+	if _anim_atk == "desafia":
+		_sprite.play("desafia", -(maxi(_sprite.frame, 1) / FPS_DESAFIA) / maxf(dur, 0.05))
+	elif not _sprite.is_playing() or _frame_normal >= 0:
+		_frame_normal = -1
+		_sprite.play(_anim_atk)
+
+func _fps(anim: String) -> float:
+	return maxf(_sprite.sprite_frames.get_animation_speed(anim), 1.0)
 
 func _aplicar_frame() -> void:
 	var f: int = FRAMES_BRAZO[mini(_frame_idx, FRAMES_BRAZO.size() - 1)] if _modo_brazo else FRAMES_IDLE[_frame_idx % FRAMES_IDLE.size()]
@@ -321,7 +471,7 @@ func _process(delta: float) -> void:
 	_capa1.position = Vector2(sin(_t * 1.3) * 6.0 - 4.0 * -_lado_suave, -66.0 + cos(_t * 1.1) * 4.0)
 	_capa2.position = Vector2(cos(_t * 0.9) * 9.0 + 6.0 * -_lado_suave, -70.0 + sin(_t * 0.8) * 5.0)
 	var pulso := 0.55 + 0.25 * sin(_t * 2.2) + _energia * 0.2
-	_aura.modulate.a = clampf(pulso, 0.0, 1.0)
+	_aura.modulate.a = clampf(pulso, 0.0, 1.0) * _aura_k
 	for m in _mats:
 		m.set_shader_parameter("energia", _energia)
 	_mover_astillas(delta)
@@ -437,7 +587,7 @@ func _actualizar_barra() -> void:
 func _on_punto_destruido(_p: PuntoVulnerable) -> void:
 	Audio.sfx("hechizo_impacto")
 	_actualizar_barra()
-	_animar("hit")
+	_animar("herida", "hit")
 	_flash(0.6)
 	_sacudir(5.0, 0.3)
 	var vivos := 0
@@ -561,8 +711,8 @@ func _secuencia_final() -> void:
 	for m in _mats:
 		dis.tween_property(m, "shader_parameter/desintegrar", 1.0, 1.7).set_ease(Tween.EASE_IN)
 	if _sprite:
-		_animar("hit")
-		dis.tween_property(_sprite, "modulate:a", 0.0, 1.7).set_ease(Tween.EASE_IN)
+		_animar("derrota", "hit")   # cae de rodillas y se desvanece ya arrodillada
+		dis.tween_property(_sprite, "modulate:a", 0.0, 1.4).set_ease(Tween.EASE_IN).set_delay(0.7)
 	dis.tween_property(_aura, "modulate:a", 0.0, 1.4)
 	for s in _shards:
 		var n: Polygon2D = s["n"]
@@ -612,7 +762,7 @@ func _atk_onda(cantidad: int, _factor: float, g: int) -> bool:
 		onda.global_position = Vector2(global_position.x + dir * 60.0, _suelo_y)
 		onda.configurar(dir, 0.7, 175.0, dano_onda, arena_izq, arena_der)
 		Audio.sfx("jefe_onda")
-		_cargar(0.6)
+		_cargar(0.6, "golpe_suelo")
 		if not await _esp(0.7, g): return false
 		_golpe(0.12)                 # la lanza baja y suelta la onda
 		Audio.sfx("jefe_impacto", -6.0)
@@ -664,9 +814,9 @@ func _atk_barrido(alto: bool, g: int) -> bool:
 	_ataques.add_child(b)
 	b.global_position = Vector2(global_position.x + dir * 40.0, _suelo_y)
 	b.configurar(alto, arena_izq - 10.0 if dir < 0.0 else arena_der + 10.0, 0.8, 0.45, dano_barrido)
-	_cargar(0.75)                    # aviso: levanta la lanza
+	_cargar(0.75, "barrido")         # aviso: echa la alabarda atrás
 	if not await _esp(0.8, g): return false
-	_golpe(0.15)                     # barrido: la lanza cae
+	_golpe(0.15)                     # barrido: la alabarda cruza por delante
 	_sacudir(3.0, 0.45)
 	_flash(0.4)
 	if not await _esp(0.65, g): return false

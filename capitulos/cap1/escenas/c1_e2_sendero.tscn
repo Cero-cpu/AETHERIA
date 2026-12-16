@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://brxuu8xrer21r" path="res://sistemas/scene_transition/door.gd" id="19_jib1o"]
 [ext_resource type="PackedScene" path="res://sistemas/recoleccion/ingrediente_pickup.tscn" id="20_226vc"]
 [ext_resource type="Script" uid="uid://bvmht8s4w72cu" path="res://capitulos/cap1/escenas/director_e2_sendero.gd" id="22_8pdxi"]
+[ext_resource type="PackedScene" path="res://sistemas/partida/punto_guardado.tscn" id="pg_checkpoint"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bujxd"]
 size = Vector2(104, 16)
@@ -40,6 +41,9 @@ size = Vector2(10, 260)
 
 [node name="Vespera" parent="Personaje" parent_id_path=PackedInt32Array(1356722181) index="1" unique_id=1040658430 instance=ExtResource("1_l5au5")]
 position = Vector2(60, -2)
+giro_multiplicador = 1.8
+aterrizaje_min_vel = 260.0
+squash_fuerza = 0.12
 
 [node name="Suelo" type="TileMapLayer" parent="tilemaplayers" parent_id_path=PackedInt32Array(1896530133) index="0" unique_id=1816181365 groups=["tilemap"]]
 texture_filter = 1
@@ -576,3 +580,8 @@ position = Vector2(2260, -38)
 script = ExtResource("22_8pdxi")
 habilidades_iniciales = Array[String](["ataque_basico", "dash"])
 zoom_camara = 2.6
+
+[node name="Checkpoint_cp_e2_entrada" parent="." index="10" unique_id=992695476 instance=ExtResource("pg_checkpoint")]
+z_index = -2
+position = Vector2(110, 3)
+id = "cp_e2_entrada"

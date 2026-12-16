@@ -1,6 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bd4rrksdf7036"]
 
-[ext_resource type="Script" path="res://sistemas/partida/punto_guardado.gd" id="1_pg"]
+[ext_resource type="Script" uid="uid://bx72djh70wju0" path="res://sistemas/partida/punto_guardado.gd" id="1_pg"]
 
-[node name="PuntoGuardado" type="Area2D"]
+[node name="PuntoGuardado" type="Area2D" unique_id=1671829193]
+z_index = -3
 script = ExtResource("1_pg")

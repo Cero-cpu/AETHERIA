@@ -7,10 +7,12 @@ extends Control
 signal cerrado
 
 const VIDEO_CFG := "user://video.cfg"
-const C_TITULO := Color("#EAF6FF")
-const C_TEXTO := Color("#B9CDE6")
-const C_TENUE := Color("#7F9CC0")
-const C_BORDE := Color("#06101F")
+const C_TITULO := Color("#F4EEEE")
+const C_TEXTO := Color("#CFC6C8")
+const C_TENUE := Color("#B08A90")
+const C_BORDE := Color("#120206")
+const C_ROJO := Color("#E0203A")
+static var _tex_tirador: Texture2D
 
 var _fabrica: Callable          # crea las opciones de texto con rombos (menu_principal._boton_texto)
 var _pila: Array[String] = []   # páginas abiertas, para volver atrás
@@ -157,6 +159,7 @@ func _deslizador(texto: String, bus: String) -> void:
 	s.custom_minimum_size = Vector2(260, 40)
 	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	s.value = Audio.get_volumen(bus)
+	_estilo_carmesi(s)
 	var val := Label.new()
 	val.custom_minimum_size.x = 44
 	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -170,6 +173,34 @@ func _deslizador(texto: String, bus: String) -> void:
 	_resaltar(fila.get_child(0) as Label, s)
 	fila.add_child(s)
 	fila.add_child(val)
+
+## Deslizador en la paleta carmesí del menú (sin tocar el tema global, que usa también la pausa).
+func _estilo_carmesi(s: HSlider) -> void:
+	var pista := StyleBoxFlat.new()
+	pista.bg_color = Color("#2A0509")
+	pista.border_color = Color(C_ROJO, 0.5)
+	pista.set_border_width_all(2)
+	pista.content_margin_top = 4
+	pista.content_margin_bottom = 4
+	var lleno := StyleBoxFlat.new()
+	lleno.bg_color = C_ROJO
+	lleno.content_margin_top = 4
+	lleno.content_margin_bottom = 4
+	s.add_theme_stylebox_override("slider", pista)
+	s.add_theme_stylebox_override("grabber_area", lleno)
+	s.add_theme_stylebox_override("grabber_area_highlight", lleno)
+	if _tex_tirador == null:   # rombo blanco con borde rojo oscuro, en píxel
+		var img := Image.create(18, 18, false, Image.FORMAT_RGBA8)
+		for y in 18:
+			for x in 18:
+				var d := absi(x - 9) + absi(y - 9)
+				if d <= 6:
+					img.set_pixel(x, y, Color("#F4EEEE"))
+				elif d <= 8:
+					img.set_pixel(x, y, Color("#5E0812"))
+		_tex_tirador = ImageTexture.create_from_image(img)
+	for icono in ["grabber", "grabber_highlight", "grabber_disabled"]:
+		s.add_theme_icon_override(icono, _tex_tirador)
 
 ## Interruptor Sí/No: la fila entera es un botón.
 func _interruptor(texto: String, leer: Callable, escribir: Callable) -> void:

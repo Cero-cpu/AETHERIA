@@ -1,0 +1,4 @@
+pedestal_*.png y cristal_*.png — punto de guardado de VELMORPH.
+Generados con IA (PixelLab, create_image_pixflux, https://www.pixellab.ai) el 2026-12-15 con la
+paleta azul del abismo; retocados por script (cristal del pedestal borrado, recorte, versión apagada
+oscurecida/desaturada). Uso según https://pixellab.ai/termsofservice.

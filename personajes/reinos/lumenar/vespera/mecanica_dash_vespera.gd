@@ -5,6 +5,9 @@ extends MecanicaDash
 const ShaderDash = preload("res://personajes/reinos/lumenar/vespera/dash_vespera.gdshader")
 const ShaderFantasma = preload("res://personajes/reinos/lumenar/vespera/dash_fantasma_vespera.gdshader")
 
+## Brillo morado del shader y estela de fantasmas. Apagado: dash limpio, solo la animación.
+@export var efectos_visuales: bool = false
+
 var material_dash: ShaderMaterial
 var material_original: Material = null
 
@@ -26,7 +29,7 @@ func ejecutar_mecanica() -> void:
 	
 	super.ejecutar_mecanica()
 	
-	if personaje and personaje.animated_sprite:
+	if efectos_visuales and personaje and personaje.animated_sprite:
 		material_original = personaje.animated_sprite.material
 		personaje.animated_sprite.material = material_dash
 		
@@ -41,7 +44,7 @@ func procesar_mecanica(delta: float) -> void:
 	# El padre baja el cooldown y reinicia los dashes aéreos aunque no haya dash en curso
 	var estaba_dashing := is_dashing
 	super.procesar_mecanica(delta)
-	if not estaba_dashing or not personaje:
+	if not estaba_dashing or not personaje or not efectos_visuales:
 		return
 	
 	# Spawn periódico de fantasmas/afterimages durante el dash
@@ -51,7 +54,7 @@ func procesar_mecanica(delta: float) -> void:
 		_crear_fantasma()
 
 func finalizar_dash() -> void:
-	if personaje and personaje.animated_sprite:
+	if efectos_visuales and personaje and personaje.animated_sprite:
 		personaje.animated_sprite.material = material_original
 	super.finalizar_dash()
 

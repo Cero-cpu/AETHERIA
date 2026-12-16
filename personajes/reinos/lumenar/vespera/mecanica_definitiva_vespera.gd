@@ -22,7 +22,7 @@ const ShaderAtaqueDual = preload("res://personajes/reinos/lumenar/vespera/ataque
 @export_category("Configuración Levitación y Ascenso")
 @export var elevar_personaje: bool = true
 @export var altura_elevacion: float = 75.0 # Elevación alta y majestuosa en píxeles
-@export var duracion_elevacion: float = 1.38 # Ascenso gradual y continuo a 8.0 fps (~frame 11)
+@export var duracion_elevacion: float = 1.38 # Ascenso hasta la liberación (cuadro 15 @ 11 fps ≈ 1.36 s)
 
 @export_category("Configuración Dominio de la Noche")
 @export var intensidad_oscuridad_noche: float = 0.72
@@ -106,7 +106,7 @@ func ejecutar_mecanica() -> void:
 			tween.tween_method(func(val: float): material_definitiva.set_shader_parameter("grosor_aura", val), 3.0, grosor_aura_maximo, duracion_definitiva_total * 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 			tween.tween_method(func(val: float): material_definitiva.set_shader_parameter("destellos_fuerza", val), 1.0, destellos_maximos, duracion_definitiva_total * 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
-			# Programar la ráfaga de ataque dual por shader en ambos brazos (~frame 11 @ 8fps = 1.375s)
+			# Programar la ráfaga de ataque dual por shader en ambos brazos (cuadro 15 de la animación @ 11 fps)
 			tree.create_timer(duracion_elevacion, false).timeout.connect(_desplegar_ataque_dual_shader)
 
 func procesar_mecanica(delta: float) -> void:

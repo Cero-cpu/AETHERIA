@@ -9,6 +9,9 @@ const UI := "res://assets/ui/"
 const ALFA_PANEL := 0.8
 const SEG_ATENUAR := 5.0 ## tras estos segundos, objetivo e indicación se vuelven semitransparentes
 const ALFA_ATENUADO := 0.45
+const UI_JEFE := "res://assets/ui/jefe/"
+const ANCHO_JEFE := 560.0
+const MARGEN_JEFE := 14.0 ## separación de la barra de la jefa con el borde inferior
 const RETRATO := "res://sistemas/dialogue_system/portraits/Vespera/seria.png"
 const HALO_DORADO := "res://assets/cap1/efectos/halo_dorado_64.png"
 const HALO_VIOLETA := "res://assets/cap1/efectos/halo_violeta_64.png"
@@ -109,7 +112,8 @@ func mostrar_objetivo(texto: String) -> void:
 	_tween_objetivo = create_tween()
 	_tween_objetivo.tween_property(_panel_objetivo, "modulate:a", 1.0, 0.4)
 	_tween_objetivo.tween_interval(SEG_ATENUAR)   # ya leído: se aparta para no tapar el juego
-	_tween_objetivo.tween_property(_panel_objetivo, "modulate:a", ALFA_ATENUADO, 0.6)
+	var en_jefe := _panel_jefe != null and _panel_jefe.visible
+	_tween_objetivo.tween_property(_panel_objetivo, "modulate:a", 0.0 if en_jefe else ALFA_ATENUADO, 0.6)
 
 func completar_objetivo() -> void:
 	if not _panel_objetivo.visible:
@@ -133,7 +137,16 @@ func mostrar_indicacion(texto_pc: String, texto_movil: String, accion: String = 
 	_lbl_indicacion.text = texto_movil if _es_movil() else texto_pc
 	# sobre los botones táctiles en móvil; más cerca del borde en PC
 	var _bt := _nodo_botones_moviles()
-	if _es_movil() or (_bt != null and _bt.visible):
+	var en_jefe := _panel_jefe != null and _panel_jefe.visible
+	if en_jefe:
+		# encima de la barra de la jefa, sin taparla
+		_panel_indicacion.anchor_top = 1.0
+		_panel_indicacion.anchor_bottom = 1.0
+		_panel_indicacion.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		var alto_jefe := _panel_jefe.get_combined_minimum_size().y
+		_panel_indicacion.offset_bottom = -(MARGEN_JEFE + alto_jefe + 10.0)
+		_panel_indicacion.offset_top = _panel_indicacion.offset_bottom - 44.0
+	elif _es_movil() or (_bt != null and _bt.visible):
 		# arriba, bajo el objetivo: los botones táctiles ocupan la parte inferior
 		_panel_indicacion.anchor_top = 0.0
 		_panel_indicacion.anchor_bottom = 0.0
@@ -154,7 +167,11 @@ func mostrar_indicacion(texto_pc: String, texto_movil: String, accion: String = 
 	_tween_ind_alfa = create_tween()
 	_tween_ind_alfa.tween_property(_panel_indicacion, "modulate:a", 1.0, 0.3)
 	_tween_ind_alfa.tween_interval(SEG_ATENUAR)
-	_tween_ind_alfa.tween_property(_panel_indicacion, "modulate:a", ALFA_ATENUADO, 0.6)
+	if en_jefe:   # en combate el aviso se va del todo: la pantalla queda para esquivar
+		_tween_ind_alfa.tween_property(_panel_indicacion, "modulate:a", 0.0, 0.6)
+		_tween_ind_alfa.tween_callback(func() -> void: _panel_indicacion.visible = false)
+	else:
+		_tween_ind_alfa.tween_property(_panel_indicacion, "modulate:a", ALFA_ATENUADO, 0.6)
 	_detener_pulso()
 	if accion.is_empty():
 		return
@@ -174,6 +191,7 @@ func mostrar_jefe(nombre: String, vida: float, vida_max: float) -> void:
 	_b_jefe["eco"].value = vida
 	_set_barra(_b_jefe, vida, vida_max)
 	_panel_jefe.visible = true
+	_colocar_marcas_jefe.call_deferred()
 	if _minimapa:
 		_minimapa.por_jefe = true
 
@@ -501,6 +519,7 @@ func _construir() -> void:
 	_construir_zona_superior()
 	_construir_mapa()
 	_construir_indicacion()
+	_construir_barra_jefe()
 	_construir_interactuar()
 
 	# Franjas de cine en su propia capa (9): por debajo de los dialogos (10), para no recortar la caja de texto
@@ -629,23 +648,6 @@ func _construir_zona_superior() -> void:
 	_linea_tachado.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_lbl_objetivo.add_child(_linea_tachado)
 
-	# Jefe
-	# Jefe: sin caja, solo nombre con contorno y barra fina (antes ~90 px de alto)
-	var vj := VBoxContainer.new()
-	vj.add_theme_constant_override("separation", 0)
-	vj.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	vj.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vj.visible = false
-	caja.add_child(vj)
-	_panel_jefe = vj
-	_lbl_jefe = _label("", 14, COLOR_DORADO)
-	_lbl_jefe.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_lbl_jefe.add_theme_color_override("font_outline_color", Color(0.047, 0.098, 0.153, 1))
-	_lbl_jefe.add_theme_constant_override("outline_size", 4)
-	vj.add_child(_lbl_jefe)
-	_b_jefe = _crear_barra("jefe", Vector2(380, 22))
-	vj.add_child(_b_jefe["marco"])
-
 	# Convergencia (4 orbes en fila con el título)
 	_panel_conv = _panel()
 	_panel_conv.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -702,23 +704,115 @@ func _construir_indicacion() -> void:
 	fila.visible = false
 	_contenido.add_child(fila)
 	_panel_indicacion = fila
-	var panel := _panel("CajaTooltip", 0.95)
+	var panel := MarginContainer.new()
+	for lado in ["left", "right"]:
+		panel.add_theme_constant_override("margin_" + lado, 26)
+	for lado in ["top", "bottom"]:
+		panel.add_theme_constant_override("margin_" + lado, 9)
 	panel.size_flags_vertical = Control.SIZE_SHRINK_END
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fila.add_child(panel)
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 10)
-	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_child(h)
-	var r := _icono("decoracion/x2/rombo_teal.png")
-	r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	h.add_child(r)
+	_marco_aviso(panel)
 	_lbl_indicacion = _label("", 15)
 	_lbl_indicacion.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_lbl_indicacion.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	h.add_child(_lbl_indicacion)
-	var r2 := _icono("decoracion/x2/rombo_teal.png")
-	r2.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	h.add_child(r2)
+	panel.add_child(_lbl_indicacion)
+
+## Barra de la jefa abajo en el centro (estilo metroidvania): nombre con gemas, marco PixelLab 9-slice
+## (alas y rosetones), relleno violeta con eco de daño y marcas de los tres corazones.
+func _construir_barra_jefe() -> void:
+	var vj := VBoxContainer.new()
+	vj.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	vj.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	vj.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	vj.offset_bottom = -MARGEN_JEFE
+	vj.add_theme_constant_override("separation", -6)
+	vj.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vj.visible = false
+	_contenido.add_child(vj)
+	_panel_jefe = vj
+	var fila := HBoxContainer.new()
+	fila.alignment = BoxContainer.ALIGNMENT_CENTER
+	fila.add_theme_constant_override("separation", 10)
+	fila.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vj.add_child(fila)
+	fila.add_child(_icono("jefe/aviso_gema.png"))
+	_lbl_jefe = _label("", 18, Color("#E6DCFF"))
+	_lbl_jefe.add_theme_color_override("font_outline_color", Color("#0B0818"))
+	_lbl_jefe.add_theme_constant_override("outline_size", 6)
+	fila.add_child(_lbl_jefe)
+	fila.add_child(_icono("jefe/aviso_gema.png"))
+	for g in [fila.get_child(0), fila.get_child(2)]:
+		(g as Control).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var marco := Control.new()
+	marco.custom_minimum_size = Vector2(ANCHO_JEFE, 62)
+	marco.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vj.add_child(marco)
+	var eco := TextureProgressBar.new()
+	var fill := TextureProgressBar.new()
+	for par in [[eco, "barra_jefe_eco.png"], [fill, "barra_jefe_relleno.png"]]:
+		var b: TextureProgressBar = par[0]
+		b.texture_progress = load(UI_JEFE + par[1])
+		b.nine_patch_stretch = true
+		b.step = 0.01
+		b.max_value = 1.0
+		b.set_anchors_preset(Control.PRESET_FULL_RECT)
+		b.offset_left = 80
+		b.offset_right = -80
+		b.offset_top = 18
+		b.offset_bottom = -20
+		b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		marco.add_child(b)
+	for k in [1, 2]:   # marcas de los tres corazones
+		var m := ColorRect.new()
+		m.color = Color("#0B0818")
+		m.anchor_left = 0.0
+		m.anchor_right = 0.0
+		m.offset_top = 18
+		m.offset_bottom = 42
+		m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		m.set_meta("k", k)
+		marco.add_child(m)
+	var n := NinePatchRect.new()
+	n.texture = load(UI_JEFE + "barra_jefe_marco.png")
+	n.set_anchors_preset(Control.PRESET_FULL_RECT)
+	n.patch_margin_left = 84
+	n.patch_margin_right = 86
+	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	marco.add_child(n)
+	marco.resized.connect(_colocar_marcas_jefe)
+	var txt := Label.new()   # _set_barra espera un texto; la barra de la jefa no muestra números
+	txt.visible = false
+	marco.add_child(txt)
+	_b_jefe = {"marco": marco, "fill": fill, "eco": eco, "texto": txt, "tween": null}
+
+## Marcas de los tres corazones sobre el relleno (a 1/3 y 2/3 del hueco de la barra).
+func _colocar_marcas_jefe() -> void:
+	var marco: Control = _b_jefe["marco"]
+	var ancho := marco.size.x - 160.0
+	for c in marco.get_children():
+		if c.has_meta("k"):
+			var x := 80.0 + roundf(ancho * float(c.get_meta("k")) / 3.0)
+			(c as ColorRect).offset_left = x - 1.0
+			(c as ColorRect).offset_right = x + 1.0
+
+## Marco de aviso (PixelLab) dibujado sobre el propio contenedor `c`, detrás de sus hijos:
+## fondo oscuro translúcido con esquinas de plata y una gema a cada lado.
+func _marco_aviso(c: Control) -> void:
+	var esq: Texture2D = load(UI_JEFE + "aviso_esquina.png")
+	var gema: Texture2D = load(UI_JEFE + "aviso_gema.png")
+	c.draw.connect(func() -> void:
+		var s := c.size
+		c.draw_rect(Rect2(Vector2(2, 2), s - Vector2(4, 4)), Color(0.043, 0.031, 0.094, 0.82))
+		var e := esq.get_size()
+		c.draw_texture_rect(esq, Rect2(Vector2.ZERO, e), false)
+		c.draw_texture_rect(esq, Rect2(Vector2(s.x, 0), Vector2(-e.x, e.y)), false)
+		c.draw_texture_rect(esq, Rect2(Vector2(0, s.y), Vector2(e.x, -e.y)), false)
+		c.draw_texture_rect(esq, Rect2(s, -e), false)
+		var g := gema.get_size()
+		c.draw_texture(gema, Vector2(-g.x * 0.5, (s.y - g.y) * 0.5).floor())
+		c.draw_texture(gema, Vector2(s.x - g.x * 0.5, (s.y - g.y) * 0.5).floor()))
+	c.resized.connect(c.queue_redraw)
 
 func _construir_interactuar() -> void:
 	# Botón redondo del pack (x3 = 96 px, objetivo táctil cómodo) con halo dorado, sobre los botones de acción.

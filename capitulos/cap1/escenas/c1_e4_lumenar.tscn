@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/fuente.tscn" id="fuente"]
 [ext_resource type="Script" uid="uid://6w58bxld4fqm" path="res://sistemas/interaccion/interactuable.gd" id="interact"]
 [ext_resource type="PackedScene" path="res://capitulos/cap1/escenas/piezas_e4/orbe_e4.tscn" id="orbe"]
+[ext_resource type="PackedScene" path="res://sistemas/partida/punto_guardado.tscn" id="pg_checkpoint"]
 [ext_resource type="Texture2D" uid="uid://bs7640wjvfyqn" path="res://assets/cap1/lumenar/pila_cajas.png" id="pila_cajas"]
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/puesto_mercado.tscn" id="puesto"]
 [ext_resource type="PackedScene" path="res://capitulos/cap1/arte/props/runa_flotante.tscn" id="runa"]
@@ -45,6 +46,9 @@ texture_filter = 1
 
 [node name="Vespera" parent="Personaje" parent_id_path=PackedInt32Array(1356722181) index="1" unique_id=975960514 instance=ExtResource("vespera")]
 position = Vector2(-430, -50)
+giro_multiplicador = 1.8
+aterrizaje_min_vel = 260.0
+squash_fuerza = 0.12
 
 [node name="Suelo" type="TileMapLayer" parent="tilemaplayers" parent_id_path=PackedInt32Array(1896530133) index="0" unique_id=1878436790 groups=["tilemap"]]
 texture_filter = 1
@@ -370,8 +374,6 @@ material = SubResource("Aditivo")
 position = Vector2(0, -2)
 width = 1.6
 script = ExtResource("corriente")
-amplitud = 1.8
-velocidad = 1.0
 
 [node name="CorrienteMedia" type="Line2D" parent="Ciudad/Corrientes" index="1" unique_id=814742461]
 modulate = Color(1, 1, 1, 0.6)
@@ -380,8 +382,6 @@ material = SubResource("Aditivo")
 position = Vector2(0, -6)
 width = 1.0
 script = ExtResource("corriente")
-amplitud = 1.2
-velocidad = 1.13
 
 [node name="CorrienteAlta" type="Line2D" parent="Ciudad/Corrientes" index="2" unique_id=1178010886]
 modulate = Color(1, 1, 1, 0.6)
@@ -390,8 +390,6 @@ material = SubResource("Aditivo")
 position = Vector2(0, -11)
 width = 0.8
 script = ExtResource("corriente")
-amplitud = 0.9
-velocidad = 1.24
 
 [node name="MotasArcanas" type="CPUParticles2D" parent="Ciudad/Corrientes" index="3" unique_id=1929793132 groups=["corrientes_particulas"]]
 material = SubResource("Aditivo")
@@ -444,3 +442,8 @@ position = Vector2(941, 0)
 script = ExtResource("director")
 habilidades_iniciales = Array[String](["__ninguna"])
 zoom_camara = 2.6
+
+[node name="Checkpoint_cp_e4_colina" parent="." index="16" unique_id=161098808 instance=ExtResource("pg_checkpoint")]
+z_index = -1
+position = Vector2(-380, -44)
+id = "cp_e4_colina"

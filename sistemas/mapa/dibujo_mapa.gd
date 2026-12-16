@@ -9,8 +9,6 @@ const FUENTE: Font = preload("res://assets/fuentes/PixelifySans.ttf")
 const M := "res://assets/ui/mapa/"
 const P := "res://assets/ui/paneles/"
 
-const TEX_CRISTAL_ON: Texture2D = preload("res://capitulos/cap1/arte/texturas/checkpoint_cristal_activo.png")
-const TEX_CRISTAL_OFF: Texture2D = preload("res://capitulos/cap1/arte/texturas/checkpoint_cristal_apagado.png")
 const TEX_REMACHE: Texture2D = preload("res://assets/ui/decoracion/remache_violeta.png")
 const TEX_REMACHE_ORO: Texture2D = preload("res://assets/ui/decoracion/remache_dorado.png")
 const TEX_LINEA: Texture2D = preload("res://assets/ui/decoracion/linea_horizontal.png")
@@ -125,14 +123,14 @@ static func _marcadores(ci: CanvasItem, xf: Transform2D, datos: Dictionary, visi
 				tono = Color(0.55, 0.55, 0.6, 1.0)   # jefe derrotado
 		if t_marca != null:
 			ci.draw_texture(t_marca, (cm - t_marca.get_size() * 0.5).round(), tono)
-	# 4) checkpoints: cristales del juego (dorado = activo, violeta = apagado)
+	# 4) checkpoints: medallón con cristal (encendido = activado, gris = sin activar)
 	for cp in datos.get("checkpoints", []):
 		if not visitadas.has(cp.sala):
 			continue
 		var pp: Array = cp.pos
 		var c2 := xf * DatosMapa.a_mapa(cp.sala, Vector2(pp[0], pp[1]))
-		var t_cp: Texture2D = TEX_CRISTAL_ON if Mundo.checkpoints_activados.has(cp.id) else TEX_CRISTAL_OFF
-		var tam := t_cp.get_size() * float(ux)
+		var t_cp := tex("icono_guardado" if Mundo.checkpoints_activados.has(cp.id) else "icono_guardado_apagado", ux)
+		var tam := t_cp.get_size()
 		if opciones.get("cp_sel", "") == cp.id:
 			var ts := TEX_SELECTOR.get_size() * float(ux)
 			ci.draw_texture_rect(TEX_SELECTOR, Rect2((c2 - ts * 0.5).round(), ts), false)
@@ -209,7 +207,7 @@ static func icono_leyenda(ci: CanvasItem, tipo: String) -> void:
 			var t := tex("puerta", 2)
 			ci.draw_texture(t, c - t.get_size() * 0.5)
 		"guardado":
-			ci.draw_texture(TEX_CRISTAL_ON, c - TEX_CRISTAL_ON.get_size() * 0.5)
+			ci.draw_texture(tex("icono_guardado", 1), c - Vector2(8, 8))
 		"tienda":
 			ci.draw_texture(tex("icono_tienda", 1), c - Vector2(8, 8))
 		"jefe":

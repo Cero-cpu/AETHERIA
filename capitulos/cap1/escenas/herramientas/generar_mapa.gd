@@ -39,7 +39,7 @@ func _generar() -> void:
 				pos = p.pos
 			puertas.append({"sala": sid, "id": pid, "pos": pos, "hacia": p.hacia})
 		for cid in d.get("checkpoints", {}):
-			cps.append({"sala": sid, "id": cid, "pos": d.checkpoints[cid].pos})
+			cps.append({"sala": sid, "id": cid, "pos": _pos_checkpoint(raiz, cid, d.checkpoints[cid].pos)})
 		raiz.free()
 	# Disposición BFS
 	var offsets := {DATOS.SALA_INICIAL: Vector2.ZERO}
@@ -92,3 +92,15 @@ func _generar() -> void:
 
 func _i(v: float) -> int:
 	return int(roundf(v))
+
+## Posición del PuntoGuardado colocado en la escena (manda sobre mundo_cap1.gd), relativa a la raíz.
+func _pos_checkpoint(raiz: Node, cid: String, por_defecto: Vector2) -> Vector2:
+	for n in raiz.find_children("*", "Area2D", true, false):
+		if n.has_method("get_door_id") and n.get_door_id() == cid:
+			var pos := (n as Node2D).position
+			var p := n.get_parent()
+			while p != raiz and p is Node2D:
+				pos = (p as Node2D).transform * pos
+				p = p.get_parent()
+			return pos
+	return por_defecto

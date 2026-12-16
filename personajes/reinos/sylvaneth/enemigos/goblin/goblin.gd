@@ -13,7 +13,7 @@ const ShaderHitFlash = preload("res://personajes/reinos/sylvaneth/enemigos/gobli
 signal vida_cambiada(nueva_vida: float, vida_max: float)
 signal enemigo_muerto
 
-enum Estado { PATRULLA, PERSECUCION, HERIDO, MUERTO, STUNNED }
+enum Estado { PATRULLA, PERSECUCION, HERIDO, MUERTO, STUNNED, ATAQUE }
 
 @export_category("Estadísticas de Goblin")
 @export var vida_maxima: float = 40.0
@@ -29,6 +29,12 @@ enum Estado { PATRULLA, PERSECUCION, HERIDO, MUERTO, STUNNED }
 
 @export_category("Configuración IA")
 @export var tiempo_espera_giro: float = 0.45
+
+@export_category("Ataque con daga")
+@export var dano_ataque: float = 18.0
+@export var rango_ataque: float = 34.0  ## distancia horizontal a la que empieza el tajo
+@export var cooldown_ataque: float = 1.1
+@export var impulso_tajo: float = 170.0  ## pequeño avance al soltar el tajo
 
 var estado_actual: Estado = Estado.PATRULLA
 var vida_actual: float = 40.0
@@ -50,6 +56,9 @@ const TIEMPO_BLOQUEO_MAX := 0.8
 const T_IGNORAR := 3.0
 var _t_bloqueo: float = 0.0
 var _t_ignorar: float = 0.0
+const FRAME_TAJO := 5  ## frame de la animacion "ataque" en que la daga hace daño
+const DURACION_GOLPE := 0.12
+var _t_cooldown_ataque: float = 0.0
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var detector_suelo: RayCast2D = $DetectorSuelo
@@ -57,6 +66,7 @@ var _t_ignorar: float = 0.0
 @onready var area_deteccion: Area2D = $AreaDeteccion
 @onready var hitbox: Area2D = $Hitbox
 @onready var hurtbox: Area2D = $Hurtbox
+@onready var hitbox_ataque: Area2D = get_node_or_null("HitboxAtaque")
 
 var escala_inicial: Vector2 = Vector2.ONE
 
@@ -94,6 +104,13 @@ func _ready() -> void:
 	if hurtbox:
 		hurtbox.area_entered.connect(_on_hurtbox_area_entered)
 
+	if hitbox_ataque:
+		hitbox_ataque.body_entered.connect(_on_hitbox_body_entered.bind(dano_ataque))
+		hitbox_ataque.area_entered.connect(_on_hitbox_area_entered.bind(dano_ataque))
+	if animated_sprite:
+		animated_sprite.frame_changed.connect(_on_frame_cambiado)
+		animated_sprite.animation_finished.connect(_on_animacion_terminada)
+
 func _physics_process(delta: float) -> void:
 	if estado_actual == Estado.MUERTO:
 		return
@@ -117,6 +134,9 @@ func _physics_process(delta: float) -> void:
 		_actualizar_orientacion_y_animacion()
 		return
 
+	if _t_cooldown_ataque > 0.0:
+		_t_cooldown_ataque -= delta
+
 	# Procesar según estado
 	match estado_actual:
 		Estado.PATRULLA:
@@ -125,6 +145,8 @@ func _physics_process(delta: float) -> void:
 			_procesar_persecucion(delta)
 		Estado.HERIDO:
 			_procesar_herido(delta)
+		Estado.ATAQUE:
+			velocity.x = move_toward(velocity.x, 0.0, friccion * delta)
 
 	move_and_slide()
 	_actualizar_orientacion_y_animacion()
@@ -133,6 +155,8 @@ func _physics_process(delta: float) -> void:
 func huir(dir: float, vel: float = 240.0) -> void:
 	if estado_actual == Estado.MUERTO:
 		return
+	if estado_actual == Estado.ATAQUE:
+		_terminar_ataque()
 	huyendo = true
 	_dir_huida = signf(dir) if dir != 0.0 else 1.0
 	_vel_huida = vel
@@ -182,6 +206,10 @@ func _procesar_persecucion(delta: float) -> void:
 		return
 
 	var diff_x = objetivo_jugador.global_position.x - global_position.x
+	var diff_y = objetivo_jugador.global_position.y - global_position.y
+	if abs(diff_x) <= rango_ataque and abs(diff_y) < 40.0 and _t_cooldown_ataque <= 0.0 and is_on_floor():
+		_iniciar_ataque(signf(diff_x) if diff_x != 0.0 else direccion_movimiento)
+		return
 	if abs(diff_x) > 12.0:
 		direccion_movimiento = sign(diff_x)
 		_actualizar_raycasts()
@@ -212,8 +240,54 @@ func _actualizar_orientacion_y_animacion() -> void:
 	if direccion_movimiento != 0.0 and animated_sprite:
 		animated_sprite.flip_h = (direccion_movimiento < 0.0)
 
-	if animated_sprite and animated_sprite.sprite_frames.has_animation("idle"):
+	if not animated_sprite or estado_actual == Estado.STUNNED:
+		return
+	if estado_actual == Estado.ATAQUE:
+		return  # la animacion de ataque se termina sola (_on_animacion_terminada)
+	var frames := animated_sprite.sprite_frames
+	if abs(velocity.x) > 20.0 and frames.has_animation("run"):
+		# patrulla (65) trota, persecucion (120) y huida (240) corren
+		animated_sprite.speed_scale = clampf(abs(velocity.x) / velocidad_persecucion, 0.6, 1.4)
+		animated_sprite.play("run")
+	elif frames.has_animation("idle"):
+		animated_sprite.speed_scale = 1.0
 		animated_sprite.play("idle")
+
+## Tajo de daga: se para, prepara y suelta el golpe en FRAME_TAJO.
+func _iniciar_ataque(dir: float) -> void:
+	if not animated_sprite or not animated_sprite.sprite_frames.has_animation("ataque"):
+		return
+	estado_actual = Estado.ATAQUE
+	direccion_movimiento = dir
+	_actualizar_raycasts()
+	animated_sprite.flip_h = dir < 0.0
+	if hitbox_ataque:
+		for c in hitbox_ataque.get_children():
+			if c is Node2D:
+				c.position.x = abs(c.position.x) * dir
+	animated_sprite.speed_scale = 1.0
+	animated_sprite.play("ataque")
+
+func _on_frame_cambiado() -> void:
+	if estado_actual != Estado.ATAQUE or animated_sprite.animation != &"ataque":
+		return
+	if animated_sprite.frame == FRAME_TAJO:
+		velocity.x = direccion_movimiento * impulso_tajo
+		_activar_golpe(true)
+		get_tree().create_timer(DURACION_GOLPE, false).timeout.connect(_activar_golpe.bind(false))
+
+func _on_animacion_terminada() -> void:
+	if animated_sprite.animation == &"ataque" and estado_actual == Estado.ATAQUE:
+		_terminar_ataque()
+		estado_actual = Estado.PERSECUCION if objetivo_jugador else Estado.PATRULLA
+
+func _terminar_ataque() -> void:
+	_activar_golpe(false)
+	_t_cooldown_ataque = cooldown_ataque
+
+func _activar_golpe(activo: bool) -> void:
+	if hitbox_ataque:
+		hitbox_ataque.set_deferred("monitoring", activo)
 
 func _actualizar_raycasts() -> void:
 	if detector_suelo:
@@ -230,6 +304,8 @@ func recibir_dano(cantidad: float, origen_impacto: Vector2 = Vector2.ZERO) -> vo
 	if estado_actual == Estado.MUERTO:
 		return
 
+	if estado_actual == Estado.ATAQUE:
+		_terminar_ataque()
 	vida_actual = max(vida_actual - cantidad, 0.0)
 	vida_cambiada.emit(vida_actual, vida_maxima)
 
@@ -299,7 +375,11 @@ func aplicar_stun(duracion: float) -> void:
 	if estado_actual == Estado.MUERTO or estado_actual == Estado.STUNNED:
 		return
 
-	estado_pre_stun = estado_actual
+	if estado_actual == Estado.ATAQUE:
+		_terminar_ataque()
+		estado_pre_stun = Estado.PERSECUCION
+	else:
+		estado_pre_stun = estado_actual
 	estado_actual = Estado.STUNNED
 	esta_stunned = true
 	velocity = Vector2.ZERO
@@ -332,6 +412,7 @@ func _liberar_stun() -> void:
 		estado_actual = estado_pre_stun
 
 func _morir() -> void:
+	_activar_golpe(false)
 	estado_actual = Estado.MUERTO
 	Juice.muerte_enemigo(self)
 	enemigo_muerto.emit()
@@ -366,18 +447,19 @@ func _on_area_deteccion_body_exited(body: Node2D) -> void:
 		if estado_actual == Estado.PERSECUCION:
 			estado_actual = Estado.PATRULLA
 
-func _on_hitbox_body_entered(body: Node2D) -> void:
+func _on_hitbox_body_entered(body: Node2D, dano: float = -1.0) -> void:
 	if body == self:
 		return
+	var d := dano if dano >= 0.0 else dano_contacto
 	if body.has_method("recibir_dano"):
-		body.recibir_dano(dano_contacto, global_position)
+		body.recibir_dano(d, global_position)
 	elif body.has_method("take_damage"):
-		body.take_damage(dano_contacto)
+		body.take_damage(d)
 
-func _on_hitbox_area_entered(area: Area2D) -> void:
+func _on_hitbox_area_entered(area: Area2D, dano: float = -1.0) -> void:
 	var dueño = area.owner
 	if dueño and dueño != self and dueño.has_method("recibir_dano"):
-		dueño.recibir_dano(dano_contacto, global_position)
+		dueño.recibir_dano(dano if dano >= 0.0 else dano_contacto, global_position)
 
 func _on_hurtbox_area_entered(area: Area2D) -> void:
 	var proyectil = area as Area2D

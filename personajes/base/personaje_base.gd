@@ -351,7 +351,10 @@ func _physics_process(delta: float) -> void:
 			if not play_anim_if_exists("fall"):
 				play_anim_if_exists("jump")
 		elif not is_zero_approx(dir_f):
-			if not play_anim_if_exists("walk"):
+			# En cinemáticas se camina ("caminar"); en el gameplay "walk" es la carrera
+			if animated_sprite:
+				animated_sprite.speed_scale = 1.0
+			if not play_anim_if_exists("caminar") and not play_anim_if_exists("walk"):
 				play_anim_if_exists("run")
 		else:
 			play_anim_if_exists("idle")

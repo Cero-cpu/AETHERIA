@@ -181,7 +181,18 @@ func _pelea_jefe() -> void:
 	grieta.scale = Vector2(0.3, 0.3)
 	create_tween().set_parallel(true).tween_property(grieta, "modulate:a", 1.0, 0.6)
 	await esperar(0.7)
-	await dialogo(D + "c1_e5_grieta.json")   # evento e5_emerge_guardian entre ambas líneas
+	await dialogo(D + "c1_e5_grieta.json")
+	if not is_inside_tree():
+		return
+	# Entrada de la Guardiana: baja en un pilar de luz y desafía (completa la primera vez, corta en reintentos)
+	_emerge_guardian()
+	if _guardian != null and is_instance_valid(_guardian) and _guardian.has_method("entrada"):
+		var vista: bool = EstadoJuego.flags.get("e5_entrada_jefe_vista", false)
+		await _guardian.call("entrada", _camara(), vista)
+		EstadoJuego.flags["e5_entrada_jefe_vista"] = true
+		if not is_inside_tree():
+			return
+	await dialogo(D + "c1_e5_grieta_2.json")
 	if not is_inside_tree():
 		return
 	# Golpe: Vespera sale despedida
@@ -240,6 +251,8 @@ func _emerge_guardian() -> void:
 	_plataformas.activar_fase(1)
 	if _guardian.has_signal("fase_cambiada"):
 		_guardian.connect("fase_cambiada", _plataformas.activar_fase)
+	if _guardian.has_method("entrada"):
+		return   # su propia entrada cinemática se encarga de aparecer
 	if _guardian is CanvasItem:
 		var g := _guardian as CanvasItem
 		g.modulate.a = 0.0

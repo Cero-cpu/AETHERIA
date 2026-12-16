@@ -1,0 +1,8 @@
+Sprites v2_* de Vespera (rediseño 2026-12-15)
+- v2_salto, v2_caida, v2_aterrizaje, v2_ataque1, v2_ataque2, v2_idle, v2_caminar, v2_dash,
+  v2_chasquido, v2_golpe, v2_definitiva, v2_muerte, v2_correr: animaciones generadas con IA (PixelLab,
+  PixMiniMax) a partir del primer fotograma de idle_.png (diseño original del proyecto).
+- v2_proyectil: generado con IA (PixelLab, PixFlux + PixMiniMax).
+Uso según los términos de PixelLab (https://pixellab.ai/termsofservice), plan de pago del autor.
+Retoques: recorte/encuadre común, limpieza de píxeles sueltos y v2_golpe sin efectos de impacto (fotogramas de destello descartados).
+- v2_correr: PixelLab animate_with_skeleton_v3 (movimiento "run" escrito por el modelo).

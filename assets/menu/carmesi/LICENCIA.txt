@@ -1,0 +1,4 @@
+emblema_v.png — emblema de VELMORPH (V con sombrero de bruja, rosa y estrellas).
+Recortado de la maqueta del menú que hizo el usuario (~/Descargas/referencia_loby, 2026-12-15).
+Fondo quitado con IA (PixelLab, remove_background) y pasado a rejilla de píxel de 3 tonos por script.
+Diseño propio del juego.

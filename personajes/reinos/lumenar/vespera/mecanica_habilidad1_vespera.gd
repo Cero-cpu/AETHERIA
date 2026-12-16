@@ -13,6 +13,7 @@ const ShaderParalisisScript = preload("res://personajes/reinos/lumenar/vespera/p
 
 @export_category("Configuración Chasquido Temporal")
 @export var delay_chasquido: float = 0.25 # Momento exacto del chasquido en la animación
+@export var frame_chasquido: int = 4 # Cuadro de "habilidad1" donde chascan los dedos
 @export var duracion_onda: float = 0.6 # Duración de la expansión de la onda temporal
 @export var desaturacion_tiempo: float = 0.85
 
@@ -55,8 +56,12 @@ func ejecutar_mecanica() -> void:
 				var count = personaje.animated_sprite.sprite_frames.get_frame_count(anim)
 				var fps = personaje.animated_sprite.sprite_frames.get_animation_speed(anim)
 				if fps > 0.0 and count > 0:
-					# Disparar justo al alcanzar el cuadro final del chasquido (~frame 8 @ 13fps)
-					delay_efecto = float(count - 1) / fps if count > 1 else float(count) / fps
+					# Disparar en el cuadro del chasquido (la chispa en los dedos)
+					var f := mini(frame_chasquido, count - 1)
+					var t := 0.0
+					for i in f:
+						t += personaje.animated_sprite.sprite_frames.get_frame_duration(anim, i)
+					delay_efecto = t / fps
 		
 		# Programar la activación del efecto visual del chasquido justo al final de la animación
 		var tree = personaje.get_tree()

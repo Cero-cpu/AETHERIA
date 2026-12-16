@@ -1,0 +1,6 @@
+run.png y ataque.png (goblin del bosque, Sylvaneth)
+Animaciones generadas con IA (PixelLab, https://www.pixellab.ai, modo pixminimax) el 2026-12-15,
+a partir del frame idle.png del propio juego. Uso según los términos de PixelLab
+(https://pixellab.ai/termsofservice).
+- run.png: 7 frames de 256x256 (ciclo de carrera, mira a la derecha).
+- ataque.png: 8 frames de 256x256 (preparación 0-4, tajo 5, recuperación 6-7).

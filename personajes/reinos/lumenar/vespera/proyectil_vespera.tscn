@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ccnubvd7mchi7" path="res://personajes/reinos/lumenar/vespera/proyectil_vespera.gd" id="1_proyectil"]
 [ext_resource type="Texture2D" uid="uid://bvxpqldvv1n35" path="res://personajes/reinos/lumenar/vespera/sprite_animations/basic.png" id="2_lkcgp"]
 [ext_resource type="Shader" uid="uid://b534a41ss0o3i" path="res://personajes/reinos/lumenar/vespera/bola_energia_vespera.gdshader" id="3_shader"]
+[ext_resource type="Texture2D" path="res://personajes/reinos/lumenar/vespera/sprite_animations/v2_proyectil.png" id="v2_proy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kmt2t"]
 atlas = ExtResource("2_lkcgp")
@@ -40,39 +41,68 @@ region = Rect2(256, 512, 256, 256)
 atlas = ExtResource("2_lkcgp")
 region = Rect2(512, 512, 256, 256)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_proy_0"]
+atlas = ExtResource("v2_proy")
+region = Rect2(0, 0, 78, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_proy_1"]
+atlas = ExtResource("v2_proy")
+region = Rect2(78, 0, 78, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_proy_2"]
+atlas = ExtResource("v2_proy")
+region = Rect2(156, 0, 78, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_proy_3"]
+atlas = ExtResource("v2_proy")
+region = Rect2(234, 0, 78, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_proy_4"]
+atlas = ExtResource("v2_proy")
+region = Rect2(312, 0, 78, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_proy_5"]
+atlas = ExtResource("v2_proy")
+region = Rect2(390, 0, 78, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_proy_6"]
+atlas = ExtResource("v2_proy")
+region = Rect2(468, 0, 78, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_proy_7"]
+atlas = ExtResource("v2_proy")
+region = Rect2(546, 0, 78, 32)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_k60hw"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_kmt2t")
+"texture": SubResource("AtlasTexture_proy_0")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_2uj41")
+"texture": SubResource("AtlasTexture_proy_1")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_qnplw")
+"texture": SubResource("AtlasTexture_proy_2")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_u07n1")
+"texture": SubResource("AtlasTexture_proy_3")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_y3svc")
+"texture": SubResource("AtlasTexture_proy_4")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_no8kt")
+"texture": SubResource("AtlasTexture_proy_5")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_add16")
+"texture": SubResource("AtlasTexture_proy_6")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_cty4b")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_r0d6j")
+"texture": SubResource("AtlasTexture_proy_7")
 }],
-"loop": 1,
+"loop": true,
 "name": &"default",
-"speed": 1.0
+"speed": 14.0
 }]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_shader"]
@@ -96,11 +126,12 @@ script = ExtResource("1_proyectil")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1547323088]
 texture_filter = 1
 position = Vector2(0, 4.7683716e-07)
-scale = Vector2(0.023437504, 0.01904297)
+scale = Vector2(0.6, 0.6)
+autoplay = "default"
 sprite_frames = SubResource("SpriteFrames_k60hw")
-frame_progress = 0.78340715
 
 [node name="FuegoMagicoShader" type="ColorRect" parent="." unique_id=999888777]
+visible = false
 material = SubResource("ShaderMaterial_shader")
 offset_left = -13.0
 offset_top = -14.0

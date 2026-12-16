@@ -30,6 +30,7 @@
 [ext_resource type="Script" uid="uid://cdknu7rm2ak8h" path="res://sistemas/scene_transition/spawn_point.gd" id="31_33klr"]
 [ext_resource type="Script" uid="uid://brxuu8xrer21r" path="res://sistemas/scene_transition/door.gd" id="32_7r21q"]
 [ext_resource type="Script" uid="uid://cocbsqrc8aksw" path="res://capitulos/cap1/escenas/director_e3_bosque.gd" id="33_a6cl1"]
+[ext_resource type="PackedScene" path="res://sistemas/partida/punto_guardado.tscn" id="pg_checkpoint"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_n26ir"]
 shader = ExtResource("4_4yu48")
@@ -61,6 +62,9 @@ size = Vector2(10, 260)
 
 [node name="Vespera" parent="Personaje" parent_id_path=PackedInt32Array(1356722181) index="1" unique_id=1040658430 instance=ExtResource("1_hak74")]
 position = Vector2(60, -2)
+giro_multiplicador = 1.8
+aterrizaje_min_vel = 260.0
+squash_fuerza = 0.12
 
 [node name="Suelo" type="TileMapLayer" parent="tilemaplayers" parent_id_path=PackedInt32Array(1896530133) index="0" unique_id=1036543708 groups=["tilemap"]]
 texture_filter = 1
@@ -691,6 +695,11 @@ unique_name_in_owner = true
 script = ExtResource("33_a6cl1")
 habilidades_iniciales = Array[String](["ataque_basico", "dash", "habilidad_1"])
 zoom_camara = 2.6
+
+[node name="Checkpoint_cp_e3_entrada" parent="." index="9" unique_id=382947329 instance=ExtResource("pg_checkpoint")]
+z_index = -3
+position = Vector2(110, 2)
+id = "cp_e3_entrada"
 
 [editable path="sprites/Fondo/ParallaxBosque"]
 [editable path="sprites/Fondo/ParallaxMarchito"]

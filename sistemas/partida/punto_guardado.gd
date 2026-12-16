@@ -1,14 +1,17 @@
+@tool
 class_name PuntoGuardado
 extends Area2D
 ## Punto de guardado / checkpoint reutilizable. Visual pixel art (base rúnica + cristal flotante + chispas cuadradas).
 ## Automático: se activa al tocarlo. Interactuable: «Descansar» (cura y guarda).
 ## También es spawn (grupo "spawn_points") para que Partida/SceneManager puedan colocar al jugador.
+## @tool solo para verse en el editor (pedestal + cristal) y poder moverlo; la lógica corre solo en el juego.
+## Si una escena tiene un PuntoGuardado con el mismo id que mundo_cap1.gd, Mundo usa el de la escena.
 
 signal activado(id: String)
 
-const DORADO := Color("#F5CC61")
-const VIOLETA_APAGADO := Color(0.55, 0.42, 0.85, 0.5)
-const TEX := "res://capitulos/cap1/arte/texturas/checkpoint_%s_%s.png"
+const TEX := "res://assets/mundo/checkpoint/%s_%s.png"
+const CIAN := Color("#7FF0E0")
+const Y_CRISTAL := -40.0
 
 @export var id := ""
 ## true: se activa al tocarlo. false: interactuable («Descansar»).
@@ -29,6 +32,9 @@ func get_door_id() -> String:
 	return id
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		_vista_previa_editor()
+		return
 	add_to_group("spawn_points")
 	add_to_group("puntos_guardado")
 	collision_layer = 0
@@ -41,6 +47,21 @@ func _ready() -> void:
 	set_habilitado(habilitado)
 	_refrescar()
 
+## Solo editor: pedestal y cristal apagados (sin dueño, no se guardan en la escena). Atenuado si no está habilitado.
+func _vista_previa_editor() -> void:
+	var base := Sprite2D.new()
+	base.texture = load(TEX % ["pedestal", "apagado"])
+	base.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	base.centered = false
+	base.offset = Vector2(-24, -19)
+	add_child(base)
+	var cristal := Sprite2D.new()
+	cristal.texture = load(TEX % ["cristal", "apagado"])
+	cristal.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	cristal.position = Vector2(0, Y_CRISTAL)
+	add_child(cristal)
+	modulate.a = 1.0 if habilitado else 0.5
+
 func _construir() -> void:
 	var forma := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
@@ -48,18 +69,18 @@ func _construir() -> void:
 	forma.shape = rect
 	forma.position = Vector2(0, -32)
 	add_child(forma)
-	for parte in ["base", "cristal"]:
+	for parte in ["pedestal", "cristal"]:
 		for est in ["apagado", "activo"]:
 			_tex[parte + est] = load(TEX % [parte, est])
 	_base = Sprite2D.new()
 	_base.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_base.centered = true
-	_base.position = Vector2(0, -2)
+	_base.centered = false   # origen en la base: el pulso de escala crece hacia arriba, no se hunde en el suelo
+	_base.offset = Vector2(-24, -19)
 	add_child(_base)
 	_cristal = Sprite2D.new()
 	_cristal.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_cristal.centered = true
-	_cristal.position = Vector2(0, -16)
+	_cristal.position = Vector2(0, Y_CRISTAL)
 	add_child(_cristal)
 	_particulas = CPUParticles2D.new()
 	_particulas.amount = 12
@@ -72,14 +93,14 @@ func _construir() -> void:
 	_particulas.scale_amount_min = 1.0
 	_particulas.scale_amount_max = 1.0
 	_particulas.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
-	_particulas.emission_sphere_radius = 8.0
-	_particulas.position = Vector2(0, -6)
+	_particulas.emission_sphere_radius = 10.0
+	_particulas.position = Vector2(0, -30)
 	_particulas.color = Color(0.5, 1.0, 0.9, 0.6)
 	add_child(_particulas)
 	if not automatico:
 		_interactuable = Interactuable.new()
 		_interactuable.id = id
-		_interactuable.offset_icono = Vector2(0, -52)
+		_interactuable.offset_icono = Vector2(0, -84)
 		var f2 := CollisionShape2D.new()
 		var r2 := RectangleShape2D.new()
 		r2.size = Vector2(70, 80)
@@ -107,15 +128,17 @@ func _refrescar() -> void:
 		return
 	_activo = _es_actual()
 	var est := "activo" if _activo else "apagado"
-	_base.texture = _tex["base" + est]
+	_base.texture = _tex["pedestal" + est]
 	_cristal.texture = _tex["cristal" + est]
 	_particulas.emitting = _activo
-	_particulas.color = Color(DORADO.r, DORADO.g, DORADO.b, 0.7) if _activo else Color(0.5, 1.0, 0.9, 0.5)
+	_particulas.color = Color(CIAN.r, CIAN.g, CIAN.b, 0.75)
 
 func _process(delta: float) -> void:
+	if Engine.is_editor_hint():
+		return
 	_t += delta
 	# flota de a un píxel entero para no romper el pixel art
-	_cristal.position.y = -16.0 + roundf(sin(_t * 2.0) * 2.0)
+	_cristal.position.y = Y_CRISTAL + roundf(sin(_t * 2.0) * 2.0)
 	_cristal.modulate = Color.WHITE
 	if _activo:
 		var p := 0.85 + 0.15 * sin(_t * 2.5)
@@ -146,10 +169,10 @@ func _activar() -> void:
 func _efecto() -> void:
 	Audio.sfx("sello_astral", -6.0)
 	if is_instance_valid(Hud):
-		Hud.destello(Color(0.96, 0.8, 0.38), 0.25)
+		Hud.destello(CIAN, 0.25)
 	var t := create_tween().set_parallel(true)
 	_cristal.scale = Vector2(1.6, 1.6)
-	_base.scale = Vector2(1.6, 1.6)
+	_base.scale = Vector2(1.25, 1.25)
 	t.tween_property(_cristal, "scale", Vector2.ONE, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	t.tween_property(_base, "scale", Vector2.ONE, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	var l := Label.new()
@@ -161,7 +184,7 @@ func _efecto() -> void:
 	l.add_theme_constant_override("outline_size", 4)
 	l.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(l)
-	l.position = Vector2(-52, -60)
+	l.position = Vector2(-52, -96)
 	var tw := l.create_tween().set_parallel(true)
 	tw.tween_property(l, "position:y", l.position.y - 30.0, 1.4)
 	tw.tween_property(l, "modulate:a", 0.0, 0.8).set_delay(0.8)

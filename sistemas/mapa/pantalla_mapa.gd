@@ -14,6 +14,7 @@ const FONDO := Color(0.031, 0.051, 0.071)
 const VISTA_INICIAL := 4200.0   ## px de mundo que caben a lo ancho al abrir
 const ZOOM_MAX := 1.1
 const VEL_PAN := 900.0          ## px de pantalla por segundo con teclado/mando
+const M_UI := "res://assets/ui/mapa/"
 
 var _lienzo: Control
 var _lbl_zona: Label
@@ -59,6 +60,18 @@ func _ready() -> void:
 	_zona.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_zona)
 	ZonaSegura.vincular(_zona)
+	# Marco de plata con gemas (PixelLab) alrededor de toda la pantalla del mapa
+	var marco := NinePatchRect.new()
+	marco.texture = load(M_UI + "marco_mapa.png")
+	for lado in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		marco.set_patch_margin(lado, 16)
+	marco.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	marco.offset_left = 6
+	marco.offset_top = 6
+	marco.offset_right = -6
+	marco.offset_bottom = -6
+	marco.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_zona.add_child(marco)
 
 	# Cabecera: zona grande + sala (arriba a la izquierda)
 	var cab := VBoxContainer.new()
@@ -139,6 +152,15 @@ func _boton(texto: String, tam: Vector2, fuente: int) -> Button:
 	b.custom_minimum_size = tam
 	b.focus_mode = Control.FOCUS_NONE
 	b.add_theme_font_size_override("font_size", fuente)
+	for est in [["normal", "normal"], ["hover", "hover"], ["pressed", "pulsado"], ["focus", "hover"]]:
+		var sb := StyleBoxTexture.new()
+		sb.texture = load(M_UI + "boton_%s.png" % est[1])
+		sb.set_texture_margin_all(16)
+		sb.set_content_margin_all(10)
+		b.add_theme_stylebox_override(est[0], sb)
+	b.add_theme_color_override("font_color", Color("#E6F2FF"))
+	b.add_theme_color_override("font_hover_color", Color("#9CF0E4"))
+	b.add_theme_color_override("font_pressed_color", Color("#4DE0CC"))
 	return b
 
 func _crear_leyenda() -> Control:

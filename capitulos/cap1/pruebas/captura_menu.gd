@@ -48,6 +48,45 @@ func _correr() -> void:
 		SceneManager.change_scene("res://capitulos/cap1/escenas/c1_e1_cabana.tscn", "inicio")
 		await SceneManager.escena_lista
 		await get_tree().create_timer(float(args[2]) if args.size() > 2 else 4.0).timeout
+	elif modo == "vespera":   # un PNG por animación nueva: salida_<anim>.png
+		Partida.activa = true
+		EstadoJuego.marcar_hecho("c1_e2_sendero", "completa")
+		SceneManager.change_scene("res://capitulos/cap1/escenas/c1_e2_sendero.tscn", "inicio")
+		await SceneManager.escena_lista
+		await get_tree().create_timer(1.5).timeout
+		var j := get_tree().get_first_node_in_group("player") as Node2D
+		j.set_physics_process(false)
+		var spr := j.get_node("AnimatedSprite2D") as AnimatedSprite2D
+		var proy := (load("res://personajes/reinos/lumenar/vespera/proyectil_vespera.tscn") as PackedScene).instantiate()
+		j.get_parent().add_child(proy)
+		proy.set_physics_process(false)   # tras entrar al árbol (_ready lo reactiva)
+		proy.set_deferred("monitoring", false)
+		proy.global_position = j.global_position + Vector2(60, -70)
+		for anim in ["idle", "walk", "caminar", "dash", "habilidad1", "hit", "definitiva", "dead", "ataquebasico1"]:
+			spr.play(anim)
+			spr.pause()
+			spr.frame = spr.sprite_frames.get_frame_count(anim) / 2
+			await get_tree().create_timer(0.2).timeout
+			var im := get_viewport().get_texture().get_image()
+			im.save_png(salida.get_basename() + "_" + anim + ".png")
+		# Cinemática: con la entrada bloqueada y dirección forzada debe usar "caminar"
+		j.set_physics_process(true)
+		spr.play("idle")
+		j.entrada_bloqueada = true
+		j.direccion_forzada = 1.0
+		await get_tree().create_timer(0.4).timeout
+		print("anim cinematica=", spr.animation)
+		j.direccion_forzada = 0.0
+		j.entrada_bloqueada = false
+		await get_tree().create_timer(0.3).timeout
+		var hijos_antes := j.get_parent().get_child_count()
+		for c in j.componentes_mecanicas:
+			if c.has_method("finalizar_dash"):
+				c.ejecutar_mecanica()
+		await get_tree().create_timer(0.1).timeout
+		print("dash: activo=", j.is_dashing, " material=", spr.material, " fantasmas=", j.get_parent().get_child_count() - hijos_antes)
+		get_tree().quit()
+		return
 	else:
 		var menu = load("res://ui/inicio_juego/menu_principal/menu_principal.tscn").instantiate()
 		get_tree().root.add_child(menu)

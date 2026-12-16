@@ -16,8 +16,8 @@ const ProyectilVesperaScene = preload("res://personajes/reinos/lumenar/vespera/p
 @export var offset_disparo: Vector2 = Vector2(25.0, -10.0)
 
 # Tiempos sincronizados para cada ataque individual
-@export var delay_disparo_1: float = 0.10 # Delay para la bola de basico 1
-@export var delay_disparo_2: float = 0.10 # Delay para la bola de basico 2
+@export var delay_disparo_1: float = 0.14 # sale con el empujón de la palma (fotograma 3 de ataquebasico1)
+@export var delay_disparo_2: float = 0.11 # sale al cerrar el barrido (fotograma 2 de ataquebasico2)
 
 func puede_ejecutar() -> bool:
 	if is_attacking:

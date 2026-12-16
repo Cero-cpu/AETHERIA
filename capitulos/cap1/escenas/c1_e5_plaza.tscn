@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" path="res://capitulos/cap1/enemigos/despojado.tscn" id="26_otl0w"]
 [ext_resource type="PackedScene" uid="uid://cyub4fq62c4vy" path="res://niveles/base/Nivel_Base.tscn" id="base_nivel"]
 [ext_resource type="Script" uid="uid://cw1toudd71d7e" path="res://capitulos/cap1/escenas/director_e5_plaza.gd" id="director_e5"]
+[ext_resource type="PackedScene" uid="uid://bd4rrksdf7036" path="res://sistemas/partida/punto_guardado.tscn" id="pg_checkpoint"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5orl8"]
 shader = ExtResource("19_3sc3x")
@@ -55,6 +56,9 @@ door_id = "inicio"
 
 [node name="Vespera" parent="Personaje" parent_id_path=PackedInt32Array(1356722181) index="2" unique_id=1040658430 instance=ExtResource("2_kg6rf")]
 position = Vector2(380, -2)
+giro_multiplicador = 1.8
+aterrizaje_min_vel = 260.0
+squash_fuerza = 0.12
 
 [node name="Suelo" type="TileMapLayer" parent="tilemaplayers" parent_id_path=PackedInt32Array(1896530133) index="0" unique_id=1354353076 groups=["tilemap"]]
 texture_filter = 1
@@ -359,3 +363,15 @@ texture = SubResource("GradientTexture2D_7gouq")
 [node name="Director" type="Node" parent="." index="8" unique_id=1201294761]
 script = ExtResource("director_e5")
 habilidades_iniciales = Array[String](["ataque_basico", "dash", "habilidad_1", "salto"])
+
+[node name="Checkpoint_cp_e5_entrada" parent="." index="9" unique_id=1424107815 instance=ExtResource("pg_checkpoint")]
+position = Vector2(380, -2)
+id = "cp_e5_entrada"
+
+[node name="Checkpoint_cp_e5_fuente" parent="." index="10" unique_id=938085127 instance=ExtResource("pg_checkpoint")]
+modulate = Color(1, 1, 1, 0.5)
+z_index = 2
+position = Vector2(994, 0)
+id = "cp_e5_fuente"
+automatico = false
+habilitado = false

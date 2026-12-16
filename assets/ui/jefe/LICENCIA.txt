@@ -1,0 +1,5 @@
+barra_jefe_marco.png, aviso_esquina.png, aviso_gema.png — HUD del combate contra la Guardiana.
+Generados con IA (PixelLab Pro Flash, https://www.pixellab.ai) el 2026-12-15 con la paleta del Velo;
+retocados por script (tramo central del marco uniforme para 9-slice, hueco interior transparente,
+piezas del aviso recortadas) y escalados x2 (nearest). Uso según https://pixellab.ai/termsofservice.
+barra_jefe_relleno.png y barra_jefe_eco.png: dibujados por script (degradado de la paleta).

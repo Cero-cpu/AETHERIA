@@ -5,6 +5,11 @@ extends Control
 const ZonaSegura := preload("res://sistemas/ui_tema/zona_segura.gd")
 const TEMA := "res://sistemas/ui_tema/tema_aetheria.tres"
 const DORADO := Color("#F5CC61")
+const TEX_EMBLEMA: Texture2D = preload("res://assets/menu/carmesi/emblema_v.png")
+const SHADER_CARMESI: Shader = preload("res://ui/inicio_juego/menu_principal/mapa_carmesi.gdshader")
+const ESCALA_EMBLEMA := 1.6
+const C_TEXTO := Color("#CFC6C8")
+const C_CONTORNO := Color("#120206")
 const ALTO_BOTON := 72.0
 const ANCHO_BOTON := 360.0
 
@@ -41,6 +46,14 @@ func _ready() -> void:
 
 func _construir(r: Dictionary) -> void:
 	add_child(FondoMistico.new())   # abismo marino mágico animado (fondo_mistico.gd)
+	var tinte := ColorRect.new()    # lo pasa a la rampa carmesí de la referencia del menú
+	tinte.name = "TinteCarmesi"
+	tinte.set_anchors_preset(Control.PRESET_FULL_RECT)
+	tinte.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mat := ShaderMaterial.new()
+	mat.shader = SHADER_CARMESI
+	tinte.material = mat
+	add_child(tinte)
 	var seguro := Control.new()
 	seguro.set_anchors_preset(Control.PRESET_FULL_RECT)
 	seguro.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -55,31 +68,24 @@ func _construir(r: Dictionary) -> void:
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	centro.add_child(col)
 
-	col.add_child(_centrado(OrnamentoMenu.new("corona")))
-	var titulo := Label.new()
-	titulo.text = "VELMORPH"
-	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	titulo.add_theme_font_size_override("font_size", 84)
-	titulo.add_theme_color_override("font_color", Color("#EAF6FF"))
-	titulo.add_theme_color_override("font_outline_color", Color("#06101F"))
-	titulo.add_theme_constant_override("outline_size", 10)
-	titulo.add_theme_color_override("font_shadow_color", Color(0.3, 0.75, 1.0, 0.35))
-	titulo.add_theme_constant_override("shadow_offset_x", 0)
-	titulo.add_theme_constant_override("shadow_offset_y", 6)
+	# emblema (V con sombrero de bruja) sobre el sigilo carmesí
+	var tam_emblema := TEX_EMBLEMA.get_size() * ESCALA_EMBLEMA
+	var bloque := Control.new()
+	bloque.custom_minimum_size = Vector2(tam_emblema.x, tam_emblema.y + 6.0)
+	bloque.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var sello := OrnamentoMenu.new("sello")
 	sello.set_anchors_preset(Control.PRESET_CENTER)
-	sello.show_behind_parent = true
-	titulo.add_child(sello)
-	col.add_child(titulo)
+	bloque.add_child(sello)
+	var emblema := TextureRect.new()
+	emblema.texture = TEX_EMBLEMA
+	emblema.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	emblema.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	emblema.set_anchors_preset(Control.PRESET_FULL_RECT)
+	emblema.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bloque.add_child(emblema)
+	col.add_child(_centrado(bloque))
+	col.add_child(_espacio(10))
 	col.add_child(_centrado(OrnamentoMenu.new("base")))
-	var sub := Label.new()
-	sub.text = "C A P Í T U L O   I"
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub.add_theme_font_size_override("font_size", 18)
-	sub.add_theme_color_override("font_color", Color("#8FB4D8"))
-	sub.add_theme_color_override("font_outline_color", Color("#06101F"))
-	sub.add_theme_constant_override("outline_size", 5)
-	col.add_child(sub)
 	col.add_child(_espacio(18))
 
 	_btn_continuar = _boton_texto("Continuar")
@@ -90,9 +96,9 @@ func _construir(r: Dictionary) -> void:
 	_lbl_resumen = Label.new()
 	_lbl_resumen.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_lbl_resumen.add_theme_font_size_override("font_size", 15)
-	_lbl_resumen.add_theme_color_override("font_outline_color", Color("#06101F"))
+	_lbl_resumen.add_theme_color_override("font_outline_color", C_CONTORNO)
 	_lbl_resumen.add_theme_constant_override("outline_size", 4)
-	_lbl_resumen.add_theme_color_override("font_color", Color("#7F9CC0"))
+	_lbl_resumen.add_theme_color_override("font_color", Color("#B08A90"))
 	_lbl_resumen.custom_minimum_size.y = 20
 	if _incompatible:
 		_lbl_resumen.text = "Partida de una versión más nueva"
@@ -141,15 +147,19 @@ func _boton_texto(texto: String) -> Button:
 	b.add_theme_font_size_override("font_size", 28)
 	for estado in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
 		b.add_theme_stylebox_override(estado, StyleBoxEmpty.new())
-	b.add_theme_color_override("font_color", Color("#8FA8C8"))
-	b.add_theme_color_override("font_hover_color", Color("#F2FAFF"))
-	b.add_theme_color_override("font_focus_color", Color("#F2FAFF"))
+	b.add_theme_color_override("font_color", C_TEXTO)
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	b.add_theme_color_override("font_focus_color", Color.WHITE)
 	b.add_theme_color_override("font_pressed_color", Color.WHITE)
 	b.add_theme_color_override("font_hover_pressed_color", Color.WHITE)
-	b.add_theme_color_override("font_disabled_color", Color(0.416, 0.498, 0.584, 0.6))
-	b.add_theme_color_override("font_outline_color", Color("#06101F"))
+	b.add_theme_color_override("font_disabled_color", Color(0.5, 0.42, 0.44, 0.6))
+	b.add_theme_color_override("font_outline_color", C_CONTORNO)
 	b.add_theme_constant_override("outline_size", 6)
-	var rombos: Array[Control] = []
+	var marco := OrnamentoMenu.new("marco")   # caja roja de la opción elegida (detrás del texto)
+	marco.visible = false
+	marco.show_behind_parent = true
+	b.add_child(marco)
+	var rombos: Array[Control] = [marco]
 	for lado in [-1, 1]:
 		var r := OrnamentoMenu.new("marcador", lado > 0)   # el derecho mira hacia el texto (izquierda)
 		r.size = r.custom_minimum_size
@@ -159,10 +169,15 @@ func _boton_texto(texto: String) -> Button:
 		rombos.append(r)
 	var colocar := func():
 		var ancho := b.get_theme_font("font").get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x
+		var ancho_marco := ancho + 90.0
+		marco.size = Vector2(ancho_marco, b.size.y + 6.0)
+		marco.position = (Vector2((b.size.x - ancho_marco) * 0.5, -3.0)).floor()
 		for r in rombos:
+			if r == marco:
+				continue
 			var rs := r.size
 			var lado: int = r.get_meta("lado")
-			r.position = (Vector2(b.size.x * 0.5 + lado * (ancho * 0.5 + 36.0) - rs.x * 0.5, (b.size.y - rs.y) * 0.5)).floor()
+			r.position = (Vector2(b.size.x * 0.5 + lado * (ancho_marco * 0.5 + 22.0) - rs.x * 0.5, (b.size.y - rs.y) * 0.5)).floor()
 	b.resized.connect(colocar)
 	b.focus_entered.connect(func():
 		colocar.call()

@@ -13,7 +13,7 @@ const SALAS := {
 }
 const IDS := {"e1": "c1_e1_cabana", "e2": "c1_e2_sendero", "e3": "c1_e3_bosque_marchito", "e4": "c1_e4_lumenar", "e5": "c1_e5_plaza"}
 const DIALOGOS_ESPERADOS := ["c1_e1_vo", "c1_e2_ruidos", "c1_e2_fin", "c1_e3_emboscada", "c1_e3_marca", "c1_e4_colina",
-	"c1_e5_despojados", "c1_e5_grieta", "c1_e5_tras_jefe", "c1_e6_habitante", "c1_e6_kaelen"]
+	"c1_e5_despojados", "c1_e5_grieta", "c1_e5_grieta_2", "c1_e5_tras_jefe", "c1_e6_habitante", "c1_e6_kaelen"]
 
 var _ejecutor := false
 var _fallos := 0

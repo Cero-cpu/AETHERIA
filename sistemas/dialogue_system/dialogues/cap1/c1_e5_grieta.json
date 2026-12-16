@@ -3,7 +3,6 @@
 		{ "id": "Vespera", "slot": 2 }
 	],
 	"lines": [
-		{ "speaker_id": "Vespera", "expression": "sorpresa", "text": "Ah... Eso sí que es nuevo" },
-		{ "speaker_id": "Vespera", "expression": "sorpresa", "text": "No es posible...", "event": "e5_emerge_guardian" }
+		{ "speaker_id": "Vespera", "expression": "sorpresa", "text": "Ah... Eso sí que es nuevo" }
 	]
 }
