@@ -6,3 +6,4 @@ Sprites v2_* de Vespera (rediseño 2026-12-15)
 Uso según los términos de PixelLab (https://pixellab.ai/termsofservice), plan de pago del autor.
 Retoques: recorte/encuadre común, limpieza de píxeles sueltos y v2_golpe sin efectos de impacto (fotogramas de destello descartados).
 - v2_correr: PixelLab animate_with_skeleton_v3 (movimiento "run" escrito por el modelo).
+v2_idle.png (2026-12-16): hoja de 9 fotogramas aportada por el autor del juego ("idle(1).png"), solo recolocada en el lienzo de 249x230.

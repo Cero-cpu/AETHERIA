@@ -835,24 +835,27 @@ func _atk_orbes(g: int) -> bool:
 	if not await _esp(0.7, g): return false
 	return true
 
-## Pierde la fase 1: cae de rodillas, suelta la guadaña y se levanta sin ella; luego despierta su poder
-## (alas abiertas, aura y destello) y pasa a la forma mágica.
+## Transformación (animaciones de «Angel boss.zip», enteras y en orden):
+## 1) "despertar" = starting phase 2: clava la guadaña, abre el círculo mágico, le brotan alas de plumas y se eleva.
+## 2) destello que oculta el corte y "pierde" = loosing phase 1 (start, mid, end): el poder la quiebra, cae de
+##    rodillas, suelta el arma y se levanta sin ella, ya en la pose de idle2 (forma mágica).
 func _transformar(g: int) -> void:
 	if _sprite == null:
 		_forma = 2
 		return
 	Audio.sfx("hechizo_impacto")
-	_sacudir(5.0, 0.4)
-	_flash(0.6)
-	_animar("pierde")
-	await _sprite.animation_finished
-	if not _valido(g): return
-	_forma = 2
+	_sacudir(4.0, 0.4)
+	_flash(0.5)
 	_animar("despertar")
-	Audio.sfx("jefe_rugido")
-	await get_tree().create_timer(0.55, false).timeout   # alas abiertas del todo
+	await _esperar_frame(7, g)       # la guadaña toca el suelo: círculo mágico
 	if not _valido(g): return
-	_flash(0.9)
+	Audio.sfx("hechizo_impacto")
+	_sacudir(5.0, 0.5)
+	_energia_pulso(0.9)
+	await _esperar_frame(12, g)      # brotan las alas
+	if not _valido(g): return
+	Audio.sfx("jefe_rugido")
+	_flash(0.7)
 	_sacudir(6.0, 0.8)
 	_energia_pulso(1.4)
 	var s0 := _aura.scale
@@ -862,7 +865,18 @@ func _transformar(g: int) -> void:
 	if _sprite.animation == &"despertar" and _sprite.is_playing():
 		await _sprite.animation_finished
 	if not _valido(g): return
+	_flash(1.0)                      # tapa el paso de la pose elevada a la de pie
+	_animar("pierde")
+	await _sprite.animation_finished
+	if not _valido(g): return
+	_forma = 2
 	_sprite.play("idle2")
+
+## Espera a que la animación actual llegue al frame `f` (o termine / cambie).
+func _esperar_frame(f: int, g: int) -> void:
+	var anim := _sprite.animation
+	while _valido(g) and _sprite.animation == anim and _sprite.is_playing() and _sprite.frame < f:
+		await get_tree().process_frame
 
 # ----------------------------------------------------------- efectos -------
 func _energia_pulso(k: float) -> void:

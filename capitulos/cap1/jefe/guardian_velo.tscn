@@ -503,6 +503,10 @@ region = Rect2(1280, 256, 256, 256)
 atlas = ExtResource("angel_despertar")
 region = Rect2(1536, 256, 256, 256)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_angel_despertar_16"]
+atlas = ExtResource("angel_despertar")
+region = Rect2(1792, 256, 256, 256)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_angel_idle2_0"]
 atlas = ExtResource("angel_idle2")
 region = Rect2(0, 0, 256, 256)
@@ -1037,7 +1041,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_angel_despertar_4")
 }, {
-"duration": 1.0,
+"duration": 1.5,
 "texture": SubResource("AtlasTexture_angel_despertar_5")
 }, {
 "duration": 1.0,
@@ -1046,29 +1050,32 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_angel_despertar_7")
 }, {
-"duration": 2.0,
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_angel_despertar_8")
 }, {
 "duration": 2.0,
 "texture": SubResource("AtlasTexture_angel_despertar_9")
 }, {
-"duration": 1.0,
+"duration": 1.5,
 "texture": SubResource("AtlasTexture_angel_despertar_10")
 }, {
-"duration": 1.0,
+"duration": 1.5,
 "texture": SubResource("AtlasTexture_angel_despertar_11")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_angel_despertar_12")
 }, {
-"duration": 1.0,
+"duration": 1.5,
 "texture": SubResource("AtlasTexture_angel_despertar_13")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_angel_despertar_14")
 }, {
-"duration": 2.0,
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_angel_despertar_15")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_angel_despertar_16")
 }],
 "loop": false,
 "name": &"despertar",

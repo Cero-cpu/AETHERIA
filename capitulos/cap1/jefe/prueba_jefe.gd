@@ -165,7 +165,7 @@ func _auto() -> void:
 	await _cap("f3_corrientes")
 	var cs := get_tree().get_nodes_in_group("corrientes_jefe")
 	_chk(cs.size() == 4, "4 corrientes magicas")
-	var orbe := await _esperar_ataque("OrbeLuz", 12.0)
+	var orbe := await _esperar_ataque("OrbeLuz", 25.0)
 	_chk(orbe != null, "fase 3: aparecen orbes de luz (ataque mágico)")
 	await _esperar(0.9)
 	await _cap("f3_orbes")
