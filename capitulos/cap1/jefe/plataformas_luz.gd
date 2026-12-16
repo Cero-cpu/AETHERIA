@@ -4,9 +4,9 @@ extends Node2D
 ## hoja luminosa encima. Se acumulan por fase (fase 1: bajas, fase 2: medias, fase 3: la alta)
 ## y se quedan fijas hasta limpiar(). Son de ida y vuelta (one-way): se sube desde abajo y se pisa encima.
 
-const TEX_REPISA := preload("res://assets/cap1/efectos/repisa_luz.png")
-const TEX_TALLO := preload("res://assets/cap1/efectos/tallo_luz.png")
-const TEX_POLEN := preload("res://assets/cap1/efectos/polen_luz.png")
+const TEX_REPISA := preload("res://assets/cap1/efectos/repisa_velo.png")
+const TEX_TALLO := preload("res://assets/cap1/efectos/tallo_velo.png")
+const TEX_POLEN := preload("res://assets/cap1/efectos/polen_velo.png")
 
 const GROSOR := 6.0              ## alto de la colisión
 const FILA_SUPERFICIE := 4.0     ## fila del sprite (borde dorado) que coincide con la superficie

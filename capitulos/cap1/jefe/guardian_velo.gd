@@ -18,6 +18,7 @@ signal convergencia_lista ## justo antes de la secuencia final
 @export var dano_onda := 12.0
 @export var dano_fragmento := 12.0
 @export var dano_barrido := 14.0
+@export var escala_jefe := 0.185 ## alto del jefe ≈ 130 px (lo mismo que el hurtbox)
 
 const ESC_ONDA := preload("res://capitulos/cap1/jefe/onda_suelo.tscn")
 const ESC_FRAGMENTO := preload("res://capitulos/cap1/jefe/fragmento_caida.tscn")
@@ -34,7 +35,15 @@ const LAVANDA := Color("#CDBBFF")
 const FRAMES_IDLE := [10, 11, 12, 13, 14, 15, 16, 17, 16, 15, 14, 13, 12, 11]
 const FRAMES_BRAZO := [20, 21, 22, 23, 24, 25, 26]
 const CENTRO_Y := -75.0 ## centro visual del cuerpo respecto a los pies
-const OFFSETS_PUNTOS := [Vector2(80, -38), Vector2(92, -85), Vector2(70, -130)]
+const OFFSETS_PUNTOS := [Vector2(34, -30), Vector2(34, -75), Vector2(34, -120)] ## corazones en columna, misma x y separación 45 px
+## Sprite animado (diseño nuevo). idle y desafia (alza_espada.png) van a la misma escala;
+## hit (hit_golpeada.png) viene dibujada a la mitad: se compensa para que no cambie de tamaño.
+const ANIM_ESCALA := {"idle": 1.0, "desafia": 1.0, "hit": 2.0}
+const ANIM_PIES := {"idle": 354.0, "desafia": 391.0, "hit": 166.0} ## px del centro del frame a los pies
+const FPS_DESAFIA := 12.0
+## Tramos de alza_espada usados como ataque: 0→PICO levanta la lanza (carga), PICO→GOLPE la descarga.
+const PICO := 28
+const GOLPE := 40
 
 @onready var _cuerpo: Node2D = $Cuerpo
 @onready var _aura: Sprite2D = $Cuerpo/Aura
@@ -49,6 +58,7 @@ const OFFSETS_PUNTOS := [Vector2(80, -38), Vector2(92, -85), Vector2(70, -130)]
 @onready var _hurtbox: Area2D = $Hurtbox
 @onready var _puntos: Node2D = $Puntos
 @onready var _ataques: Node2D = $Ataques
+@onready var _sprite: AnimatedSprite2D = get_node_or_null("Cuerpo/AnimatedSprite2D")
 
 var jugador: PersonajeBase
 var puntos_corriente: Array[Vector2] = []
@@ -71,19 +81,20 @@ var _corrientes_base := 0
 var _corrientes := 0
 var _final_listo := false
 var _continuar_pedido := false
-var _tw_cuerpo: Tween
 var _mats: Array[ShaderMaterial] = []
 var _mat_nucleo: ShaderMaterial
 var _shards: Array = []
 var _barrera := 0.0 ## 0..1 progreso de la barrera
 var _energia := 0.0
 var _desintegrando := false
+var _anim_meta := -1 ## frame de desafia en el que se detiene la animación
 signal _continuar_final_sig
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_preparar_sprites()
 	_crear_astillas()
+	_preparar_animado()
 	_preparar_particulas()
 	_overlay.draw.connect(_dibujar_overlay)
 	_hurtbox.area_entered.connect(_on_hurtbox_area)
@@ -147,9 +158,70 @@ func _preparar_sprites() -> void:
 	var mat_aura := CanvasItemMaterial.new()
 	mat_aura.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	_aura.material = mat_aura
-	_aura.modulate = Color(0.5, 0.35, 1.0, 0.55)
+	_aura.modulate = Color(0.85, 0.8, 0.9, 0.55)   # halo perla, como ella
 	_aura.scale = Vector2(4.2, 4.2)
 	_aura.position = Vector2(0, CENTRO_Y)
+
+## Diseño nuevo: oculta el golem viejo (capas y astillas) y deja el AnimatedSprite2D como cuerpo del jefe.
+func _preparar_animado() -> void:
+	if _sprite == null or _sprite.sprite_frames == null:
+		return
+	for n in [_nucleo, _capa1, _capa2, _astillas]:
+		n.visible = false
+	var sf := _sprite.sprite_frames
+	for a in ["desafia", "hit"]:
+		if sf.has_animation(a):
+			sf.set_animation_loop(a, false)   # se juegan una vez y vuelven a idle
+	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_sprite.animation_changed.connect(_ajustar_sprite)
+	_sprite.animation_finished.connect(_on_anim_terminada)
+	_sprite.frame_changed.connect(_on_frame_cambiado)
+	_sprite.play("idle")
+	_ajustar_sprite()
+
+func _ajustar_sprite() -> void:
+	var a := String(_sprite.animation)
+	var k: float = escala_jefe * float(ANIM_ESCALA.get(a, 1.0))
+	_sprite.scale = Vector2(k, k)
+	_sprite.position = Vector2(0.0, -float(ANIM_PIES.get(a, 354.0)) * k)   # pies en el origen
+
+func _on_anim_terminada() -> void:
+	if _sprite.animation != &"idle":
+		_sprite.play("idle")
+
+func _on_frame_cambiado() -> void:
+	if _anim_meta >= 0 and _sprite.animation == &"desafia" and _sprite.get_playing_speed() > 0.0 and _sprite.frame >= _anim_meta:
+		_sprite.frame = _anim_meta
+		_sprite.pause()
+
+## Reproduce una animación simple (hit) y vuelve sola a idle.
+func _animar(anim: String) -> void:
+	if _sprite == null or not _sprite.sprite_frames.has_animation(anim):
+		return
+	_anim_meta = -1
+	_sprite.play(anim)
+
+## Carga: levanta la lanza (frames 0→PICO) en `dur` segundos y la mantiene arriba.
+func _cargar(dur: float) -> void:
+	if _sprite == null:
+		return
+	_sprite.stop()
+	_anim_meta = PICO
+	_sprite.play("desafia", (PICO / FPS_DESAFIA) / maxf(dur, 0.05))
+
+## Golpe: descarga la lanza (frames →GOLPE) en `dur` segundos y la mantiene.
+func _golpe(dur: float) -> void:
+	if _sprite == null or _sprite.animation != &"desafia":
+		return
+	_anim_meta = GOLPE
+	_sprite.play("desafia", (maxi(GOLPE - _sprite.frame, 1) / FPS_DESAFIA) / maxf(dur, 0.05))
+
+## Vuelve a la pose de reposo rebobinando la animación; al llegar al frame 0 pasa a idle.
+func _soltar(dur: float) -> void:
+	if _sprite == null or _sprite.animation != &"desafia":
+		return
+	_anim_meta = -1
+	_sprite.play("desafia", -(maxi(_sprite.frame, 1) / FPS_DESAFIA) / maxf(dur, 0.05))
 
 func _aplicar_frame() -> void:
 	var f: int = FRAMES_BRAZO[mini(_frame_idx, FRAMES_BRAZO.size() - 1)] if _modo_brazo else FRAMES_IDLE[_frame_idx % FRAMES_IDLE.size()]
@@ -158,6 +230,8 @@ func _aplicar_frame() -> void:
 		s.frame = f
 		s.flip_h = _lado_suave < 0.0
 		(s.material as ShaderMaterial).set_shader_parameter("marco", marco)
+	if _sprite:
+		_sprite.flip_h = _lado_suave < 0.0   # el dibujo mira a la derecha
 
 func _crear_astillas() -> void:
 	var cols := [PLATA, VIOLETA, LAVANDA, Color("#4A36A0"), PLATA]
@@ -182,8 +256,8 @@ func _crear_astillas() -> void:
 
 func _preparar_particulas() -> void:
 	var runas := [
-		load("res://assets/cap1/efectos/runas/runa_1.png"),
-		load("res://assets/cap1/efectos/runas/runa_4.png"),
+		load("res://assets/cap1/efectos/runas/runa_1_blanca.png"),
+		load("res://assets/cap1/efectos/runas/runa_4_blanca.png"),
 	]
 	var emisores := [_runas1, _runas2]
 	for i in 2:
@@ -222,7 +296,7 @@ func _material_runas(lluvia: bool) -> ParticleProcessMaterial:
 	m.angular_velocity_min = -40.0
 	m.angular_velocity_max = 40.0
 	var g := Gradient.new()
-	g.colors = PackedColorArray([Color(PLATA.r, PLATA.g, PLATA.b, 0.0), Color(PLATA.r, PLATA.g, PLATA.b, 0.95), Color(LAVANDA.r, LAVANDA.g, LAVANDA.b, 0.7), Color(VIOLETA.r, VIOLETA.g, VIOLETA.b, 0.0)])
+	g.colors = PackedColorArray([Color(1, 1, 1, 0.0), Color(1, 1, 1, 0.95), Color(0.96, 0.93, 0.98, 0.7), Color(0.9, 0.86, 0.94, 0.0)])   # runas blancas como la jefa
 	g.offsets = PackedFloat32Array([0.0, 0.2, 0.65, 1.0])
 	var gt := GradientTexture1D.new()
 	gt.gradient = g
@@ -246,8 +320,6 @@ func _process(delta: float) -> void:
 	_nucleo.position = Vector2(0, -60)
 	_capa1.position = Vector2(sin(_t * 1.3) * 6.0 - 4.0 * -_lado_suave, -66.0 + cos(_t * 1.1) * 4.0)
 	_capa2.position = Vector2(cos(_t * 0.9) * 9.0 + 6.0 * -_lado_suave, -70.0 + sin(_t * 0.8) * 5.0)
-	if _tw_cuerpo == null or not _tw_cuerpo.is_running():
-		_cuerpo.position.y = sin(_t * 1.6) * 3.0
 	var pulso := 0.55 + 0.25 * sin(_t * 2.2) + _energia * 0.2
 	_aura.modulate.a = clampf(pulso, 0.0, 1.0)
 	for m in _mats:
@@ -347,6 +419,7 @@ func _crear_puntos() -> void:
 	for i in OFFSETS_PUNTOS.size():
 		var p: PuntoVulnerable = ESC_PUNTO.instantiate()
 		p.vida_max = vida_por_punto
+		p.radio = 10.0   # corazones medianos junto a su cuerpo (la colisión sigue igual)
 		p.set_meta("offset", OFFSETS_PUNTOS[i])
 		_puntos.add_child(p)
 		p.position = Vector2(0, CENTRO_Y)
@@ -364,6 +437,7 @@ func _actualizar_barra() -> void:
 func _on_punto_destruido(_p: PuntoVulnerable) -> void:
 	Audio.sfx("hechizo_impacto")
 	_actualizar_barra()
+	_animar("hit")
 	_flash(0.6)
 	_sacudir(5.0, 0.3)
 	var vivos := 0
@@ -486,6 +560,9 @@ func _secuencia_final() -> void:
 	dis.tween_property(_overlay, "modulate:a", 0.0, 0.8)
 	for m in _mats:
 		dis.tween_property(m, "shader_parameter/desintegrar", 1.0, 1.7).set_ease(Tween.EASE_IN)
+	if _sprite:
+		_animar("hit")
+		dis.tween_property(_sprite, "modulate:a", 0.0, 1.7).set_ease(Tween.EASE_IN)
 	dis.tween_property(_aura, "modulate:a", 0.0, 1.4)
 	for s in _shards:
 		var n: Polygon2D = s["n"]
@@ -535,9 +612,13 @@ func _atk_onda(cantidad: int, _factor: float, g: int) -> bool:
 		onda.global_position = Vector2(global_position.x + dir * 60.0, _suelo_y)
 		onda.configurar(dir, 0.7, 175.0, dano_onda, arena_izq, arena_der)
 		Audio.sfx("jefe_onda")
-		_alzar(-22.0, 0.65)
+		_cargar(0.6)
 		if not await _esp(0.7, g): return false
-		_golpear_suelo()
+		_golpe(0.12)                 # la lanza baja y suelta la onda
+		Audio.sfx("jefe_impacto", -6.0)
+		_sacudir(2.0, 0.2)
+		_flash(0.3)
+		_soltar(0.45)
 		if not await _esp(0.55, g): return false
 	return true
 
@@ -564,7 +645,7 @@ func _atk_fragmentos(cantidad: int, g: int) -> bool:
 				libre = false
 		if libre:
 			xs.append(x)
-	_alzar(-30.0, 0.9)
+	_cargar(0.6)                     # alza la lanza y convoca los fragmentos
 	_energia_pulso(0.8)
 	for i in xs.size():
 		var x := xs[i]
@@ -574,7 +655,7 @@ func _atk_fragmentos(cantidad: int, g: int) -> bool:
 		f.configurar(0.8, dano_fragmento)
 		if not await _esp(0.17, g): return false
 	if not await _esp(1.2, g): return false
-	_bajar()
+	_soltar(0.5)
 	return true
 
 func _atk_barrido(alto: bool, g: int) -> bool:
@@ -583,43 +664,16 @@ func _atk_barrido(alto: bool, g: int) -> bool:
 	_ataques.add_child(b)
 	b.global_position = Vector2(global_position.x + dir * 40.0, _suelo_y)
 	b.configurar(alto, arena_izq - 10.0 if dir < 0.0 else arena_der + 10.0, 0.8, 0.45, dano_barrido)
-	if alto:
-		_modo_brazo = true
-		var tw := create_tween()
-		tw.tween_method(func(v: float): _frame_idx = int(v), 0.0, 6.0, 0.7)
-	else:
-		_alzar(-20.0, 0.75)
+	_cargar(0.75)                    # aviso: levanta la lanza
 	if not await _esp(0.8, g): return false
+	_golpe(0.15)                     # barrido: la lanza cae
 	_sacudir(3.0, 0.45)
 	_flash(0.4)
 	if not await _esp(0.65, g): return false
-	_modo_brazo = false
-	_frame_idx = 0
-	_bajar()
+	_soltar(0.4)
 	return true
 
 # ----------------------------------------------------------- efectos -------
-func _alzar(dy: float, dur: float) -> void:
-	if _tw_cuerpo and _tw_cuerpo.is_valid():
-		_tw_cuerpo.kill()
-	_tw_cuerpo = create_tween()
-	_tw_cuerpo.tween_property(_cuerpo, "position:y", dy, dur).set_trans(Tween.TRANS_SINE)
-
-func _bajar() -> void:
-	if _tw_cuerpo and _tw_cuerpo.is_valid():
-		_tw_cuerpo.kill()
-	_tw_cuerpo = create_tween()
-	_tw_cuerpo.tween_property(_cuerpo, "position:y", 0.0, 0.3)
-
-func _golpear_suelo() -> void:
-	Audio.sfx("jefe_impacto", -4.0)
-	if _tw_cuerpo and _tw_cuerpo.is_valid():
-		_tw_cuerpo.kill()
-	_tw_cuerpo = create_tween()
-	_tw_cuerpo.tween_property(_cuerpo, "position:y", 0.0, 0.07).set_ease(Tween.EASE_IN)
-	_sacudir(3.0, 0.25)
-	_flash(0.3)
-
 func _energia_pulso(k: float) -> void:
 	var base := _energia
 	var tw := create_tween()
@@ -629,7 +683,7 @@ func _energia_pulso(k: float) -> void:
 
 func _rugido(dur: float) -> void:
 	Audio.sfx("jefe_rugido")
-	_alzar(-26.0, dur * 0.5)
+	_cargar(dur * 0.6)
 	_sacudir(6.0, dur)
 	_flash(0.8)
 	var tw := create_tween()
@@ -637,13 +691,17 @@ func _rugido(dur: float) -> void:
 	tw.tween_property(self, "_energia", _energia + (0.0 if fase < 3 else 0.5), dur * 0.5)
 	await get_tree().create_timer(dur, false).timeout
 	if is_inside_tree():
-		_bajar()
+		_soltar(0.4)
 
 func _flash(k: float) -> void:
 	for m in _mats:
 		m.set_shader_parameter("destello", k)
 		var tw := create_tween()
 		tw.tween_property(m, "shader_parameter/destello", 0.0, 0.25)
+	if _sprite:
+		var b := 1.0 + k * 1.5
+		_sprite.self_modulate = Color(b, b, b)
+		create_tween().tween_property(_sprite, "self_modulate", Color.WHITE, 0.25)
 
 func _camara() -> Camera2D:
 	return get_viewport().get_camera_2d()

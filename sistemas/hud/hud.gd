@@ -6,13 +6,15 @@ const ZonaSegura := preload("res://sistemas/ui_tema/zona_segura.gd")
 const TEMA := "res://sistemas/ui_tema/tema_aetheria.tres"
 const UI := "res://assets/ui/"
 ## Los paneles del pack son opacos: alfa que tenía el HUD anterior (se aplica con self_modulate).
-const ALFA_PANEL := 0.92
+const ALFA_PANEL := 0.8
+const SEG_ATENUAR := 5.0 ## tras estos segundos, objetivo e indicación se vuelven semitransparentes
+const ALFA_ATENUADO := 0.45
 const RETRATO := "res://sistemas/dialogue_system/portraits/Vespera/seria.png"
 const HALO_DORADO := "res://assets/cap1/efectos/halo_dorado_64.png"
 const HALO_VIOLETA := "res://assets/cap1/efectos/halo_violeta_64.png"
 const HALO_TEAL := "res://assets/cap1/efectos/halo_teal_64.png"
 
-const COLOR_TEXTO := Color(0.95, 0.93, 1.0, 1.0)
+const COLOR_TEXTO := Color(0.933, 0.965, 0.996, 1.0)
 const COLOR_DORADO := Color(0.96, 0.8, 0.38, 1.0)
 const COLOR_TEAL := Color(0.3, 0.88, 0.8, 1.0)
 
@@ -32,7 +34,7 @@ var _caja_sup: VBoxContainer
 var _linea_tachado: ColorRect
 var _panel_indicacion: Control
 var _lbl_indicacion: Label
-var _panel_jefe: PanelContainer
+var _panel_jefe: Control
 var _lbl_jefe: Label
 var _panel_conv: PanelContainer
 var _lbl_convergencia: Label
@@ -49,6 +51,7 @@ var _franja_inf: ColorRect
 var _destello: ColorRect
 var _tween_indicacion: Tween
 var _tween_objetivo: Tween
+var _tween_ind_alfa: Tween
 var _boton_pulsado: Control = null
 var _objetivo_completo := false
 var _minimapa: Minimapa
@@ -95,9 +98,9 @@ func mostrar_objetivo(texto: String) -> void:
 		_tween_objetivo.kill()
 	_lbl_objetivo.text = texto
 	# texto largo: se parte en líneas para no invadir el panel de Vespera
-	var ancho := _lbl_objetivo.get_theme_font("font").get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
-	_lbl_objetivo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if ancho > 400.0 else TextServer.AUTOWRAP_OFF
-	_lbl_objetivo.custom_minimum_size.x = 400.0 if ancho > 400.0 else 0.0
+	var ancho := _lbl_objetivo.get_theme_font("font").get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+	_lbl_objetivo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if ancho > 340.0 else TextServer.AUTOWRAP_OFF
+	_lbl_objetivo.custom_minimum_size.x = 340.0 if ancho > 340.0 else 0.0
 	_lbl_objetivo.modulate = Color.WHITE
 	_linea_tachado.anchor_right = 0.0
 	_marca_objetivo.texture = _tex_rombo_dorado
@@ -105,6 +108,8 @@ func mostrar_objetivo(texto: String) -> void:
 	_panel_objetivo.visible = true
 	_tween_objetivo = create_tween()
 	_tween_objetivo.tween_property(_panel_objetivo, "modulate:a", 1.0, 0.4)
+	_tween_objetivo.tween_interval(SEG_ATENUAR)   # ya leído: se aparta para no tapar el juego
+	_tween_objetivo.tween_property(_panel_objetivo, "modulate:a", ALFA_ATENUADO, 0.6)
 
 func completar_objetivo() -> void:
 	if not _panel_objetivo.visible:
@@ -135,16 +140,21 @@ func mostrar_indicacion(texto_pc: String, texto_movil: String, accion: String = 
 		_panel_indicacion.grow_vertical = Control.GROW_DIRECTION_END
 		var y := 12.0 + _caja_sup.get_combined_minimum_size().y + 8.0
 		_panel_indicacion.offset_top = y
-		_panel_indicacion.offset_bottom = y + 52.0
+		_panel_indicacion.offset_bottom = y + 40.0
 	else:
 		_panel_indicacion.anchor_top = 1.0
 		_panel_indicacion.anchor_bottom = 1.0
 		_panel_indicacion.grow_vertical = Control.GROW_DIRECTION_BEGIN
-		_panel_indicacion.offset_bottom = -48.0
-		_panel_indicacion.offset_top = -100.0
+		_panel_indicacion.offset_bottom = -16.0
+		_panel_indicacion.offset_top = -56.0
 	_panel_indicacion.modulate.a = 0.0
 	_panel_indicacion.visible = true
-	create_tween().tween_property(_panel_indicacion, "modulate:a", 1.0, 0.3)
+	if _tween_ind_alfa and _tween_ind_alfa.is_valid():
+		_tween_ind_alfa.kill()
+	_tween_ind_alfa = create_tween()
+	_tween_ind_alfa.tween_property(_panel_indicacion, "modulate:a", 1.0, 0.3)
+	_tween_ind_alfa.tween_interval(SEG_ATENUAR)
+	_tween_ind_alfa.tween_property(_panel_indicacion, "modulate:a", ALFA_ATENUADO, 0.6)
 	_detener_pulso()
 	if accion.is_empty():
 		return
@@ -189,7 +199,7 @@ func mostrar_carga_convergencia(actual: int, total: int) -> void:
 		var lleno := i < actual
 		var halo: TextureRect = _orbes[i].get_node("Halo")
 		var anillo: TextureRect = _orbes[i].get_node("Anillo")
-		halo.modulate = Color(2.4, 2.0, 2.6, 1) if lleno else Color(0.3, 0.2, 0.5, 0.0)
+		halo.modulate = Color(2.4, 2.0, 2.6, 1) if lleno else Color(0.224, 0.345, 0.478, 0.0)
 		anillo.texture = _tex("marcos_retrato/x2/marco_retrato_circular_%s.png" % ("dorado" if lleno else "violeta"))
 		if lleno and i >= _conv_actual:
 			_orbes[i].pivot_offset = _orbes[i].custom_minimum_size * 0.5
@@ -415,7 +425,7 @@ func _crear_barra(tipo: String, tam: Vector2) -> Dictionary:
 	txt.offset_bottom = -2
 	txt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	txt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	txt.add_theme_color_override("font_outline_color", Color(0.08, 0.04, 0.16, 1))
+	txt.add_theme_color_override("font_outline_color", Color(0.047, 0.098, 0.153, 1))
 	txt.add_theme_constant_override("outline_size", 4)
 	marco.add_child(txt)
 	return {"marco": marco, "fill": fill, "eco": eco, "texto": txt, "tween": null}
@@ -521,12 +531,12 @@ func _construir_jugador() -> void:
 	panel.position = Vector2(14, 10)
 	_contenido.add_child(panel)
 	var fila := HBoxContainer.new()
-	fila.add_theme_constant_override("separation", 12)
+	fila.add_theme_constant_override("separation", 8)
 	fila.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.add_child(fila)
 
 	# Retrato (reescalado al hueco) con marco dorado del pack
-	var lado := 84.0
+	var lado := 56.0
 	var cuadro := Control.new()
 	cuadro.custom_minimum_size = Vector2(lado, lado)
 	cuadro.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -544,21 +554,21 @@ func _construir_jugador() -> void:
 	retrato.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	retrato.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR   # arte HD reducido: sin nearest
 	retrato.set_anchors_preset(Control.PRESET_FULL_RECT)
-	retrato.offset_left = 8
-	retrato.offset_top = 8
-	retrato.offset_right = -8
-	retrato.offset_bottom = -8
+	retrato.offset_left = 5
+	retrato.offset_top = 5
+	retrato.offset_right = -5
+	retrato.offset_bottom = -5
 	retrato.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cuadro.add_child(retrato)
 	cuadro.add_child(_nine("marcos_retrato/x2/marco_retrato_dorado.png", 12))
 
 	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 4)
+	col.add_theme_constant_override("separation", 2)
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fila.add_child(col)
-	col.add_child(_label("VESPERA", 18, COLOR_DORADO))
-	_b_vida = _crear_barra("vida", Vector2(176, 32))
+	col.add_child(_label("VESPERA", 13, COLOR_DORADO))
+	_b_vida = _crear_barra("vida", Vector2(140, 24))
 	col.add_child(_b_vida["marco"])
 
 	var ing := HBoxContainer.new()
@@ -566,7 +576,7 @@ func _construir_jugador() -> void:
 	ing.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(ing)
 	ing.add_child(_icono("iconos/x2/icono_gema.png"))
-	_lbl_ingredientes = _label("x 0", 20, COLOR_TEAL)
+	_lbl_ingredientes = _label("x 0", 15, COLOR_TEAL)
 	_lbl_ingredientes.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	ing.add_child(_lbl_ingredientes)
 
@@ -574,8 +584,8 @@ func _construir_zona_superior() -> void:
 	var caja := VBoxContainer.new()
 	_caja_sup = caja
 	caja.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	caja.offset_top = 12
-	caja.add_theme_constant_override("separation", 8)
+	caja.offset_top = 8
+	caja.add_theme_constant_override("separation", 4)
 	caja.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_contenido.add_child(caja)
 
@@ -593,6 +603,7 @@ func _construir_zona_superior() -> void:
 	var tc := _label("OBJETIVO", 15, COLOR_DORADO)
 	tc.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	cinta.add_child(tc)
+	cinta.visible = false   # la cinta «OBJETIVO» ocupaba 40 px: el rombo dorado ya lo indica
 	vobj.add_child(cinta)
 	var po := _panel("CajaDorada")
 	po.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -604,7 +615,7 @@ func _construir_zona_superior() -> void:
 	_marca_objetivo = _icono("decoracion/x2/rombo_dorado.png")
 	_marca_objetivo.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	fo.add_child(_marca_objetivo)
-	_lbl_objetivo = _label("", 20)
+	_lbl_objetivo = _label("", 16)
 	_lbl_objetivo.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	fo.add_child(_lbl_objetivo)
 	_linea_tachado = ColorRect.new()
@@ -619,18 +630,20 @@ func _construir_zona_superior() -> void:
 	_lbl_objetivo.add_child(_linea_tachado)
 
 	# Jefe
-	_panel_jefe = _panel("CajaDorada", 0.95)
-	_panel_jefe.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_panel_jefe.visible = false
-	caja.add_child(_panel_jefe)
+	# Jefe: sin caja, solo nombre con contorno y barra fina (antes ~90 px de alto)
 	var vj := VBoxContainer.new()
-	vj.add_theme_constant_override("separation", 4)
+	vj.add_theme_constant_override("separation", 0)
+	vj.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	vj.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_panel_jefe.add_child(vj)
-	_lbl_jefe = _label("", 22, COLOR_DORADO)
+	vj.visible = false
+	caja.add_child(vj)
+	_panel_jefe = vj
+	_lbl_jefe = _label("", 14, COLOR_DORADO)
 	_lbl_jefe.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_lbl_jefe.add_theme_color_override("font_outline_color", Color(0.047, 0.098, 0.153, 1))
+	_lbl_jefe.add_theme_constant_override("outline_size", 4)
 	vj.add_child(_lbl_jefe)
-	_b_jefe = _crear_barra("jefe", Vector2(460, 32))
+	_b_jefe = _crear_barra("jefe", Vector2(380, 22))
 	vj.add_child(_b_jefe["marco"])
 
 	# Convergencia (4 orbes en fila con el título)
@@ -642,7 +655,7 @@ func _construir_zona_superior() -> void:
 	hc.add_theme_constant_override("separation", 18)
 	hc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel_conv.add_child(hc)
-	_lbl_convergencia = _label("LUZ DE LUMENAR", 18, Color(0.78, 0.65, 1.0))
+	_lbl_convergencia = _label("LUZ DE LUMENAR", 18, Color(0.678, 0.816, 0.973))
 	_lbl_convergencia.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hc.add_child(_lbl_convergencia)
 	_fila_orbes = HBoxContainer.new()
@@ -699,7 +712,7 @@ func _construir_indicacion() -> void:
 	var r := _icono("decoracion/x2/rombo_teal.png")
 	r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	h.add_child(r)
-	_lbl_indicacion = _label("", 20)
+	_lbl_indicacion = _label("", 15)
 	_lbl_indicacion.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_lbl_indicacion.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	h.add_child(_lbl_indicacion)

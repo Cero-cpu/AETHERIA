@@ -59,6 +59,9 @@ func _correr() -> void:
 	Input.action_release("mapa")
 	await get_tree().create_timer(0.5).timeout
 	_guardar(dir + "/mapa_e2_" + etq + ".png")
+	hud_pm.call("_zoom_por", 0.01)   # zoom mínimo: todo lo descubierto
+	await get_tree().create_timer(0.6).timeout
+	_guardar(dir + "/mapa_e2_" + etq + "_lejos.png")
 	get_tree().quit()
 
 func _guardar(ruta: String) -> void:

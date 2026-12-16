@@ -3,7 +3,7 @@
 		{
 			"id": "umbravia",
 			"nombre": "Umbravia",
-			"color": "#8C6BE0",
+			"color": "#5E8FD6",
 			"salas": [
 				"c1_e1_cabana",
 				"c1_e2_sendero",
@@ -14,7 +14,7 @@
 		{
 			"id": "lumenar",
 			"nombre": "Lumenar",
-			"color": "#6FB4E8",
+			"color": "#4FC2B6",
 			"salas": [
 				"c1_e4_lumenar",
 				"c1_e5_plaza"

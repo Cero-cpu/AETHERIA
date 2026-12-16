@@ -1,5 +1,5 @@
 extends Node
-## Anima el brote de luz (hoja de 4 frames de 16x16) del pickup 'corriente' y lo deja a escala 1:1.
+## Anima la luz de Lumenar (hoja de 4 frames de 16x16) del pickup 'corriente' y lo deja a escala 1:1.
 ## Cuelga como hijo del IngredientePickup; el Sprite2D usa un AtlasTexture propio.
 
 const FRAMES := 4

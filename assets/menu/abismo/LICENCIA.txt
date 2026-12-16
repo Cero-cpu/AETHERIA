@@ -1,0 +1,15 @@
+rocas_lejos.png, rocas_cerca.png, coral_a.png, coral_b.png, alga.png y ruina.png son derivados recoloreados de:
+"Underwater Diving Pack" de ansimuz (Luis Zuno)
+https://opengameart.org/content/underwater-diving-pack
+Licencia: CC0 (dominio público). "Public domain and free to use on whatever you want, personal or commercial. Credit is not required but appreciated."
+Archivos de origen: PNG/environment/midground.png (sin su masa plana de fondo) y PNG/environment/props.png (coral_a, coral_b, alga, ruina). Consultado el 2026-12-15.
+
+burbuja_1.png y burbuja_2.png son derivados recoloreados de:
+"2D Bubble Animation" de secondTuesday
+https://opengameart.org/content/2d-bubble-animation
+Licencia: CC0 (dominio público). Archivos de origen: bubble1.png y bubble2.png. Consultado el 2026-12-15.
+
+alga_alta_1..4.png son derivados (tramos apilados y recoloreados en silueta) de:
+"Nature Props - Aquatic/Underwater" de Reactorcore
+https://opengameart.org/content/nature-props-aquatic-underwater
+Licencia: CC0 (dominio público). Archivos de origen: sea flora plant 1/2.png, seaweed 1/2.png. Consultado el 2026-12-15.

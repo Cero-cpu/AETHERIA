@@ -14,7 +14,7 @@ func _ready() -> void:
 
 func _pulso(v: float) -> void:
 	halo.modulate.a = lerpf(0.35, 1.0, v)
-	halo.scale = Vector2.ONE * lerpf(0.22, 0.38, v)
+	halo.scale = Vector2.ONE * lerpf(0.09, 0.15, v)   # brillo pequeño en el puño, sin tapar el sprite
 	luz.energy = lerpf(0.25, 0.9, v)
 
 ## Camina (tween) hasta la x global indicada en `dur` s con un ligero balanceo.

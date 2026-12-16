@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://capitulos/cap1/npcs/kaelen_silueta.gd" id="1_2awmc"]
+[ext_resource type="Texture2D" path="res://assets/cap1/personajes/kaelen/idle.png" id="2_kidle"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_uyh7n"]
 blend_mode = 1
@@ -16,6 +17,224 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle00"]
+atlas = ExtResource("2_kidle")
+region = Rect2(0, 0, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle01"]
+atlas = ExtResource("2_kidle")
+region = Rect2(128, 0, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle02"]
+atlas = ExtResource("2_kidle")
+region = Rect2(256, 0, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle03"]
+atlas = ExtResource("2_kidle")
+region = Rect2(384, 0, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle04"]
+atlas = ExtResource("2_kidle")
+region = Rect2(512, 0, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle05"]
+atlas = ExtResource("2_kidle")
+region = Rect2(640, 0, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle06"]
+atlas = ExtResource("2_kidle")
+region = Rect2(0, 160, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle07"]
+atlas = ExtResource("2_kidle")
+region = Rect2(128, 160, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle08"]
+atlas = ExtResource("2_kidle")
+region = Rect2(256, 160, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle09"]
+atlas = ExtResource("2_kidle")
+region = Rect2(384, 160, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle10"]
+atlas = ExtResource("2_kidle")
+region = Rect2(512, 160, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle11"]
+atlas = ExtResource("2_kidle")
+region = Rect2(640, 160, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle12"]
+atlas = ExtResource("2_kidle")
+region = Rect2(0, 320, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle13"]
+atlas = ExtResource("2_kidle")
+region = Rect2(128, 320, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle14"]
+atlas = ExtResource("2_kidle")
+region = Rect2(256, 320, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle15"]
+atlas = ExtResource("2_kidle")
+region = Rect2(384, 320, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle16"]
+atlas = ExtResource("2_kidle")
+region = Rect2(512, 320, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle17"]
+atlas = ExtResource("2_kidle")
+region = Rect2(640, 320, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle18"]
+atlas = ExtResource("2_kidle")
+region = Rect2(0, 480, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle19"]
+atlas = ExtResource("2_kidle")
+region = Rect2(128, 480, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle20"]
+atlas = ExtResource("2_kidle")
+region = Rect2(256, 480, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle21"]
+atlas = ExtResource("2_kidle")
+region = Rect2(384, 480, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle22"]
+atlas = ExtResource("2_kidle")
+region = Rect2(512, 480, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle23"]
+atlas = ExtResource("2_kidle")
+region = Rect2(640, 480, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle24"]
+atlas = ExtResource("2_kidle")
+region = Rect2(0, 640, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle25"]
+atlas = ExtResource("2_kidle")
+region = Rect2(128, 640, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle26"]
+atlas = ExtResource("2_kidle")
+region = Rect2(256, 640, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle27"]
+atlas = ExtResource("2_kidle")
+region = Rect2(384, 640, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle28"]
+atlas = ExtResource("2_kidle")
+region = Rect2(512, 640, 128, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kidle29"]
+atlas = ExtResource("2_kidle")
+region = Rect2(640, 640, 128, 160)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kaelen"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle00")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle02")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle03")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle04")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle05")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle06")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle07")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle08")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle09")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle10")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle13")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle14")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle16")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle17")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle18")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle19")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle20")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle21")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle22")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle23")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle24")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle25")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle26")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle28")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kidle29")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 12.0
+}]
+
 [node name="KaelenSilueta" type="Node2D" unique_id=1467563062]
 texture_filter = 1
 script = ExtResource("1_2awmc")
@@ -23,6 +242,7 @@ script = ExtResource("1_2awmc")
 [node name="Cuerpo" type="Node2D" parent="." unique_id=465029874]
 
 [node name="BrazoTrasero" type="Polygon2D" parent="Cuerpo" unique_id=1231284436]
+visible = false
 color = Color(0.11, 0.09, 0.25, 1)
 polygon = PackedVector2Array(10, -40, 15, -38, 14, -26, 9, -27)
 
@@ -33,6 +253,7 @@ width = 0.9
 default_color = Color(0.72, 0.64, 0.96, 1)
 
 [node name="PiernaTrasera" type="Polygon2D" parent="Cuerpo" unique_id=1079791636]
+visible = false
 color = Color(0.11, 0.09, 0.25, 1)
 polygon = PackedVector2Array(1, 0, 8, 0, 8, -20, 0, -20)
 
@@ -43,6 +264,7 @@ width = 0.9
 default_color = Color(0.72, 0.64, 0.96, 1)
 
 [node name="PiernaDelantera" type="Polygon2D" parent="Cuerpo" unique_id=1855965556]
+visible = false
 color = Color(0.11, 0.09, 0.25, 1)
 polygon = PackedVector2Array(-7, 0, -1, 0, 0, -20, -8, -20)
 
@@ -53,6 +275,7 @@ width = 0.9
 default_color = Color(0.72, 0.64, 0.96, 1)
 
 [node name="Coleta" type="Polygon2D" parent="Cuerpo" unique_id=404575035]
+visible = false
 color = Color(0.11, 0.09, 0.25, 1)
 polygon = PackedVector2Array(3, -49, 11, -46, 10, -39, 5, -43)
 
@@ -63,6 +286,7 @@ width = 0.9
 default_color = Color(0.72, 0.64, 0.96, 1)
 
 [node name="Torso" type="Polygon2D" parent="Cuerpo" unique_id=411940925]
+visible = false
 color = Color(0.11, 0.09, 0.25, 1)
 polygon = PackedVector2Array(-8, -20, 8, -20, 10, -30, 13, -42, -13, -42, -10, -30)
 
@@ -73,6 +297,7 @@ width = 0.9
 default_color = Color(0.72, 0.64, 0.96, 1)
 
 [node name="HombreraTrasera" type="Polygon2D" parent="Cuerpo" unique_id=134829801]
+visible = false
 color = Color(0.11, 0.09, 0.25, 1)
 polygon = PackedVector2Array(15, -41, 9, -46, 5, -43, 6, -35, 14, -35)
 
@@ -83,6 +308,7 @@ width = 0.9
 default_color = Color(0.72, 0.64, 0.96, 1)
 
 [node name="HombreraDelantera" type="Polygon2D" parent="Cuerpo" unique_id=641482112]
+visible = false
 color = Color(0.11, 0.09, 0.25, 1)
 polygon = PackedVector2Array(-15, -41, -9, -46, -5, -43, -6, -35, -14, -35)
 
@@ -93,6 +319,7 @@ width = 0.9
 default_color = Color(0.72, 0.64, 0.96, 1)
 
 [node name="Cabeza" type="Polygon2D" parent="Cuerpo" unique_id=970148090]
+visible = false
 color = Color(0.11, 0.09, 0.25, 1)
 polygon = PackedVector2Array(-3, -52, 3, -52, 5, -48, 5, -45, 2, -43, -2, -43, -5, -45, -5, -48)
 
@@ -103,6 +330,7 @@ width = 0.9
 default_color = Color(0.72, 0.64, 0.96, 1)
 
 [node name="BrazoDelantero" type="Polygon2D" parent="Cuerpo" unique_id=617449477]
+visible = false
 color = Color(0.11, 0.09, 0.25, 1)
 polygon = PackedVector2Array(-16, -40, -10, -40, -11, -30, -17, -30)
 
@@ -113,6 +341,7 @@ width = 0.9
 default_color = Color(0.72, 0.64, 0.96, 1)
 
 [node name="Antebrazo" type="Polygon2D" parent="Cuerpo" unique_id=1219608409]
+visible = false
 color = Color(0.11, 0.09, 0.25, 1)
 polygon = PackedVector2Array(-18, -33, -11, -30, -14, -22, -21, -24)
 
@@ -123,6 +352,7 @@ width = 0.9
 default_color = Color(0.72, 0.64, 0.96, 1)
 
 [node name="Puno" type="Polygon2D" parent="Cuerpo" unique_id=1107173831]
+visible = false
 color = Color(0.11, 0.09, 0.25, 1)
 polygon = PackedVector2Array(-25, -26, -14, -26, -13, -16, -25, -15)
 
@@ -133,22 +363,32 @@ width = 0.9
 default_color = Color(0.72, 0.64, 0.96, 1)
 
 [node name="Circuito1" type="Line2D" parent="Cuerpo" unique_id=1064210479]
+visible = false
 points = PackedVector2Array(-6, -22, -6, -30, -3, -33, -3, -40)
 width = 0.6
 default_color = Color(0.6, 0.55, 0.95, 0.8)
 
 [node name="Circuito2" type="Line2D" parent="Cuerpo" unique_id=1057619541]
+visible = false
 points = PackedVector2Array(-1, -22, -1, -30, 2, -33, 2, -40)
 width = 0.6
 default_color = Color(0.6, 0.55, 0.95, 0.8)
 
 [node name="Circuito3" type="Line2D" parent="Cuerpo" unique_id=82989180]
+visible = false
 points = PackedVector2Array(4, -22, 4, -30, 7, -33, 7, -40)
 width = 0.6
 default_color = Color(0.6, 0.55, 0.95, 0.8)
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Cuerpo"]
+position = Vector2(-0.4, -19.4)
+scale = Vector2(0.27, 0.27)
+sprite_frames = SubResource("SpriteFrames_kaelen")
+animation = &"idle"
+autoplay = "idle"
+
 [node name="Puno" type="Marker2D" parent="." unique_id=580238514]
-position = Vector2(-19, -21)
+position = Vector2(-7, -16)
 
 [node name="Halo" type="Sprite2D" parent="Puno" unique_id=562991967]
 modulate = Color(0.8, 0.86, 1, 0.8)

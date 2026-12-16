@@ -10,7 +10,9 @@ config_version=5
 
 [application]
 
-config/name="AETHERIA"
+config/name="VELMORPH"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="AETHERIA"
 run/main_scene="uid://dff2aj6xmx1ip"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "Mobile")

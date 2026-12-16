@@ -108,37 +108,55 @@ func _destruir() -> void:
 	tw.parallel().tween_property(self, "modulate:a", 0.0, 0.3)
 	tw.tween_callback(queue_free)
 
+const ROSA := Color("#F28CC0")
+const ROSA_CLARO := Color("#FFD6EC")
+
+## Contorno de corazón (centro aproximado en el origen), `r` ≈ medio ancho.
+func _corazon(r: float, centro := Vector2.ZERO) -> PackedVector2Array:
+	var pts := PackedVector2Array()
+	for i in 40:
+		var t := TAU * i / 40.0
+		var x := 16.0 * pow(sin(t), 3)
+		var y := -(13.0 * cos(t) - 5.0 * cos(2.0 * t) - 2.0 * cos(3.0 * t) - cos(4.0 * t))
+		pts.append(centro + Vector2(x, y + 1.5) * (r / 16.0))
+	return pts
+
 func _draw() -> void:
 	var s := _aparicion
 	var r := radio * s * (1.0 + 0.12 * _rebote * sin(_t * 40.0))
 	if expuesto:
-		var pul := 0.5 + 0.5 * sin(_t * 8.0)
-		PixelDibujo.disco(self, Vector2.ZERO, r * 1.9, Color(LAVANDA.r, LAVANDA.g, LAVANDA.b, 0.18 + 0.12 * pul))
-		PixelDibujo.disco(self, Vector2.ZERO, r * 1.2, Color(PLATA.r, PLATA.g, PLATA.b, 0.5))
-		PixelDibujo.disco(self, Vector2.ZERO, r * 0.8, Color(1.0, 1.0, 1.0, 1.0))
+		# corazón expuesto: late (doble latido) y brilla en rosa perla
+		var lat := pow(maxf(sin(_t * 7.0), 0.0), 6.0) + 0.6 * pow(maxf(sin(_t * 7.0 - 0.9), 0.0), 6.0)
+		var rr := r * (1.0 + 0.18 * lat)
+		PixelDibujo.poligono(self, _corazon(rr * 1.7), Color(LAVANDA.r, LAVANDA.g, LAVANDA.b, 0.16 + 0.14 * lat), 1.0)
+		PixelDibujo.poligono(self, _corazon(rr * 1.18), Color(0.25, 0.08, 0.22, 0.95), 1.0)
+		PixelDibujo.poligono(self, _corazon(rr), ROSA, 1.0)
+		PixelDibujo.poligono(self, _corazon(rr * 0.55, Vector2(-rr * 0.15, -rr * 0.12)), ROSA_CLARO, 1.0)
+		PixelDibujo.disco(self, Vector2(-rr * 0.45, -rr * 0.45), maxf(rr * 0.16, 1.0), Color.WHITE, 1.0)
 		# arco de tiempo restante
-		PixelDibujo.arco(self, Vector2.ZERO, r * 1.55, -PI * 0.5, -PI * 0.5 + TAU * clampf(_t_exp / tiempo_expuesto, 0.0, 1.0), LAVANDA)
+		PixelDibujo.arco(self, Vector2.ZERO, r * 1.75, -PI * 0.5, -PI * 0.5 + TAU * clampf(_t_exp / tiempo_expuesto, 0.0, 1.0), LAVANDA)
 		_etiqueta("¡ATK!", r, Color(1.0, 0.95, 0.6))
 		# barra de vida
 		var f := clampf(vida / vida_max, 0.0, 1.0)
 		draw_rect(Rect2(-13, r * 1.6 + 5, 26, 3), Color(0.05, 0.03, 0.15, 0.9))
-		draw_rect(Rect2(-12, r * 1.6 + 6, 24 * f, 1), PLATA)
+		draw_rect(Rect2(-12, r * 1.6 + 6, 24 * f, 1), ROSA_CLARO)
 	else:
 		_etiqueta("HAB", r, Color(0.8, 0.9, 1.0))
-		# escudo: orbe índigo con hexágono giratorio
-		PixelDibujo.disco(self, Vector2.ZERO, r * 1.5, Color(INDIGO.r, INDIGO.g, INDIGO.b, 0.35))
-		PixelDibujo.disco(self, Vector2.ZERO, r, Color(0.09, 0.06, 0.28, 0.95))
-		PixelDibujo.disco(self, Vector2.ZERO, r * 0.4, Color(VIOLETA.r, VIOLETA.g, VIOLETA.b, 0.7))
+		# corazón escudado: cristal índigo apagado dentro de una jaula plateada que gira
+		PixelDibujo.poligono(self, _corazon(r * 1.45), Color(INDIGO.r, INDIGO.g, INDIGO.b, 0.35), 1.0)
+		PixelDibujo.poligono(self, _corazon(r * 1.12), Color(0.06, 0.04, 0.18, 0.95), 1.0)
+		PixelDibujo.poligono(self, _corazon(r), Color(0.16, 0.1, 0.36, 1.0), 1.0)
+		PixelDibujo.poligono(self, _corazon(r * 0.45), Color(VIOLETA.r, VIOLETA.g, VIOLETA.b, 0.6 + 0.2 * sin(_t * 2.0)), 1.0)
 		for k in 2:
 			var pts := PackedVector2Array()
-			var rr := r * (1.25 + 0.3 * k)
+			var rk := r * (1.5 + 0.3 * k)
 			for i in 7:
-				pts.append(Vector2.from_angle(_t * (1.2 if k == 0 else -0.8) + i * TAU / 6.0) * rr)
+				pts.append(Vector2.from_angle(_t * (1.2 if k == 0 else -0.8) + i * TAU / 6.0) * rk)
 			PixelDibujo.polilinea(self, pts, Color(PLATA.r, PLATA.g, PLATA.b, 0.85 - 0.3 * k))
 	if _flash > 0.0:
-		PixelDibujo.disco(self, Vector2.ZERO, r * 1.6, Color(1, 1, 1, 0.7 * _flash))
+		PixelDibujo.poligono(self, _corazon(r * 1.5), Color(1, 1, 1, 0.7 * _flash), 1.0)
 	for c in _chispas:
-		var col := PLATA if c["plata"] else LAVANDA
+		var col := ROSA_CLARO if c["plata"] else LAVANDA
 		draw_rect(Rect2(c["p"] - Vector2(1, 1), Vector2(2, 2)), Color(col.r, col.g, col.b, 1.0 - c["t"] / 0.4))
 
 ## Etiqueta a la izquierda del punto (lado libre del jefe): indica qué botón usar ahora.

@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://sistemas/recoleccion/ingrediente_pickup.tscn" id="1"]
 
-[ext_resource type="Texture2D" path="res://assets/cap1/efectos/brote_luz.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/cap1/efectos/luz_lumenar.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/cap1/efectos/halo_dorado_64.png" id="3"]
 [ext_resource type="Script" path="res://capitulos/cap1/jefe/brote_animado.gd" id="4"]
 

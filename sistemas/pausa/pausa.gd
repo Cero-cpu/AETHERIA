@@ -122,7 +122,7 @@ func _construir() -> void:
 	_menu.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_menu)
 	var fondo := ColorRect.new()
-	fondo.color = Color(0.02, 0.01, 0.06, 0.7)
+	fondo.color = Color(0.016, 0.035, 0.055, 0.7)
 	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_menu.add_child(fondo)
 	var centro := CenterContainer.new()

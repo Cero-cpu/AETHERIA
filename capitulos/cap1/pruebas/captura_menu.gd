@@ -51,10 +51,13 @@ func _correr() -> void:
 	else:
 		var menu = load("res://ui/inicio_juego/menu_principal/menu_principal.tscn").instantiate()
 		get_tree().root.add_child(menu)
-		await get_tree().create_timer(1.0).timeout
+		await get_tree().create_timer(3.4).timeout   # deja terminar la aparición desde negro
 		if modo == "confirmar":
 			menu._on_nueva()
 			await get_tree().create_timer(0.3).timeout
+		elif modo.begins_with("pagina:"):   # p. ej. pagina:audio → abre esa pantalla de opciones
+			menu._abrir_pantalla(modo.get_slice(":", 1), null)
+			await get_tree().create_timer(0.6).timeout
 	await get_tree().create_timer(0.6).timeout
 	if modo == "cabana":
 		var ds = get_tree().root.find_child("DialogueScene", true, false)

@@ -214,9 +214,38 @@ func _crear_componentes_por_defecto() -> void:
 	componentes_mecanicas.append(comp_ult)
 
 func calculate_physics_parameters() -> void:
-	jump_velocity = -((2.0 * jump_height) / jump_time_to_peak)
 	jump_gravity = (2.0 * jump_height) / (jump_time_to_peak * jump_time_to_peak)
 	fall_gravity = (2.0 * jump_height) / (jump_time_to_descent * jump_time_to_descent)
+	jump_velocity = -_velocidad_salto_exacta()
+
+## La gravedad reducida en el ápice y el paso discreto de física hacen que la fórmula ideal salte de más.
+## Simula el salto fotograma a fotograma y ajusta la velocidad inicial (bisección) para que el pico sea EXACTAMENTE jump_height.
+func _velocidad_salto_exacta() -> float:
+	var dt := 1.0 / float(Engine.physics_ticks_per_second)
+	var bajo := 0.0
+	var alto := 4.0 * jump_height / jump_time_to_peak
+	for _i in 40:
+		var v0 := (bajo + alto) * 0.5
+		if _altura_pico_simulada(v0, dt) < jump_height:
+			bajo = v0
+		else:
+			alto = v0
+	return (bajo + alto) * 0.5
+
+func _altura_pico_simulada(v0: float, dt: float) -> float:
+	var v := v0   # positivo = hacia arriba
+	var y := 0.0
+	var pico := 0.0
+	for _i in 600:
+		y += v * dt
+		pico = maxf(pico, y)
+		var g := jump_gravity
+		if absf(v) < apex_umbral:
+			g *= apex_gravity_multiplier
+		v -= g * dt
+		if v <= 0.0:
+			break
+	return pico
 
 func is_action_just_pressed_safe(action: String) -> bool:
 	if Engine.get_physics_frames() - _frame_bloqueo <= 2:
