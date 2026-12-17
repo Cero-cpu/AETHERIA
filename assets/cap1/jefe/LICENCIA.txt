@@ -1,5 +1,0 @@
-golpe_suelo.png, barrido.png, herida.png, derrota.png (Guardiana del Velo, jefa del capítulo 1)
-Animaciones generadas con IA (PixelLab, https://www.pixellab.ai, modo pixminimax) el 2026-12-15
-a partir del primer frame de idle.png reducido a 256 px. Uso según https://pixellab.ai/termsofservice.
-herida.png: el destello de impacto se recoloreó de rojo a lavanda por script.
-Frames de 256x256; la jefa se dibuja al 30 % del tamaño de idle.png (ANIM_ESCALA 1/0.3 en guardian_velo.gd).
