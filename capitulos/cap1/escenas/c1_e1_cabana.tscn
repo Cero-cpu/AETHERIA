@@ -306,183 +306,24 @@ texture_filter = 1
 tile_map_data = PackedByteArray("AAD9//T/AAABAAEAAAD+//T/AAABAAEAAAD///T/AAAAAAEAAAAAAPT/AAAAAAEAAAABAPT/AAABAAEAAAACAPT/AAABAAEAAAADAPT/AAABAAEAAAAEAPT/AAAAAAEAAAAFAPT/AAABAAEAAAAGAPT/AAAAAAEAAAAHAPT/AAABAAEAAAAIAPT/AAAAAAEAAAAJAPT/AAABAAEAAAAKAPT/AAAAAAEAAAALAPT/AAABAAEAAAAMAPT/AAAAAAEAAAANAPT/AAAAAAEAAAAOAPT/AAAAAAEAAAAPAPT/AAAAAAEAAAAQAPT/AAABAAEAAAARAPT/AAAAAAEAAAASAPT/AAAAAAEAAAATAPT/AAAAAAEAAAAUAPT/AAAAAAEAAAAVAPT/AAABAAEAAAAWAPT/AAABAAEAAAAXAPT/AAAAAAEAAAAYAPT/AAABAAEAAAAZAPT/AAAAAAEAAAAaAPT/AAABAAEAAAAbAPT/AAABAAEAAAAcAPT/AAAAAAEAAAAdAPT/AAABAAEAAAA=")
 tile_set = ExtResource("3_ei81b")
 
-[node name="CabanaV2" type="Node2D" parent="sprites" parent_id_path=PackedInt32Array(1668785259) index="0" unique_id=804600854]
+[node name="Cabana" type="Node2D" parent="sprites" parent_id_path=PackedInt32Array(1668785259) index="0" unique_id=804600854]
 texture_filter = 1
 
-[node name="FondoBajoSuelo" type="Polygon2D" parent="sprites/CabanaV2" index="0" unique_id=1995837378]
+[node name="Estructura" type="Node2D" parent="sprites/Cabana" index="0" unique_id=1710001008]
+
+[node name="FondoBajoSuelo" type="Polygon2D" parent="sprites/Cabana/Estructura" index="0" unique_id=1995837378]
 z_index = -2
 color = Color(0.07, 0.05, 0.09, 1)
 polygon = PackedVector2Array(-600, 40, 1100, 40, 1100, 600, -600, 600)
 
-[node name="Pared" type="Sprite2D" parent="sprites/CabanaV2" index="1" unique_id=2093749511]
+[node name="Pared" type="Sprite2D" parent="sprites/Cabana/Estructura" index="1" unique_id=2093749511]
 z_index = -6
 position = Vector2(215.99998, 5)
 scale = Vector2(0.65529, 0.65529)
 texture = ExtResource("cv2_pared")
 offset = Vector2(0, -146)
 
-[node name="EstanteriaAlta" type="Sprite2D" parent="sprites/CabanaV2" index="2" unique_id=1095228556]
-z_index = -3
-position = Vector2(-22, 0)
-scale = Vector2(0.333333, 0.333333)
-texture = ExtResource("cv2_estanteria_alta")
-offset = Vector2(0, -146)
-
-[node name="EstanteriaAncha" type="Sprite2D" parent="sprites/CabanaV2" index="3" unique_id=867778743]
-z_index = -3
-position = Vector2(38, 0)
-scale = Vector2(0.333333, 0.333333)
-texture = ExtResource("cv2_estanteria_ancha")
-offset = Vector2(0, -100.5)
-
-[node name="EstantePequeno" type="AnimatedSprite2D" parent="sprites/CabanaV2" index="4" unique_id=644459020]
-z_index = -2
-position = Vector2(92, 0)
-scale = Vector2(0.333333, 0.333333)
-sprite_frames = SubResource("SpriteFrames_peq")
-autoplay = "default"
-offset = Vector2(0, -39.5)
-
-[node name="Caldero" type="Sprite2D" parent="sprites/CabanaV2" index="5" unique_id=401082492]
-z_index = -2
-position = Vector2(140, 0)
-scale = Vector2(0.333333, 0.333333)
-texture = ExtResource("cv2_caldero_anim")
-offset = Vector2(0, -51)
-hframes = 9
-script = ExtResource("cv2_hoja")
-
-[node name="Velas" type="AnimatedSprite2D" parent="sprites/CabanaV2" index="6" unique_id=1399856226]
-z_index = -2
-position = Vector2(160, 0)
-scale = Vector2(0.333333, 0.333333)
-sprite_frames = SubResource("SpriteFrames_velas")
-autoplay = "default"
-offset = Vector2(0, -33)
-
-[node name="Silla" type="Sprite2D" parent="sprites/CabanaV2" index="7" unique_id=80173052]
-z_index = -3
-position = Vector2(262, 0)
-scale = Vector2(0.55, 0.55)
-texture = ExtResource("cv2_silla")
-offset = Vector2(0, -32.0)
-flip_h = true
-
-[node name="Mesa" type="AnimatedSprite2D" parent="sprites/CabanaV2" index="8" unique_id=2004186306]
-z_index = -2
-position = Vector2(213, 0)
-scale = Vector2(0.333333, 0.333333)
-sprite_frames = SubResource("SpriteFrames_mesa")
-autoplay = "default"
-offset = Vector2(0, -80)
-
-[node name="Cajas" type="Sprite2D" parent="sprites/CabanaV2" index="9" unique_id=1243952508]
-z_index = -3
-position = Vector2(382, 0)
-scale = Vector2(0.333333, 0.333333)
-texture = ExtResource("cv2_cajas")
-offset = Vector2(0, -109.0)
-
-[node name="BarrilJarron" type="Sprite2D" parent="sprites/CabanaV2" index="10" unique_id=816622705]
-z_index = -2
-position = Vector2(304, 0)
-scale = Vector2(0.333333, 0.333333)
-texture = ExtResource("cv2_barril_jarron")
-offset = Vector2(0, -60.5)
-
-[node name="Puerta" type="Sprite2D" parent="sprites/CabanaV2" index="11" unique_id=155591904]
-z_index = -4
-position = Vector2(456, 0)
-scale = Vector2(0.333333, 0.333333)
-texture = ExtResource("cv2_puerta")
-offset = Vector2(0, -88.0)
-
-[node name="Farol" type="Sprite2D" parent="sprites/CabanaV2" index="12" unique_id=1316085755]
-z_index = -2
-position = Vector2(190, -150)
-scale = Vector2(0.333333, 0.333333)
-texture = ExtResource("cv2_farol")
-offset = Vector2(0, -37)
-
-[node name="Hiedra1" type="Sprite2D" parent="sprites/CabanaV2" index="13" unique_id=680899165]
-z_index = -1
-position = Vector2(-30, -192)
-scale = Vector2(0.333333, 0.333333)
-texture = ExtResource("cv2_hiedra")
-offset = Vector2(0, 78)
-
-[node name="Hiedra2" type="Sprite2D" parent="sprites/CabanaV2" index="14" unique_id=611985882]
-z_index = -1
-position = Vector2(300, -192)
-scale = Vector2(0.333333, 0.333333)
-texture = ExtResource("cv2_hiedra")
-offset = Vector2(0, 78)
-flip_h = true
-
-[node name="HaloVentanaVioleta" type="Sprite2D" parent="sprites/CabanaV2" index="15" unique_id=359610539]
-modulate = Color(1, 1, 1, 0.35)
-z_index = 3
-material = SubResource("cv2_aditivo")
-position = Vector2(88.00002, -79)
-scale = Vector2(0.7, 0.7)
-texture = ExtResource("cv2_halo_violeta_128")
-script = ExtResource("cv2_pulso")
-
-[node name="HaloVentanaReja" type="Sprite2D" parent="sprites/CabanaV2" index="16" unique_id=1869397147]
-modulate = Color(1, 1, 1, 0.3)
-z_index = 3
-material = SubResource("cv2_aditivo")
-position = Vector2(324, -76.99999)
-scale = Vector2(0.7, 0.7)
-texture = ExtResource("cv2_halo_teal_128")
-script = ExtResource("cv2_pulso")
-
-[node name="HaloCaldero" type="Sprite2D" parent="sprites/CabanaV2" index="17" unique_id=795860729]
-modulate = Color(1, 1, 1, 0.6)
-z_index = 3
-material = SubResource("cv2_aditivo")
-position = Vector2(140, -22)
-scale = Vector2(0.6, 0.6)
-texture = ExtResource("cv2_halo_teal_64")
-script = ExtResource("cv2_pulso")
-
-[node name="HaloVelas" type="Sprite2D" parent="sprites/CabanaV2" index="18" unique_id=1673336171]
-modulate = Color(1, 1, 1, 0.6)
-z_index = 3
-material = SubResource("cv2_aditivo")
-position = Vector2(160, -24)
-scale = Vector2(0.45, 0.45)
-texture = ExtResource("cv2_halo_dorado_64")
-script = ExtResource("cv2_pulso")
-
-[node name="HaloMesa" type="Sprite2D" parent="sprites/CabanaV2" index="19" unique_id=1190685473]
-modulate = Color(1, 1, 1, 0.5)
-z_index = 3
-material = SubResource("cv2_aditivo")
-position = Vector2(187, -40)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("cv2_halo_dorado_64")
-script = ExtResource("cv2_pulso")
-
-[node name="HaloFarol" type="Sprite2D" parent="sprites/CabanaV2" index="20" unique_id=1059557526]
-modulate = Color(1, 1, 1, 0.6)
-z_index = 3
-material = SubResource("cv2_aditivo")
-position = Vector2(190, -160)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("cv2_halo_dorado_64")
-script = ExtResource("cv2_pulso")
-
-[node name="HaloColumna" type="Sprite2D" parent="sprites/CabanaV2" index="21" unique_id=1310351779]
-modulate = Color(1, 1, 1, 0.55)
-z_index = 3
-material = SubResource("cv2_aditivo")
-position = Vector2(119, -82)
-scale = Vector2(0.45, 0.45)
-texture = ExtResource("cv2_halo_dorado_64")
-script = ExtResource("cv2_pulso")
-
-[node name="SueloV2" type="Sprite2D" parent="sprites/CabanaV2" index="22" unique_id=654279319]
+[node name="SueloLadrillo" type="Sprite2D" parent="sprites/Cabana/Estructura" index="2" unique_id=654279319]
 z_index = -1
 texture_repeat = 2
 position = Vector2(-130, -1)
@@ -491,6 +332,173 @@ texture = ExtResource("cv2_suelo")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 1200, 96)
+
+[node name="Puerta" type="Sprite2D" parent="sprites/Cabana/Estructura" index="3" unique_id=155591904]
+z_index = -4
+position = Vector2(456, 0)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("cv2_puerta")
+offset = Vector2(0, -88.0)
+
+[node name="Mobiliario" type="Node2D" parent="sprites/Cabana" index="1" unique_id=1710001015]
+
+[node name="EstanteriaAlta" type="Sprite2D" parent="sprites/Cabana/Mobiliario" index="0" unique_id=1095228556]
+z_index = -3
+position = Vector2(-22, 0)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("cv2_estanteria_alta")
+offset = Vector2(0, -146)
+
+[node name="EstanteriaAncha" type="Sprite2D" parent="sprites/Cabana/Mobiliario" index="1" unique_id=867778743]
+z_index = -3
+position = Vector2(38, 0)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("cv2_estanteria_ancha")
+offset = Vector2(0, -100.5)
+
+[node name="EstantePequeno" type="AnimatedSprite2D" parent="sprites/Cabana/Mobiliario" index="2" unique_id=644459020]
+z_index = -2
+position = Vector2(92, 0)
+scale = Vector2(0.333333, 0.333333)
+sprite_frames = SubResource("SpriteFrames_peq")
+autoplay = "default"
+offset = Vector2(0, -39.5)
+
+[node name="Caldero" type="Sprite2D" parent="sprites/Cabana/Mobiliario" index="3" unique_id=401082492]
+z_index = -2
+position = Vector2(140, 0)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("cv2_caldero_anim")
+offset = Vector2(0, -51)
+hframes = 9
+script = ExtResource("cv2_hoja")
+
+[node name="Velas" type="AnimatedSprite2D" parent="sprites/Cabana/Mobiliario" index="4" unique_id=1399856226]
+z_index = -2
+position = Vector2(160, 0)
+scale = Vector2(0.333333, 0.333333)
+sprite_frames = SubResource("SpriteFrames_velas")
+autoplay = "default"
+offset = Vector2(0, -33)
+
+[node name="Silla" type="Sprite2D" parent="sprites/Cabana/Mobiliario" index="5" unique_id=80173052]
+z_index = -3
+position = Vector2(262, 0)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("cv2_silla")
+offset = Vector2(0, -32.0)
+flip_h = true
+
+[node name="Mesa" type="AnimatedSprite2D" parent="sprites/Cabana/Mobiliario" index="6" unique_id=2004186306]
+z_index = -2
+position = Vector2(213, 0)
+scale = Vector2(0.333333, 0.333333)
+sprite_frames = SubResource("SpriteFrames_mesa")
+autoplay = "default"
+offset = Vector2(0, -80)
+
+[node name="Cajas" type="Sprite2D" parent="sprites/Cabana/Mobiliario" index="7" unique_id=1243952508]
+z_index = -3
+position = Vector2(382, 0)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("cv2_cajas")
+offset = Vector2(0, -109.0)
+
+[node name="BarrilJarron" type="Sprite2D" parent="sprites/Cabana/Mobiliario" index="8" unique_id=816622705]
+z_index = -2
+position = Vector2(304, 0)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("cv2_barril_jarron")
+offset = Vector2(0, -60.5)
+
+[node name="Ambiente" type="Node2D" parent="sprites/Cabana" index="2" unique_id=1710001022]
+
+[node name="Farol" type="Sprite2D" parent="sprites/Cabana/Ambiente" index="0" unique_id=1316085755]
+z_index = -2
+position = Vector2(190, -150)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("cv2_farol")
+offset = Vector2(0, -37)
+
+[node name="Hiedra1" type="Sprite2D" parent="sprites/Cabana/Ambiente" index="1" unique_id=680899165]
+z_index = -1
+position = Vector2(-30, -192)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("cv2_hiedra")
+offset = Vector2(0, 78)
+
+[node name="Hiedra2" type="Sprite2D" parent="sprites/Cabana/Ambiente" index="2" unique_id=611985882]
+z_index = -1
+position = Vector2(300, -192)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("cv2_hiedra")
+offset = Vector2(0, 78)
+flip_h = true
+
+[node name="Luces" type="Node2D" parent="sprites/Cabana" index="3" unique_id=1710001029]
+
+[node name="HaloVentanaVioleta" type="Sprite2D" parent="sprites/Cabana/Luces" index="0" unique_id=359610539]
+modulate = Color(1, 1, 1, 0.35)
+z_index = 3
+material = SubResource("cv2_aditivo")
+position = Vector2(88.00002, -79)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("cv2_halo_violeta_128")
+script = ExtResource("cv2_pulso")
+
+[node name="HaloVentanaReja" type="Sprite2D" parent="sprites/Cabana/Luces" index="1" unique_id=1869397147]
+modulate = Color(1, 1, 1, 0.3)
+z_index = 3
+material = SubResource("cv2_aditivo")
+position = Vector2(324, -76.99999)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("cv2_halo_teal_128")
+script = ExtResource("cv2_pulso")
+
+[node name="HaloCaldero" type="Sprite2D" parent="sprites/Cabana/Luces" index="2" unique_id=795860729]
+modulate = Color(1, 1, 1, 0.6)
+z_index = 3
+material = SubResource("cv2_aditivo")
+position = Vector2(140, -22)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("cv2_halo_teal_64")
+script = ExtResource("cv2_pulso")
+
+[node name="HaloVelas" type="Sprite2D" parent="sprites/Cabana/Luces" index="3" unique_id=1673336171]
+modulate = Color(1, 1, 1, 0.6)
+z_index = 3
+material = SubResource("cv2_aditivo")
+position = Vector2(160, -24)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("cv2_halo_dorado_64")
+script = ExtResource("cv2_pulso")
+
+[node name="HaloMesa" type="Sprite2D" parent="sprites/Cabana/Luces" index="4" unique_id=1190685473]
+modulate = Color(1, 1, 1, 0.5)
+z_index = 3
+material = SubResource("cv2_aditivo")
+position = Vector2(187, -40)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("cv2_halo_dorado_64")
+script = ExtResource("cv2_pulso")
+
+[node name="HaloFarol" type="Sprite2D" parent="sprites/Cabana/Luces" index="5" unique_id=1059557526]
+modulate = Color(1, 1, 1, 0.6)
+z_index = 3
+material = SubResource("cv2_aditivo")
+position = Vector2(190, -160)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("cv2_halo_dorado_64")
+script = ExtResource("cv2_pulso")
+
+[node name="HaloColumna" type="Sprite2D" parent="sprites/Cabana/Luces" index="6" unique_id=1310351779]
+modulate = Color(1, 1, 1, 0.55)
+z_index = 3
+material = SubResource("cv2_aditivo")
+position = Vector2(119, -82)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("cv2_halo_dorado_64")
+script = ExtResource("cv2_pulso")
 
 [node name="SpawnPoint" type="Marker2D" parent="." index="7" unique_id=991073466]
 position = Vector2(70, -2)
