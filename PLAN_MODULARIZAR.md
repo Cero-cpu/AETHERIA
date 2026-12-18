@@ -51,3 +51,5 @@ Marca cada uno al terminar: `[x]`.
 - [x] mecanica_ataque_raija.gd (86; 2 módulos: raija_ataque_visual, raija_onda_corte) — gdlint OK
 - [x] goblin.gd (87; 8 módulos: goblin_ia, movimiento, huida, ataque, dano, efectos, animacion, deteccion) — bosque/guardado/backtracking OK, gdlint OK
 - [x] imp_magico.gd (83; 8 módulos: imp_ia, persecucion, ataque, dano, muerte, efectos, animacion, deteccion) — bosque/guardado/backtracking OK, gdlint OK
+- [x] guardian_velo.gd (100; 22 módulos en capitulos/cap1/jefe/guardian_velo/{config,visual,animacion,entrada,fases,ataques,efectos}) — prueba_jefe (auto), guardado, backtracking, mapa OK; gdlint sin avisos nuevos
+- [x] hud.gd (98; class_name HudPrincipal; 21 módulos en sistemas/hud/{nucleo,jugador,objetivo,jefe,accion,mapa,cine,arte}; scripts previos movidos con git mv) — guardado/backtracking/mapa/jefe OK, captura revisada

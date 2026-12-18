@@ -2,7 +2,7 @@ class_name RetratoCircular
 extends Control
 ## Retrato recortado en circulo (shader de mascara) entre un fondo y un aro dorado, ambos sprites.
 
-const MASCARA := preload("res://sistemas/hud/mascara_circular.gdshader")
+const MASCARA := preload("res://sistemas/hud/jugador/mascara_circular.gdshader")
 
 func _init(tex: Texture2D, lado: float) -> void:
 	custom_minimum_size = Vector2(lado, lado)
