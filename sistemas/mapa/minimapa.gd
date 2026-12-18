@@ -1,11 +1,11 @@
 class_name Minimapa
 extends Control
-## Minimapa 180x110 centrado en el jugador. Se redibuja a 10 Hz. Al tocarlo se abre la pantalla de mapa.
+## Minimapa REDONDO 128x128 centrado en el jugador. Se redibuja a 10 Hz. Al tocarlo se abre la pantalla de mapa.
 
 signal pulsado
 
 const ESCALA := 0.04
-const TAM := Vector2(180, 110)
+const TAM := Vector2(128, 128)
 
 var por_jefe := false           # lo pone el Hud mientras hay barra de jefe
 var boton: Control = null       # botón «Mapa» asociado: se oculta/muestra a la vez
@@ -43,7 +43,6 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 
 func _draw() -> void:
-	DibujoMapa.panel(self, "panel_hundido", Rect2(Vector2.ZERO, size), 1, Color(1, 1, 1, 0.92))
 	var j := get_tree().get_first_node_in_group("player") as Node2D
 	var sala: String = Mundo.sala_actual
 	if j != null and sala != "" and DatosMapa.salas().has(sala):

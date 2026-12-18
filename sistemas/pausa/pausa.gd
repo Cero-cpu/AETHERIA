@@ -11,6 +11,8 @@ const BUSES_EFECTOS := ["SFX", "Ambience", "UI"]
 
 ## Mostrar siempre el botón de pausa (por defecto solo en dispositivos táctiles).
 var boton_siempre := false
+## El HUD tiene su propio botón de Ajustes: pone esto en false para esconder el «II» de la esquina.
+var boton_propio := true
 
 var _jugador: PersonajeBase = null
 var _zona: Control
@@ -50,7 +52,7 @@ func _process(delta: float) -> void:
 			cerrar()
 		return
 	var tactil := boton_siempre or OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
-	_boton.visible = tactil and puede_pausar()
+	_boton.visible = boton_propio and tactil and puede_pausar()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo \

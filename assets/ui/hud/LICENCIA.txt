@@ -1,0 +1,3 @@
+Arte del HUD (disco_boton, aro_dorado, fondo_circular, ranura_bloqueada, anillo_carga, joystick_base,
+joystick_pomo, tecla_fondo, icono_*): generado con IA (PixelLab, create_image_pro_flash) el 2026-12-17 para VELMORPH.
+Paleta fija azul abismo + dorado. Sin arte de terceros. Las barras y paneles usados por el HUD vienen de assets/ui (Kenney CC0, ver ../LICENCIAS.md).

@@ -27,9 +27,11 @@ var _objetivo_actual: Node = null
 # Nodos
 var _raiz: Control
 var _contenido: Control          # se oculta en modo cine
-var _b_vida: Dictionary
+var _retrato: RetratoJugador
+var _columna: ColumnaEquipo
+var _aviso: AvisoHud
+var _menus: MenusSuperiores
 var _b_jefe: Dictionary
-var _lbl_ingredientes: Label
 var _panel_objetivo: Control
 var _lbl_objetivo: Label
 var _marca_objetivo: TextureRect
@@ -58,7 +60,6 @@ var _tween_ind_alfa: Tween
 var _boton_pulsado: Control = null
 var _objetivo_completo := false
 var _minimapa: Minimapa
-var _btn_mapa: Button
 var _pantalla_mapa: PantallaMapa
 
 func _ready() -> void:
@@ -102,8 +103,8 @@ func mostrar_objetivo(texto: String) -> void:
 	_lbl_objetivo.text = texto
 	# texto largo: se parte en líneas para no invadir el panel de Vespera
 	var ancho := _lbl_objetivo.get_theme_font("font").get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
-	_lbl_objetivo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if ancho > 340.0 else TextServer.AUTOWRAP_OFF
-	_lbl_objetivo.custom_minimum_size.x = 340.0 if ancho > 340.0 else 0.0
+	_lbl_objetivo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if ancho > 290.0 else TextServer.AUTOWRAP_OFF
+	_lbl_objetivo.custom_minimum_size.x = 290.0 if ancho > 290.0 else 0.0
 	_lbl_objetivo.modulate = Color.WHITE
 	_linea_tachado.anchor_right = 0.0
 	_marca_objetivo.texture = _tex_rombo_dorado
@@ -292,8 +293,8 @@ func destello(color: Color, dur: float) -> void:
 # Callbacks
 # ----------------------------------------------------------------------------
 func _on_vida(v: float, m: float) -> void:
-	_set_barra(_b_vida, v, m)
-	_b_vida["texto"].text = "%d / %d" % [roundi(v), roundi(m)]
+	_retrato.poner_vida(v, m)
+	_columna.poner_vida(v, m)
 
 func _on_ingredientes(_id: String, _total: int) -> void:
 	_refrescar_ingredientes()
@@ -302,7 +303,7 @@ func _refrescar_ingredientes() -> void:
 	var total := 0
 	for k in EstadoJuego.ingredientes:
 		total += int(EstadoJuego.ingredientes[k])
-	_lbl_ingredientes.text = "x %d" % total
+	_retrato.poner_gemas(total)
 
 func _on_habilidades(permitidas: Array[String]) -> void:
 	var raiz := _nodo_botones_moviles()
@@ -546,58 +547,21 @@ func _construir() -> void:
 	_raiz.add_child(_destello)
 
 func _construir_jugador() -> void:
-	var panel := _panel()
-	panel.position = Vector2(14, 10)
-	_contenido.add_child(panel)
-	var fila := HBoxContainer.new()
-	fila.add_theme_constant_override("separation", 8)
-	fila.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_child(fila)
-
-	# Retrato (reescalado al hueco) con marco dorado del pack
-	var lado := 56.0
-	var cuadro := Control.new()
-	cuadro.custom_minimum_size = Vector2(lado, lado)
-	cuadro.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	cuadro.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	fila.add_child(cuadro)
-	var fondo := Panel.new()
-	fondo.theme_type_variation = &"PanelInterior"
-	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
-	fondo.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cuadro.add_child(fondo)
-	var retrato := TextureRect.new()
-	if ResourceLoader.exists(RETRATO):
-		retrato.texture = load(RETRATO)
-	retrato.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	retrato.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	retrato.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR   # arte HD reducido: sin nearest
-	retrato.set_anchors_preset(Control.PRESET_FULL_RECT)
-	retrato.offset_left = 5
-	retrato.offset_top = 5
-	retrato.offset_right = -5
-	retrato.offset_bottom = -5
-	retrato.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cuadro.add_child(retrato)
-	cuadro.add_child(_nine("marcos_retrato/x2/marco_retrato_dorado.png", 12))
-
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 2)
-	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	fila.add_child(col)
-	col.add_child(_label("VESPERA", 13, COLOR_DORADO))
-	_b_vida = _crear_barra("vida", Vector2(140, 24))
-	col.add_child(_b_vida["marco"])
-
-	var ing := HBoxContainer.new()
-	ing.add_theme_constant_override("separation", 8)
-	ing.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	col.add_child(ing)
-	ing.add_child(_icono("iconos/x2/icono_gema.png"))
-	_lbl_ingredientes = _label("x 0", 15, COLOR_TEAL)
-	_lbl_ingredientes.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	ing.add_child(_lbl_ingredientes)
+	_retrato = RetratoJugador.new()
+	_retrato.position = Vector2(14, 8)
+	_contenido.add_child(_retrato)
+	_columna = ColumnaEquipo.new()
+	_columna.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+	_columna.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_columna.offset_right = -14.0
+	_columna.offset_top = -160.0   # algo por encima del centro: no choca con el arco de botones
+	_contenido.add_child(_columna)
+	_aviso = AvisoHud.new()
+	_aviso.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_aviso.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_aviso.offset_top = 96.0
+	_contenido.add_child(_aviso)
+	_columna.bloqueada_pulsada.connect(_aviso.mostrar.bind("Próximamente"))
 
 func _construir_zona_superior() -> void:
 	var caja := VBoxContainer.new()
@@ -665,34 +629,30 @@ func _construir_zona_superior() -> void:
 	_fila_orbes.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hc.add_child(_fila_orbes)
 
-## Minimapa arriba a la derecha + botón «Mapa» debajo (dentro de _contenido: zona segura y modo cine) y pantalla de mapa aparte.
+## Minimapa redondo arriba a la derecha + fila de botones redondos a su izquierda (dentro de _contenido: zona segura y modo cine).
 func _construir_mapa() -> void:
-	var dx := 14.0 + (80.0 if _es_movil() else 0.0)   # en móvil, a la izquierda del botón de pausa
-	_minimapa = Minimapa.new()
-	_minimapa.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_minimapa.offset_left = -(dx + Minimapa.TAM.x)
-	_minimapa.offset_right = -dx
-	_minimapa.offset_top = 14
-	_minimapa.offset_bottom = 14 + Minimapa.TAM.y
-	_contenido.add_child(_minimapa)
-	_btn_mapa = Button.new()
-	_btn_mapa.text = "Mapa"
-	_btn_mapa.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_btn_mapa.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	_btn_mapa.clip_text = true
-	_btn_mapa.offset_left = -(dx + 56.0)
-	_btn_mapa.offset_right = -dx
-	_btn_mapa.offset_top = 14 + Minimapa.TAM.y + 8
-	_btn_mapa.offset_bottom = 14 + Minimapa.TAM.y + 8 + 56
-	_btn_mapa.custom_minimum_size = Vector2(56, 56)
-	_btn_mapa.focus_mode = Control.FOCUS_NONE
-	_btn_mapa.add_theme_font_size_override("font_size", 15)
-	_contenido.add_child(_btn_mapa)
-	_minimapa.boton = _btn_mapa
+	var marco := MarcoMinimapa.new()
+	marco.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	marco.offset_left = -(14.0 + Minimapa.TAM.x)
+	marco.offset_right = -14.0
+	marco.offset_top = 10
+	marco.offset_bottom = 10 + Minimapa.TAM.y
+	_contenido.add_child(marco)
+	_minimapa = marco.minimapa
+	_menus = MenusSuperiores.new()
+	_menus.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_menus.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_menus.offset_right = -(14.0 + Minimapa.TAM.x + 10.0)
+	_menus.offset_top = 10
+	_contenido.add_child(_menus)
+	_minimapa.boton = _menus
 	_pantalla_mapa = PantallaMapa.new()
 	_raiz.add_child(_pantalla_mapa)
-	_btn_mapa.pressed.connect(_pantalla_mapa.abrir)
+	_menus.mapa.connect(_pantalla_mapa.abrir)
+	_menus.ajustes.connect(Pausa.abrir)
+	_menus.proximamente.connect(_aviso.mostrar)
 	_minimapa.pulsado.connect(_pantalla_mapa.abrir)
+	Pausa.boton_propio = false
 
 func _construir_indicacion() -> void:
 	# Fila de ancho completo anclada abajo; el panel se centra dentro.

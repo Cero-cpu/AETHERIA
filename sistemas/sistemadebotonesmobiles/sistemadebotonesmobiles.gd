@@ -19,6 +19,7 @@ func _ready() -> void:
 	# Mantener la UI de controles táctiles por encima del gameplay
 	layer = 10
 	ZonaSegura.vincular($Control)
+	ArcoBotones.organizar(self)
 	
 	if boton_ataque:
 		boton_ataque.button_down.connect(_on_ataque_pressed)
