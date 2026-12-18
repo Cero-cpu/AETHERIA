@@ -63,6 +63,9 @@ func procesar_mecanica(delta: float) -> void:
 	if dash_timer <= 0.0:
 		finalizar_dash()
 
+func fraccion_enfriamiento() -> float:
+	return clampf(_cd / maxf(cooldown, 0.01), 0.0, 1.0)
+
 func finalizar_dash() -> void:
 	is_dashing = false
 	if personaje:

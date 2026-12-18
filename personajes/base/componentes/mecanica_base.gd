@@ -36,6 +36,10 @@ func _notificar() -> void:
 	if personaje:
 		personaje.accion_ejecutada.emit(action_name)
 
+## Fracción de enfriamiento restante (0 = lista, 1 = recién usada). La lee el HUD para el anillo del botón.
+func fraccion_enfriamiento() -> float:
+	return 0.0
+
 ## Método que se invoca cuando la mecánica se activa
 func ejecutar_mecanica() -> void:
 	pass

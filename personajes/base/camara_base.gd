@@ -1,3 +1,4 @@
+class_name CamaraBase
 extends Camera2D
 
 @export_category("Enfoque y Zoom")
@@ -25,6 +26,7 @@ extends Camera2D
 ## Sube el zoom lo necesario para que la vista nunca sea mayor que los tilemaps de la sala (nada de fondo vacío en pantallas anchas).
 @export var ajustar_zoom_a_limites: bool = false   # lo activa el director en interiores
 
+var limites := CamaraLimites.new(self)
 var _jugador: PersonajeBase = null
 var _look_x: float = 0.0
 var _trauma: float = 0.0
@@ -37,7 +39,7 @@ func _ready() -> void:
 	# Aplicar el zoom para enfocar adecuadamente al personaje con tileset 38x38
 	zoom = target_zoom
 	offset = camera_offset
-	
+
 	# Asegura que el seguimiento de la cámara esté centrado y sea fluido
 	position_smoothing_enabled = true
 	position_smoothing_speed = smoothing_speed_val
@@ -50,7 +52,7 @@ func _ready() -> void:
 
 	await get_tree().process_frame
 	setup_fixed_limits()
-	_forzar_zoom_minimo()
+	limites.forzar_zoom_minimo()
 	# Sin deslizamiento desde la posición anterior al cargar una zona nueva.
 	reset_smoothing()
 
@@ -66,7 +68,7 @@ func sacudir_px(intensidad: float, dur: float) -> void:
 	_decay = maxf(t / maxf(dur, 0.05), 0.2)
 
 func _physics_process(delta: float) -> void:
-	_forzar_zoom_minimo()
+	limites.forzar_zoom_minimo()
 	# Look-ahead suavizado hacia donde se mueve el personaje.
 	var objetivo := 0.0
 	if look_ahead > 0.0 and is_instance_valid(_jugador) and absf(_jugador.velocity.x) > 20.0:
@@ -78,65 +80,11 @@ func _physics_process(delta: float) -> void:
 		var a := _trauma * _trauma * shake_max_offset
 		sacudida = Vector2(randf_range(-a, a), randf_range(-a, a)).round()
 		_trauma = maxf(0.0, _trauma - _decay * delta)
-	offset = _limitar_offset(camera_offset + Vector2(roundf(_look_x), 0.0) + sacudida)
+	offset = limites.limitar_offset(camera_offset + Vector2(roundf(_look_x), 0.0) + sacudida)
 
-## Zoom mínimo con el que la vista cabe dentro de limit_*. 0 si los límites aún no se calcularon.
+## Zoom mínimo con el que la vista cabe dentro de limit_*.
 func zoom_minimo() -> float:
-	var ancho := float(limit_right - limit_left)
-	var alto := float(limit_bottom - limit_top)
-	if ancho <= 0.0 or alto <= 0.0 or ancho > 1000000.0 or alto > 1000000.0:
-		return 0.0
-	var vista := get_viewport_rect().size
-	return maxf(vista.x / ancho, vista.y / alto)
-
-func _forzar_zoom_minimo() -> void:
-	if not ajustar_zoom_a_limites:
-		return
-	var z := zoom_minimo()
-	if z > 0.0 and zoom.x < z:
-		zoom = Vector2(z, z)
-
-## Godot aplica `offset` DESPUÉS de los límites: sin esto el look-ahead y el shake enseñarían el vacío en los bordes.
-## Recorta el offset (base + look-ahead + shake) para que la vista siga dentro de limit_*.
-func _limitar_offset(deseado: Vector2) -> Vector2:
-	var mitad := get_viewport_rect().size / zoom * 0.5
-	var base := get_screen_center_position() - offset   # centro ya limitado, sin offset
-	var lo := Vector2(limit_left - base.x + mitad.x, limit_top - base.y + mitad.y)
-	var hi := Vector2(limit_right - base.x - mitad.x, limit_bottom - base.y - mitad.y)
-	var r := deseado
-	for i in 2:
-		# Se limita también la base: si no, en el tope de la sala asoman camera_offset px de vacío.
-		# Solo si la vista es más grande que la zona (l > h) no hay nada que recortar.
-		r[i] = camera_offset[i] if lo[i] > hi[i] else clampf(deseado[i], lo[i], hi[i])
-	return r
+	return limites.zoom_minimo()
 
 func setup_fixed_limits() -> void:
-	var tilemaps = get_tree().get_nodes_in_group(tilemap_group)
-	if tilemaps.is_empty():
-		return
-
-	var combined_rect: Rect2i
-	var first: bool = true
-
-	for map in tilemaps:
-		if map is TileMapLayer:
-			var used_rect = map.get_used_rect()
-			if used_rect.size == Vector2i.ZERO:
-				continue
-			if first:
-				combined_rect = used_rect
-				first = false
-			else:
-				combined_rect = combined_rect.merge(used_rect)
-
-	if first:
-		return 
-
-	var sample_map = tilemaps[0] as TileMapLayer
-	var tile_size = sample_map.tile_set.tile_size
-
-	# Convertimos el rectángulo total ocupado por los bloques a píxeles
-	limit_left = combined_rect.position.x * tile_size.x
-	limit_top = combined_rect.position.y * tile_size.y
-	limit_right = combined_rect.end.x * tile_size.x
-	limit_bottom = combined_rect.end.y * tile_size.y
+	limites.fijar_limites()

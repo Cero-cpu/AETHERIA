@@ -1,114 +1,100 @@
 class_name MecanicaAtaqueVespera
 extends MecanicaAtaque
 
-# ==========================================================
-# MECÁNICA DE ATAQUE BÁSICO PROPIA DE VESPERA
-# Alterna entre Ataque Básico 1 y Ataque Básico 2 en cada clic:
-# - Clic 1: Ejecuta "ataquebasico1" y lanza la 1ª bola de energía en su timing oportuno.
-# - Clic 2: Ejecuta "ataquebasico2" y lanza la 2ª bola de energía en su timing oportuno.
-# Incluye búfer de entrada (combo) y reinicio automático si pasa el tiempo sin atacar.
-# ==========================================================
+## Ataque básico de Vespera: alterna "ataquebasico1" y "ataquebasico2" en cada clic y lanza
+## la bola de energía en su fotograma. Búfer de combo y reinicio si pasa el tiempo sin atacar.
 
 const ProyectilVesperaScene = preload("res://personajes/reinos/lumenar/vespera/proyectil_vespera.tscn")
 
 @export_category("Configuración Ataque Vespera")
 @export var escena_proyectil: PackedScene = ProyectilVesperaScene
-@export var offset_disparo: Vector2 = Vector2(25.0, -10.0)
+@export var offset_disparo: Vector2 = Vector2(25.0, 2.0)
+## Sacudida de cámara muy leve al lanzar (0 = ninguna).
+@export_range(0.0, 0.3, 0.01) var sacudida_disparo: float = 0.04
 
-# Tiempos sincronizados para cada ataque individual
+## PRUEBA de velocidad de ataque (1.0 = normal). Revertir: dejar en 1.0. Revertir: 1.0.
+@export_range(0.5, 3.0, 0.05) var velocidad_ataque: float = 1.6
+
 @export var delay_disparo_1: float = 0.14 # sale con el empujón de la palma (fotograma 3 de ataquebasico1)
-@export var delay_disparo_2: float = 0.11 # sale al cerrar el barrido (fotograma 2 de ataquebasico2)
+@export var delay_disparo_2: float = 0.15 # sale al extender el brazo (fotograma 3 de ataquebasico2)
+
+# Tras lanzar la bola, el resto de la animación es solo recuperación: se puede cancelar con un dash.
+var _disparado := false
 
 func puede_ejecutar() -> bool:
 	if is_attacking:
-		# Si ya está atacando y vuelve a hacer clic, guardamos la entrada en el búfer
-		combo_buffered = true
+		combo_buffered = true  # clic durante el ataque: queda en el búfer
 		return false
 	return super.puede_ejecutar()
 
-func ejecutar_mecanica() -> void:
-	if is_attacking:
-		combo_buffered = true
-		return
 
+func ejecutar_mecanica() -> void:
 	if not puede_ejecutar():
 		return
-
 	is_attacking = true
 	combo_buffered = false
+	_disparado = false
 	_notificar()
+	if not personaje:
+		return
+	var primero := paso_combo == 1
+	var delay := (delay_disparo_1 if primero else delay_disparo_2) / velocidad_ataque
+	action_timer = VesperaAtaqueAnim.reproducir(personaje, primero, velocidad_ataque)
+	paso_combo = 2 if primero else 1
+	timer_reset = tiempo_reset_combo
+	var tree := personaje.get_tree()
+	if tree:
+		tree.create_timer(delay, false).timeout.connect(_instanciar_proyectil)
 
-	# Seleccionar animación y delay según el paso de combo actual
-	var anim_actual := "ataquebasico1" if paso_combo == 1 else "ataquebasico2"
-	var delay_actual := delay_disparo_1 if paso_combo == 1 else delay_disparo_2
-
-	# Fallback: si la animación específica no existe en SpriteFrames, usar "ataquebasico"
-	if personaje and personaje.animated_sprite and personaje.animated_sprite.sprite_frames:
-		if not personaje.animated_sprite.sprite_frames.has_animation(anim_actual):
-			anim_actual = "ataquebasico"
-
-	if personaje:
-		personaje.is_attacking = true
-		if personaje.has_method("reproducir_sonido_ataque"):
-			personaje.reproducir_sonido_ataque()
-		action_timer = personaje.play_action_anim(anim_actual)
-
-		# Avanzar el paso de combo para el próximo clic
-		paso_combo = 2 if paso_combo == 1 else 1
-		timer_reset = tiempo_reset_combo
-
-		var tree = personaje.get_tree()
-		if tree:
-			tree.create_timer(delay_actual, false).timeout.connect(
-				func(): _instanciar_proyectil()
-			)
 
 func procesar_mecanica(delta: float) -> void:
 	if is_attacking:
 		action_timer -= delta
 		if action_timer <= 0.0:
 			finalizar_ataque()
-	else:
-		if timer_reset > 0.0:
-			timer_reset -= delta
-			if timer_reset <= 0.0:
-				paso_combo = 1
+	elif timer_reset > 0.0:
+		timer_reset -= delta
+		if timer_reset <= 0.0:
+			paso_combo = 1
 
+
+## Vespera se queda fija mientras dispara (frena en seco; puede girar, no desplazarse).
+func bloquea_movimiento() -> bool:
+	return is_attacking
+
+
+func puede_cancelarse_con_dash() -> bool:
+	return is_attacking and _disparado
+
+
+## Corta la recuperación del ataque (no encadena combo) para que el dash salga al instante.
+func cancelar_por_dash() -> void:
+	combo_buffered = false
+	action_timer = 0.0
+	_cerrar_ataque()
+
+
+## Si hubo clic durante el ataque, encadena de inmediato el siguiente paso del combo.
 func finalizar_ataque() -> void:
+	var encadenar := combo_buffered
+	combo_buffered = false
+	_cerrar_ataque(not encadenar)
+	if encadenar:
+		ejecutar_mecanica()
+
+
+func _cerrar_ataque(reiniciar_timer: bool = true) -> void:
 	is_attacking = false
 	if personaje:
 		personaje.is_attacking = false
-
-	# Si se hizo clic durante el ataque, ejecutar inmediatamente el siguiente paso de combo
-	if combo_buffered:
-		combo_buffered = false
-		ejecutar_mecanica()
-	else:
+		if personaje.animated_sprite:
+			personaje.animated_sprite.speed_scale = 1.0
+	if reiniciar_timer:
 		timer_reset = tiempo_reset_combo
 
+
 func _instanciar_proyectil() -> void:
-	if not is_instance_valid(personaje) or personaje.is_dead or personaje.is_hit:
-		return
-	if not escena_proyectil:
-		return
-
-	var proyectil = escena_proyectil.instantiate() as Area2D
-	if not proyectil:
-		return
-
-	var dir_x = personaje.facing_direction
-	if "direccion" in proyectil:
-		proyectil.set("direccion", Vector2(dir_x, 0.0))
-
-	# Posición de spawn considerando la dirección
-	var spawn_pos = personaje.global_position + Vector2(offset_disparo.x * dir_x, offset_disparo.y)
-	proyectil.global_position = spawn_pos
-
-	# Voltear sprite del proyectil si mira a la izquierda
-	var sprite = proyectil.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
-	if sprite:
-		sprite.flip_h = (dir_x < 0.0)
-
-	var parent_node = personaje.get_parent()
-	if parent_node:
-		parent_node.add_child(proyectil)
+	# Se crea al disparar: los @export pueden cambiar en el editor o en pruebas.
+	var disparo := VesperaAtaqueDisparo.new(personaje, escena_proyectil, offset_disparo, sacudida_disparo)
+	if disparo.disparar():
+		_disparado = true

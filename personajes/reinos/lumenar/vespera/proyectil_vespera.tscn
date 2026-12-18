@@ -1,142 +1,32 @@
-[gd_scene format=3 uid="uid://g3ho48aw8u87"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://ccnubvd7mchi7" path="res://personajes/reinos/lumenar/vespera/proyectil_vespera.gd" id="1_proyectil"]
-[ext_resource type="Texture2D" uid="uid://bvxpqldvv1n35" path="res://personajes/reinos/lumenar/vespera/sprite_animations/basic.png" id="2_lkcgp"]
-[ext_resource type="Shader" uid="uid://b534a41ss0o3i" path="res://personajes/reinos/lumenar/vespera/bola_energia_vespera.gdshader" id="3_shader"]
-[ext_resource type="Texture2D" path="res://personajes/reinos/lumenar/vespera/sprite_animations/v2_proyectil.png" id="v2_proy"]
+[ext_resource type="Script" path="res://personajes/reinos/lumenar/vespera/proyectil_vespera.gd" id="1_proyectil"]
+[ext_resource type="Texture2D" path="res://assets/cap1/efectos/halo_violeta_64.png" id="2_halo"]
+[ext_resource type="Script" path="res://capitulos/cap1/arte/props/luz_pulso.gd" id="3_pulso"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_kmt2t"]
-atlas = ExtResource("2_lkcgp")
-region = Rect2(0, 0, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2uj41"]
-atlas = ExtResource("2_lkcgp")
-region = Rect2(256, 0, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qnplw"]
-atlas = ExtResource("2_lkcgp")
-region = Rect2(512, 0, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_u07n1"]
-atlas = ExtResource("2_lkcgp")
-region = Rect2(0, 256, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_y3svc"]
-atlas = ExtResource("2_lkcgp")
-region = Rect2(256, 256, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_no8kt"]
-atlas = ExtResource("2_lkcgp")
-region = Rect2(512, 256, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_add16"]
-atlas = ExtResource("2_lkcgp")
-region = Rect2(0, 512, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cty4b"]
-atlas = ExtResource("2_lkcgp")
-region = Rect2(256, 512, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_r0d6j"]
-atlas = ExtResource("2_lkcgp")
-region = Rect2(512, 512, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_proy_0"]
-atlas = ExtResource("v2_proy")
-region = Rect2(0, 0, 78, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_proy_1"]
-atlas = ExtResource("v2_proy")
-region = Rect2(78, 0, 78, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_proy_2"]
-atlas = ExtResource("v2_proy")
-region = Rect2(156, 0, 78, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_proy_3"]
-atlas = ExtResource("v2_proy")
-region = Rect2(234, 0, 78, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_proy_4"]
-atlas = ExtResource("v2_proy")
-region = Rect2(312, 0, 78, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_proy_5"]
-atlas = ExtResource("v2_proy")
-region = Rect2(390, 0, 78, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_proy_6"]
-atlas = ExtResource("v2_proy")
-region = Rect2(468, 0, 78, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_proy_7"]
-atlas = ExtResource("v2_proy")
-region = Rect2(546, 0, 78, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_k60hw"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_proy_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_proy_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_proy_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_proy_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_proy_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_proy_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_proy_6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_proy_7")
-}],
-"loop": true,
-"name": &"default",
-"speed": 14.0
-}]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_shader"]
-shader = ExtResource("3_shader")
-shader_parameter/velocidad = 2.0
-shader_parameter/intensidad = 1.2
-shader_parameter/radio_bola = 0.55
-shader_parameter/color_nucleo = Color(0.95, 0.88, 1, 1)
-shader_parameter/color_medio = Color(0.65, 0.1, 0.9, 1)
-shader_parameter/color_llama = Color(0.35, 0, 0.75, 1)
-shader_parameter/color_borde = Color(0.12, 0, 0.35, 1)
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_aditivo"]
+blend_mode = 1
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_proyectil"]
-radius = 4.0
+radius = 5.0
 
-[node name="ProyectilVespera" type="Area2D" unique_id=736848314]
+[node name="ProyectilVespera" type="Area2D"]
 collision_layer = 16
 collision_mask = 5
 script = ExtResource("1_proyectil")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1547323088]
+[node name="Halo" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.55)
+material = SubResource("CanvasItemMaterial_aditivo")
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("2_halo")
+script = ExtResource("3_pulso")
+amplitud = 0.25
+velocidad = 11.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
-position = Vector2(0, 4.7683716e-07)
-scale = Vector2(0.6, 0.6)
-autoplay = "default"
-sprite_frames = SubResource("SpriteFrames_k60hw")
+offset = Vector2(-36, 0)
 
-[node name="FuegoMagicoShader" type="ColorRect" parent="." unique_id=999888777]
-visible = false
-material = SubResource("ShaderMaterial_shader")
-offset_left = -13.0
-offset_top = -14.0
-offset_right = 13.0
-offset_bottom = 15.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1160035638]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_proyectil")
