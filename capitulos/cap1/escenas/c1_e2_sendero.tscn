@@ -20,7 +20,7 @@
 [ext_resource type="Script" uid="uid://brxuu8xrer21r" path="res://sistemas/scene_transition/door.gd" id="19_jib1o"]
 [ext_resource type="PackedScene" path="res://sistemas/recoleccion/ingrediente_pickup.tscn" id="20_226vc"]
 [ext_resource type="Script" uid="uid://bvmht8s4w72cu" path="res://capitulos/cap1/escenas/director_e2_sendero.gd" id="22_8pdxi"]
-[ext_resource type="PackedScene" path="res://sistemas/partida/punto_guardado.tscn" id="pg_checkpoint"]
+[ext_resource type="PackedScene" uid="uid://bd4rrksdf7036" path="res://sistemas/partida/punto_guardado.tscn" id="pg_checkpoint"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bujxd"]
 size = Vector2(104, 16)
@@ -44,6 +44,12 @@ position = Vector2(60, -2)
 giro_multiplicador = 1.8
 aterrizaje_min_vel = 260.0
 squash_fuerza = 0.12
+velocidad_lanzando = 0.45
+caida_rapida_mult = 1.6
+caida_rapida_vel_max = 880.0
+inercia_dash_t = 0.16
+inercia_salto_dash_t = 0.3
+dash_salto_tras = 0.05
 
 [node name="Suelo" type="TileMapLayer" parent="tilemaplayers" parent_id_path=PackedInt32Array(1896530133) index="0" unique_id=1816181365 groups=["tilemap"]]
 texture_filter = 1
@@ -58,6 +64,7 @@ collision_enabled = false
 
 [node name="Fondo" parent="sprites" parent_id_path=PackedInt32Array(1668785259) index="0" unique_id=613235452 instance=ExtResource("4_j7nfo")]
 z_index = -10
+position = Vector2(1656, -290)
 
 [node name="Decoracion" type="Node2D" parent="sprites" parent_id_path=PackedInt32Array(1668785259) index="1" unique_id=1772112629]
 

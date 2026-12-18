@@ -11,7 +11,6 @@
 [ext_resource type="Texture2D" uid="uid://dy8gn3milg4ib" path="res://assets/cap1/cabana_v2/caldero_anim.png" id="cv2_caldero_anim"]
 [ext_resource type="Texture2D" uid="uid://dx53fnd1omhok" path="res://assets/cap1/cabana_v2/estanteria_alta.png" id="cv2_estanteria_alta"]
 [ext_resource type="Texture2D" uid="uid://c0u24vcmp2x0f" path="res://assets/cap1/cabana_v2/estanteria_ancha.png" id="cv2_estanteria_ancha"]
-[ext_resource type="Texture2D" uid="uid://bihs1i6namnmw" path="res://assets/cap1/cabana_v2/estante_pequeno.png" id="cv2_estante_pequeno"]
 [ext_resource type="Texture2D" uid="uid://banshl4p1bef7" path="res://assets/cap1/cabana_v2/farol.png" id="cv2_farol"]
 [ext_resource type="Texture2D" uid="uid://b8ya2ellpl2lu" path="res://assets/cap1/efectos/halo_dorado_64.png" id="cv2_halo_dorado_64"]
 [ext_resource type="Texture2D" uid="uid://dpl6kbdmf31mv" path="res://assets/cap1/efectos/halo_teal_64.png" id="cv2_halo_teal_64"]
@@ -19,50 +18,86 @@
 [ext_resource type="Texture2D" uid="uid://8mmvobvob481" path="res://assets/cap1/efectos/halo_violeta_128.png" id="cv2_halo_violeta_128"]
 [ext_resource type="Texture2D" uid="uid://d0pabrgkj371c" path="res://assets/cap1/cabana_v2/hiedra.png" id="cv2_hiedra"]
 [ext_resource type="Script" uid="uid://c182bp0kui0cb" path="res://capitulos/cap1/arte/props/hoja_animada.gd" id="cv2_hoja"]
-[ext_resource type="Texture2D" uid="uid://dt5xn2vcqfbj8" path="res://assets/cap1/cabana_v2/mesa.png" id="cv2_mesa"]
+[ext_resource type="Texture2D" uid="uid://b72t1o2na1jpe" path="res://assets/cap1/cabana_v2/mesa_anim.png" id="cv2_mesa_anim"]
 [ext_resource type="Texture2D" uid="uid://brp8xvrukhwmj" path="res://assets/cap1/cabana_v2/pared.png" id="cv2_pared"]
+[ext_resource type="Texture2D" uid="uid://i6rbgrle6wgc" path="res://assets/cap1/cabana_v2/estante_pequeno_anim.png" id="cv2_peq_anim"]
 [ext_resource type="Texture2D" uid="uid://ctw4awlg44xss" path="res://assets/cap1/cabana_v2/puerta.png" id="cv2_puerta"]
 [ext_resource type="Script" uid="uid://ddjwry3ovom70" path="res://capitulos/cap1/arte/props/luz_pulso.gd" id="cv2_pulso"]
 [ext_resource type="Texture2D" uid="uid://ch2go8b2l0gge" path="res://assets/cap1/cabana_v2/silla.png" id="cv2_silla"]
 [ext_resource type="Texture2D" uid="uid://pqyrvgkjhv0h" path="res://assets/cap1/cabana_v2/suelo_plano.png" id="cv2_suelo"]
-[ext_resource type="Texture2D" path="res://assets/cap1/cabana_v2/mesa_anim.png" id="cv2_mesa_anim"]
-[ext_resource type="Texture2D" path="res://assets/cap1/cabana_v2/estante_pequeno_anim.png" id="cv2_peq_anim"]
-[ext_resource type="Texture2D" path="res://assets/cap1/cabana_v2/velas_anim.png" id="cv2_velas_anim"]
-[ext_resource type="Texture2D" uid="uid://ip4d1d0ucs0j" path="res://assets/cap1/cabana_v2/velas.png" id="cv2_velas"]
+[ext_resource type="Texture2D" uid="uid://bc3jvh5ntqveg" path="res://assets/cap1/cabana_v2/velas_anim.png" id="cv2_velas_anim"]
 [ext_resource type="PackedScene" uid="uid://bd4rrksdf7036" path="res://sistemas/partida/punto_guardado.tscn" id="pg_checkpoint"]
 
-[sub_resource type="CanvasItemMaterial" id="cv2_aditivo"]
-blend_mode = 1
+[sub_resource type="AtlasTexture" id="AtlasTexture_peq_0"]
+atlas = ExtResource("cv2_peq_anim")
+region = Rect2(0, 0, 50, 79)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nm8w7"]
-size = Vector2(8, 400)
+[sub_resource type="AtlasTexture" id="AtlasTexture_peq_1"]
+atlas = ExtResource("cv2_peq_anim")
+region = Rect2(50, 0, 50, 79)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vpmqg"]
-size = Vector2(8, 400)
+[sub_resource type="AtlasTexture" id="AtlasTexture_peq_2"]
+atlas = ExtResource("cv2_peq_anim")
+region = Rect2(100, 0, 50, 79)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mbem5"]
-size = Vector2(42, 40)
+[sub_resource type="AtlasTexture" id="AtlasTexture_peq_3"]
+atlas = ExtResource("cv2_peq_anim")
+region = Rect2(150, 0, 50, 79)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_d4gy4"]
-size = Vector2(42, 40)
+[sub_resource type="AtlasTexture" id="AtlasTexture_peq_4"]
+atlas = ExtResource("cv2_peq_anim")
+region = Rect2(200, 0, 50, 79)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jlxd5"]
-size = Vector2(30, 40)
+[sub_resource type="AtlasTexture" id="AtlasTexture_peq_5"]
+atlas = ExtResource("cv2_peq_anim")
+region = Rect2(250, 0, 50, 79)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1uky1"]
-size = Vector2(26, 40)
+[sub_resource type="AtlasTexture" id="AtlasTexture_peq_6"]
+atlas = ExtResource("cv2_peq_anim")
+region = Rect2(300, 0, 50, 79)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_usoc0"]
-size = Vector2(22, 40)
+[sub_resource type="AtlasTexture" id="AtlasTexture_peq_7"]
+atlas = ExtResource("cv2_peq_anim")
+region = Rect2(350, 0, 50, 79)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_uymht"]
-size = Vector2(30, 64)
+[sub_resource type="AtlasTexture" id="AtlasTexture_peq_8"]
+atlas = ExtResource("cv2_peq_anim")
+region = Rect2(400, 0, 50, 79)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_miyfe"]
-size = Vector2(26, 60)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rxcam"]
-size = Vector2(4, 60)
+[sub_resource type="SpriteFrames" id="SpriteFrames_peq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_peq_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_peq_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_peq_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_peq_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_peq_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_peq_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_peq_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_peq_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_peq_8")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_velas_0"]
 atlas = ExtResource("cv2_velas_anim")
@@ -105,32 +140,32 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_velas_0")
-},{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_velas_1")
-},{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_velas_2")
-},{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_velas_3")
-},{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_velas_4")
-},{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_velas_5")
-},{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_velas_6")
-},{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_velas_7")
-},{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_velas_8")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 10.0
 }]
@@ -176,112 +211,74 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mesa_0")
-},{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mesa_1")
-},{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mesa_2")
-},{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mesa_3")
-},{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mesa_4")
-},{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mesa_5")
-},{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mesa_6")
-},{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mesa_7")
-},{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mesa_8")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 10.0
 }]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_peq_0"]
-atlas = ExtResource("cv2_peq_anim")
-region = Rect2(0, 0, 50, 79)
+[sub_resource type="CanvasItemMaterial" id="cv2_aditivo"]
+blend_mode = 1
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_peq_1"]
-atlas = ExtResource("cv2_peq_anim")
-region = Rect2(50, 0, 50, 79)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nm8w7"]
+size = Vector2(8, 400)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_peq_2"]
-atlas = ExtResource("cv2_peq_anim")
-region = Rect2(100, 0, 50, 79)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vpmqg"]
+size = Vector2(8, 400)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_peq_3"]
-atlas = ExtResource("cv2_peq_anim")
-region = Rect2(150, 0, 50, 79)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mbem5"]
+size = Vector2(42, 40)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_peq_4"]
-atlas = ExtResource("cv2_peq_anim")
-region = Rect2(200, 0, 50, 79)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d4gy4"]
+size = Vector2(42, 40)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_peq_5"]
-atlas = ExtResource("cv2_peq_anim")
-region = Rect2(250, 0, 50, 79)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jlxd5"]
+size = Vector2(30, 40)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_peq_6"]
-atlas = ExtResource("cv2_peq_anim")
-region = Rect2(300, 0, 50, 79)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1uky1"]
+size = Vector2(26, 40)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_peq_7"]
-atlas = ExtResource("cv2_peq_anim")
-region = Rect2(350, 0, 50, 79)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_usoc0"]
+size = Vector2(22, 40)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_peq_8"]
-atlas = ExtResource("cv2_peq_anim")
-region = Rect2(400, 0, 50, 79)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uymht"]
+size = Vector2(30, 64)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_peq"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_peq_0")
-},{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_peq_1")
-},{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_peq_2")
-},{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_peq_3")
-},{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_peq_4")
-},{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_peq_5")
-},{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_peq_6")
-},{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_peq_7")
-},{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_peq_8")
-}],
-"loop": true,
-"name": &"default",
-"speed": 10.0
-}]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_miyfe"]
+size = Vector2(26, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rxcam"]
+size = Vector2(4, 60)
 
 [node name="C1E1Cabana" unique_id=928974403 instance=ExtResource("0_base")]
 texture_filter = 1
 
 [node name="Vespera" parent="Personaje" parent_id_path=PackedInt32Array(1356722181) index="1" unique_id=1040658430 instance=ExtResource("1_qod6n")]
-position = Vector2(70, -2)
+position = Vector2(70, -19)
 giro_multiplicador = 1.8
 aterrizaje_min_vel = 260.0
 squash_fuerza = 0.12
@@ -338,7 +335,7 @@ z_index = -4
 position = Vector2(456, 0)
 scale = Vector2(0.333333, 0.333333)
 texture = ExtResource("cv2_puerta")
-offset = Vector2(0, -88.0)
+offset = Vector2(0, -88)
 
 [node name="Mobiliario" type="Node2D" parent="sprites/Cabana" index="1" unique_id=1710001015]
 
@@ -386,7 +383,7 @@ z_index = -3
 position = Vector2(262, 0)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("cv2_silla")
-offset = Vector2(0, -32.0)
+offset = Vector2(0, -32)
 flip_h = true
 
 [node name="Mesa" type="AnimatedSprite2D" parent="sprites/Cabana/Mobiliario" index="6" unique_id=2004186306]
@@ -402,7 +399,7 @@ z_index = -3
 position = Vector2(382, 0)
 scale = Vector2(0.333333, 0.333333)
 texture = ExtResource("cv2_cajas")
-offset = Vector2(0, -109.0)
+offset = Vector2(0, -109)
 
 [node name="BarrilJarron" type="Sprite2D" parent="sprites/Cabana/Mobiliario" index="8" unique_id=816622705]
 z_index = -2
