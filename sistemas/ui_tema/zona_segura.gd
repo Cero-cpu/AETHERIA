@@ -49,10 +49,37 @@ static func aplicar(c: Control) -> void:
 	c.offset_right = -m.z
 	c.offset_bottom = -m.w
 
-## Aplica ahora y cada vez que cambie el tamano de la ventana.
+## Aplica ahora, cada vez que cambie el tamano de la ventana y al volver la app a primer plano.
 static func vincular(c: Control) -> void:
 	aplicar(c)
 	var vp := c.get_viewport()
 	if vp == null:
 		return
 	vp.size_changed.connect(func(): aplicar(c))
+	var v := _Vigia.new()
+	v.reaplicar = aplicar.bind(c)
+	v.name = "VigiaZonaSegura"
+	c.add_child(v, false, Node.INTERNAL_MODE_BACK)
+
+
+## Android informa barras y recortes (notch) unos cuadros despues de volver de segundo plano
+## o de recuperar el foco: se reaplica varias veces para quedarse con el valor final.
+class _Vigia extends Node:
+	const REINTENTOS: Array[float] = [0.0, 0.15, 0.5, 1.2]
+	var reaplicar: Callable
+
+	func _init() -> void:
+		process_mode = Node.PROCESS_MODE_ALWAYS
+
+	func _notification(what: int) -> void:
+		if what == NOTIFICATION_APPLICATION_RESUMED or what == NOTIFICATION_APPLICATION_FOCUS_IN \
+				or what == NOTIFICATION_WM_SIZE_CHANGED:
+			_reaplicar()
+
+	func _reaplicar() -> void:
+		for espera in REINTENTOS:
+			if espera > 0.0:
+				await get_tree().create_timer(espera, true, false, true).timeout
+			if not is_inside_tree():
+				return
+			reaplicar.call()

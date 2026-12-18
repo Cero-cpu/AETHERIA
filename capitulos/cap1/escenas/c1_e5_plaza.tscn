@@ -59,6 +59,12 @@ position = Vector2(380, -2)
 giro_multiplicador = 1.8
 aterrizaje_min_vel = 260.0
 squash_fuerza = 0.12
+velocidad_lanzando = 0.45
+caida_rapida_mult = 1.6
+caida_rapida_vel_max = 880.0
+inercia_dash_t = 0.16
+inercia_salto_dash_t = 0.3
+dash_salto_tras = 0.05
 
 [node name="Suelo" type="TileMapLayer" parent="tilemaplayers" parent_id_path=PackedInt32Array(1896530133) index="0" unique_id=1354353076 groups=["tilemap"]]
 texture_filter = 1

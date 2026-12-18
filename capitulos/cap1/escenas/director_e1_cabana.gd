@@ -5,6 +5,8 @@ extends DirectorEscena
 const DLG := "res://sistemas/dialogue_system/dialogues/cap1/"
 const SIGUIENTE := "res://capitulos/cap1/escenas/c1_e2_sendero.tscn"
 const NECESARIOS := ["frasco1", "frasco2", "recipiente", "silla", "lista"]
+## Px de suelo que enseña la cámara por debajo de los pies (el resto del piso queda fuera de pantalla).
+const SUELO_VISIBLE_PX := 30
 
 signal progreso
 
@@ -15,7 +17,7 @@ var _aviso_activo := false
 var _tween_silla: Tween
 
 @onready var _escena: Node = get_parent()
-@onready var _negro: ColorRect = _escena.get_node("CapaNegro/Negro")
+var _negro: ColorRect
 @onready var _interactuables: Node = _escena.get_node("Interactuables")
 @onready var _asiento: Marker2D = _escena.get_node("Interactuables/SillaInteractuable/Asiento")
 @onready var _puerta: Area2D = _escena.get_node("Salida/PuertaSalida")
@@ -36,8 +38,29 @@ func _fijar_limites(cam: Camera2D) -> void:
 		techo = get_tree().root.find_child("Techo", true, false) as TileMapLayer
 	if techo != null and not techo.get_used_cells().is_empty():
 		cam.limit_top = int(techo.get_used_rect().position.y * techo.tile_set.tile_size.y)
+	cam.limit_bottom = SUELO_VISIBLE_PX   # solo se ve una franja de suelo: más escena y menos piso
+
+## El negro del arranque vive en la escena (CapaNegro/Negro); si se borró, se crea aquí.
+func _obtener_negro() -> ColorRect:
+	var existente := _escena.get_node_or_null("CapaNegro/Negro") as ColorRect
+	if existente != null:
+		return existente
+	var capa := _escena.get_node_or_null("CapaNegro") as CanvasLayer
+	if capa == null:
+		capa = CanvasLayer.new()
+		capa.name = "CapaNegro"
+		capa.layer = 5
+		_escena.add_child(capa)
+	var negro := ColorRect.new()
+	negro.name = "Negro"
+	negro.color = Color.BLACK
+	negro.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	negro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	capa.add_child(negro)
+	return negro
 
 func _ready() -> void:
+	_negro = _obtener_negro()
 	# El reinicio de progreso vive ahora en Partida.nueva_partida() (el menú), no al entrar aquí.
 	_negro.color.a = 0.0 if completa() else 1.0
 	for it in _interactuables.get_children():

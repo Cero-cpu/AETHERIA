@@ -36,6 +36,12 @@ func _correr() -> void:
 	await get_tree().create_timer(2.0).timeout
 	var cam := get_viewport().get_camera_2d()
 	print("zoom ", cam.zoom, " limites t=", cam.limit_top, " b=", cam.limit_bottom)
+	if a.size() > 1 and a[1] == "suelo":
+		cam.zoom = Vector2.ONE * float(a[2]) if a.size() > 2 else cam.zoom
+		await get_tree().create_timer(0.5).timeout
+		get_viewport().get_texture().get_image().save_png("%s_suelo.png" % a[0])
+		get_tree().quit()
+		return
 	# salto: mantiene la tecla y captura varias veces en el ascenso
 	if a.size() > 1 and a[1] == "alto":
 		j.global_position.y = -190.0

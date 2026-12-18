@@ -1,0 +1,9 @@
+Cabaña de Vespera v2 (pared, suelo, estanterías, caldero, ventanas, columna, mesa, silla,
+barril con jarrón, cajas, puerta, velas, farol, hiedra).
+Generado con IA: PixelLab (Create Image Pro), 2026-12-16, a partir de la imagen de referencia
+del usuario (cabanareference). Uso según los términos de PixelLab: https://pixellab.ai/termsofservice
+suelo_plano.png (2026-12-17): suelo plano 2D (vista lateral, sin perspectiva) generado con IA (PixelLab Pro Flash, estilo tomado de pared.png); recortado y espejado para repetirse sin costuras. Sustituye a suelo.png en la escena.
+silla.png (2026-12-17): rehecha en perfil lateral plano 2D con IA (PixelLab Pro Flash), recortada; sustituye a la versión en 3/4.
+velas_anim.png (2026-12-17): llama animada (9 fotogramas) generada con IA (PixelLab PixMiniMax) a partir de velas.png.
+2026-12-17: mesa_anim.png, estanteria_alta.png, estanteria_ancha.png y estante_pequeno_anim.png rehechos en vista frontal plana 2D con IA (PixelLab Pro / Pro Flash, estilo de cajas.png). Llamas de mesa_anim y estante_pequeno_anim animadas con PixelLab (PixMiniMax). Sustituyen a las versiones anteriores (mesa.png y estante_pequeno.png quedan sin usar).
+2026-12-17: cajas.png, barril_jarron.png y puerta.png rehechos en vista frontal plana 2D con IA (PixelLab Pro, estilo de la propia sala); sustituyen a las versiones anteriores.
