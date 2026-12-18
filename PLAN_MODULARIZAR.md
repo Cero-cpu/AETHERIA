@@ -49,3 +49,5 @@ Marca cada uno al terminar: `[x]`.
 - [x] mecanica_ataque_vespera.gd (100; 2 módulos: vespera_ataque_disparo, vespera_ataque_anim) — pruebas guardado/backtracking/jefe OK
 - [x] camara_base.gd (90; 1 módulo: camara_limites) — prueba backtracking OK
 - [x] mecanica_ataque_raija.gd (86; 2 módulos: raija_ataque_visual, raija_onda_corte) — gdlint OK
+- [x] goblin.gd (87; 8 módulos: goblin_ia, movimiento, huida, ataque, dano, efectos, animacion, deteccion) — bosque/guardado/backtracking OK, gdlint OK
+- [x] imp_magico.gd (83; 8 módulos: imp_ia, persecucion, ataque, dano, muerte, efectos, animacion, deteccion) — bosque/guardado/backtracking OK, gdlint OK
