@@ -53,3 +53,6 @@ Marca cada uno al terminar: `[x]`.
 - [x] imp_magico.gd (83; 8 módulos: imp_ia, persecucion, ataque, dano, muerte, efectos, animacion, deteccion) — bosque/guardado/backtracking OK, gdlint OK
 - [x] guardian_velo.gd (100; 22 módulos en capitulos/cap1/jefe/guardian_velo/{config,visual,animacion,entrada,fases,ataques,efectos}) — prueba_jefe (auto), guardado, backtracking, mapa OK; gdlint sin avisos nuevos
 - [x] hud.gd (98; class_name HudPrincipal; 21 módulos en sistemas/hud/{nucleo,jugador,objetivo,jefe,accion,mapa,cine,arte}; scripts previos movidos con git mv) — guardado/backtracking/mapa/jefe OK, captura revisada
+- [x] pantalla_mapa.gd (95; 20 módulos en sistemas/mapa/pantalla/{nucleo,construccion,camara,entrada,dibujo}) — prueba_mapa, guardado, backtracking, enemigos_bosque OK; captura antes/después idéntica; gdlint limpio
+- [x] dibujo_mapa.gd (63; fachada estática con la misma API; 13 módulos en sistemas/mapa/dibujo/{recursos,sala,grande}) — prueba_mapa, guardado, backtracking OK; captura revisada; gdlint limpio
+- [x] director_e5_plaza.gd (60; class_name DirectorE5Plaza; 20 módulos en capitulos/cap1/escenas/plaza/{nucleo,suelo,despojados,jefe,epilogo}; _guardian y _casa se mantienen por prueba_backtracking) — backtracking (recorre e5 con jefe y epílogo), guardado OK; captura de la plaza revisada; gdlint limpio
