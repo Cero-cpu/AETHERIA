@@ -6,34 +6,44 @@
 [ext_resource type="Texture2D" path="res://assets/cap1/bosque_marchito/parallax_bosque_4.png" id="4_vm2mr"]
 [ext_resource type="Texture2D" path="res://assets/cap1/bosque_marchito/parallax_bosque_5.png" id="5_3hvj1"]
 
+[ext_resource type="Texture2D" path="res://assets/cap1/bosque_marchito/parallax_bruma.png" id="10_bruma"]
+
 [ext_resource type="Shader" path="res://capitulos/cap1/arte/fondos/niebla_lejana.gdshader" id="9_niebla"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lejos"]
 shader = ExtResource("9_niebla")
-shader_parameter/niebla = Color(0.23, 0.21, 0.42, 1)
-shader_parameter/cantidad = 0.55
-shader_parameter/desaturar = 0.55
-shader_parameter/oscurecer = 0.1
+shader_parameter/niebla = Color(0.52, 0.6, 0.68, 1)
+shader_parameter/cantidad = 0.42
+shader_parameter/desaturar = 0.0
+shader_parameter/oscurecer = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_medio"]
 shader = ExtResource("9_niebla")
-shader_parameter/niebla = Color(0.23, 0.21, 0.42, 1)
-shader_parameter/cantidad = 0.38
-shader_parameter/desaturar = 0.45
-shader_parameter/oscurecer = 0.08
+shader_parameter/niebla = Color(0.3, 0.36, 0.44, 1)
+shader_parameter/cantidad = 0.30
+shader_parameter/desaturar = 0.3
+shader_parameter/oscurecer = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cerca"]
 shader = ExtResource("9_niebla")
-shader_parameter/niebla = Color(0.19, 0.17, 0.36, 1)
-shader_parameter/cantidad = 0.3
-shader_parameter/desaturar = 0.4
-shader_parameter/oscurecer = 0.05
+shader_parameter/niebla = Color(0.16, 0.19, 0.24, 1)
+shader_parameter/cantidad = 0.0
+shader_parameter/desaturar = 0.0
+shader_parameter/oscurecer = 0.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_luz"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_mota"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
 [node name="ParallaxBosqueMarchito" type="Node2D" unique_id=672131890]
 
 [node name="Cielo" type="Parallax2D" parent="." unique_id=870331455]
 texture_filter = 1
-scroll_scale = Vector2(0.02, 0.01)
+scroll_scale = Vector2(0.02, 1)
+scroll_offset = Vector2(-372, -110.37)
 repeat_size = Vector2(504, 0)
 repeat_times = 12
 
@@ -69,7 +79,8 @@ centered = false
 
 [node name="Colinas" type="Parallax2D" parent="." unique_id=2108747327]
 texture_filter = 1
-scroll_scale = Vector2(0.08, 0.04)
+scroll_scale = Vector2(0.08, 1)
+scroll_offset = Vector2(-250, -58.48)
 repeat_size = Vector2(504, 0)
 repeat_times = 12
 
@@ -103,10 +114,49 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_v16yi")
 centered = false
 
+[node name="BrumaLejana" type="Parallax2D" parent="."]
+modulate = Color(1, 1, 1, 0.8)
+texture_filter = 1
+scroll_scale = Vector2(0.18, 1)
+scroll_offset = Vector2(-250, 95)
+repeat_size = Vector2(504, 0)
+repeat_times = 12
+
+[node name="S0" type="Sprite2D" parent="BrumaLejana"]
+position = Vector2(-1260, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_bruma")
+centered = false
+
+[node name="S1" type="Sprite2D" parent="BrumaLejana"]
+position = Vector2(-756, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_bruma")
+centered = false
+
+[node name="S2" type="Sprite2D" parent="BrumaLejana"]
+position = Vector2(-252, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_bruma")
+centered = false
+
+[node name="S3" type="Sprite2D" parent="BrumaLejana"]
+position = Vector2(252, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_bruma")
+centered = false
+
+[node name="S4" type="Sprite2D" parent="BrumaLejana"]
+position = Vector2(756, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_bruma")
+centered = false
+
 [node name="ArbolesLejanos" type="Parallax2D" parent="." unique_id=1034420363]
 modulate = Color(1, 1, 1, 0.9)
 texture_filter = 1
-scroll_scale = Vector2(0.2, 0.1)
+scroll_scale = Vector2(0.2, 1)
+scroll_offset = Vector2(-95, -106.7)
 repeat_size = Vector2(288, 0)
 repeat_times = 12
 
@@ -147,7 +197,8 @@ centered = false
 
 [node name="ArbolesGrandes" type="Parallax2D" parent="." unique_id=1423010768]
 texture_filter = 1
-scroll_scale = Vector2(0.4, 0.2)
+scroll_scale = Vector2(0.4, 1)
+scroll_offset = Vector2(-131, -51.4)
 repeat_size = Vector2(576, 0)
 repeat_times = 12
 
@@ -186,10 +237,49 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_vm2mr")
 centered = false
 
-[node name="Siluetas" type="Parallax2D" parent="." unique_id=1339950781]
-modulate = Color(1, 1, 1, 0.5)
+[node name="BrumaCerca" type="Parallax2D" parent="."]
+modulate = Color(1, 1, 1, 0.9)
 texture_filter = 1
-scroll_scale = Vector2(0.65, 0.3)
+scroll_scale = Vector2(0.5, 1)
+scroll_offset = Vector2(-250, 120)
+repeat_size = Vector2(504, 0)
+repeat_times = 12
+
+[node name="S0" type="Sprite2D" parent="BrumaCerca"]
+position = Vector2(-1260, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_bruma")
+centered = false
+
+[node name="S1" type="Sprite2D" parent="BrumaCerca"]
+position = Vector2(-756, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_bruma")
+centered = false
+
+[node name="S2" type="Sprite2D" parent="BrumaCerca"]
+position = Vector2(-252, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_bruma")
+centered = false
+
+[node name="S3" type="Sprite2D" parent="BrumaCerca"]
+position = Vector2(252, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_bruma")
+centered = false
+
+[node name="S4" type="Sprite2D" parent="BrumaCerca"]
+position = Vector2(756, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_bruma")
+centered = false
+
+[node name="Siluetas" type="Parallax2D" parent="." unique_id=1339950781]
+modulate = Color(1, 1, 1, 0.9)
+texture_filter = 1
+scroll_scale = Vector2(0.65, 1)
+scroll_offset = Vector2(-177, 44.9)
 repeat_size = Vector2(336, 0)
 repeat_times = 12
 
@@ -227,3 +317,22 @@ position = Vector2(504, 98.1)
 scale = Vector2(0.33333334, 0.33333334)
 texture = ExtResource("5_3hvj1")
 centered = false
+
+[node name="Motas" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_luz")
+position = Vector2(1250, 240)
+amount = 80
+lifetime = 8.0
+preprocess = 8.0
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(1400, 170)
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 3.0
+initial_velocity_max = 10.0
+scale_amount_min = 1.5
+scale_amount_max = 2.5
+color = Color(0.72, 0.86, 1, 1)
+color_ramp = SubResource("Gradient_mota")

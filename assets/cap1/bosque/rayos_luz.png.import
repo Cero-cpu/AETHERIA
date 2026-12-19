@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bynqxs88p2qcc"
-path="res://.godot/imported/grieta_2.png-4dea3a64ec38794217829a67b67413c4.ctex"
+uid="uid://bbmjmetrfyxp0"
+path="res://.godot/imported/rayos_luz.png-259adcc6d76aa0822d44aba19e0d1eca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/cap1/bosque_marchito/grieta_2.png"
-dest_files=["res://.godot/imported/grieta_2.png-4dea3a64ec38794217829a67b67413c4.ctex"]
+source_file="res://assets/cap1/bosque/rayos_luz.png"
+dest_files=["res://.godot/imported/rayos_luz.png-259adcc6d76aa0822d44aba19e0d1eca.ctex"]
 
 [params]
 

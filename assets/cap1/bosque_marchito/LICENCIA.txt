@@ -1,0 +1,9 @@
+Arte de bosque_marchito: generado con IA (PixelLab, Tier 2) el 2026-12-18 para VELMORPH, más retoques con scripts PIL
+(escalado x3, seamless, recolor, bruma procedural, repintado de tiles). Uso permitido según los términos de PixelLab;
+propiedad del proyecto. Sin material de terceros. Referencia de estilo: captura de mockup del propio usuario (solo guía de atmósfera).
+Créditos PixelLab gastados en este bosque: ~290 generaciones.
+
+Historial anterior (rondas 1-3, ya reemplazado por la ronda 4 de arriba):
+Capas parallax: arte IA PixelLab 2026-12-18 (create_image_pro_flash, pixflux, edit_image_pro_flash), postprocesado propio. Uso comercial segun https://pixellab.ai/termsofservice.
+Recoloreo PIL (sin IA) de arbol_casa, hojas, arbusto, enredadera, hongos, ramas, raices, roca, cartel y tiles marchitos: sustituido en la ronda 4 por arte nuevo.
+bosque_marchito_tierra.png / bosque_marchito_b.png (suelo, plataformas): arte IA de PixelLab (create_image_pro_flash), 2026-12-18; recortado, reducido a la escala del juego y ensamblado en la rejilla con PIL. bosque_marchito_a.png sin cambios.

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ne5d8haoa37n"
-path="res://.godot/imported/grieta_3.png-5f542972137c972a501c2d3d75de0aee.ctex"
+uid="uid://d03ori51wgmbl"
+path="res://.godot/imported/parallax_bruma.png-9d9183a0006c6937e4ce6f6d57381a31.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/cap1/bosque_marchito/grieta_3.png"
-dest_files=["res://.godot/imported/grieta_3.png-5f542972137c972a501c2d3d75de0aee.ctex"]
+source_file="res://assets/cap1/bosque_marchito/parallax_bruma.png"
+dest_files=["res://.godot/imported/parallax_bruma.png-9d9183a0006c6937e4ce6f6d57381a31.ctex"]
 
 [params]
 
